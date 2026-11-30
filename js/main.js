@@ -45,10 +45,27 @@ function fallbackCopy(text) {
 }
 
 const handlers = {
+  onSwitchCoverTab(tab) {
+    Sound.play("tap");
+    state.coverTab = tab;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+  onToggleNpcBio(npcId) {
+    Sound.play("tap");
+    state.expandedNpcId = state.expandedNpcId === npcId ? null : npcId;
+    render();
+  },
+  onSwitchItemTab(sub) {
+    Sound.play("tap");
+    state.itemGallerySub = sub;
+    render();
+  },
   onBackCover() {
     Sound.play("tap");
     state = createInitialState();
     state.gameMode = "base";
+    state.coverTab = "modes";
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
@@ -60,10 +77,7 @@ const handlers = {
     state.selectedRole = null;
 
     if (mode === "base") {
-      state.draftTitle = "開局起手道具（3 選 1）";
-      state.draftSub = "先看清楚上面 3 位夥伴的個性，再挑一張順手的心法或道具出發！";
-      state.draftOptions = drawDraftOptions(state);
-      state.phase = "draft";
+      state.phase = "cast_reveal";
     } else {
       state.roleOptions = drawThreeRoles();
       state.phase = "role_pick";
@@ -76,16 +90,28 @@ const handlers = {
     const role = DLC_ROLES.find(r => r.id === roleId);
     state.selectedRole = role;
     if (state.gameMode === "dlc1") {
-      state.draftTitle = "開局起手道具（3 選 1）";
-      state.draftSub = `你正在扮演【${role.emoji} ${role.title}】，挑一張最能幫你入戲的道具出發！`;
-      state.draftOptions = drawDraftOptions(state);
-      state.phase = "draft";
+      state.phase = "cast_reveal";
     } else if (state.gameMode === "dlc2") {
       const { deck, sealedCardName } = buildStarterDeckForRole(role);
       state.dlc2Deck = deck;
       state.dlc2Cooldowns = {};
       if (sealedCardName) showToast(`🔒 角色特性：已封印【${sealedCardName}】！`);
+      state.phase = "cast_reveal";
+    }
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+  onConfirmCast() {
+    Sound.play("tap");
+    if (state.gameMode === "dlc2") {
       prepareDlc2Turn(state, state.slot);
+    } else {
+      state.draftTitle = "開局起手道具（3 選 1）";
+      state.draftSub = state.gameMode === "dlc1" && state.selectedRole
+        ? `你正在扮演【${state.selectedRole.emoji} ${state.selectedRole.title}】，挑 1 張順手道具出發！`
+        : "挑 1 張順手的防雷道具或心法出發！";
+      state.draftOptions = drawDraftOptions(state);
+      state.phase = "draft";
     }
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });

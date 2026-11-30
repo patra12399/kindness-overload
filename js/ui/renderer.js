@@ -1,3 +1,4 @@
+import { CARDS } from "../data/cards.js";
 import { NPCS } from "../data/npcs.js";
 import { ENDINGS } from "../data/endings.js";
 import { CARD_TYPES, DLC_DECK_CARDS } from "../data/dlc_deck.js";
@@ -205,65 +206,226 @@ export function renderApp(state, handlers) {
 
   const main = document.getElementById("main-view");
 
-  // ================= 1. COVER HUB (3 MODES) =================
+  // ================= 1. COVER HUB (4-TAB VISUAL LOBBY) =================
   if (state.phase === "cover") {
-    main.innerHTML = `
-      <section class="card cover-card doodle-frame">
-        <div class="cover-hero-wrap">
-          <img src="${COVER_IMG}" alt="善意過量兒童塗鴉主視覺" class="cover-hero-img" />
-        </div>
-        <div class="cover-pill">🖍️ 手繪塗鴉完整版・本體 ＋ 雙變體 DLC</div>
-        <h1 class="cover-title">善意過量：<br/>你是不是團隊裡的濫好人？</h1>
-        <p class="cover-sub">
-          選擇一種模式展開 <strong>7 天大學生存實驗</strong>！每次皆從 6 位手繪塗鴉夥伴中隨機抽 3 位交手。
-        </p>
-
-        <div class="mode-hub">
-          <button id="btn-mode-base" type="button" class="mode-btn mode-base">
-            <div class="mode-btn-head">
-              <span>🎮 本體版｜自由心理測驗</span>
-              <span class="mode-tag">原味推薦</span>
-            </div>
-            <p>7 天隨機 2～6 選項、強制突發狀況與極端連鎖，測出你最真實的 12 種助人原型！</p>
-          </button>
-
-          <button id="btn-mode-dlc1" type="button" class="mode-btn mode-dlc1">
-            <div class="mode-btn-head">
-              <span>🎭 DLC 1｜角色扮演挑戰</span>
-              <span class="mode-tag dlc1-tag">1–100% 演技評分</span>
-            </div>
-            <p>開局從 12 種結局角色隨機抽 3 選 1 入戲扮演！最後結算 1～100% 角色同步率看你破沒破功。</p>
-          </button>
-
-          <button id="btn-mode-dlc2" type="button" class="mode-btn mode-dlc2">
-            <div class="mode-btn-head">
-              <span>🃏 DLC 2｜策略卡牌挑戰</span>
-              <span class="mode-tag dlc2-tag">局內升級 × 局外工坊</span>
-            </div>
-            <p>12 選 3 角色（專屬 Buff／反效果／封印）＋ 24 張基礎卡（每局必配 1–2 張搞笑水牌）（含佛系水牌）＋ 12 張職業專屬卡，進化還會解鎖專屬名稱，還能到局外工坊自由微調每張卡數值！</p>
-          </button>
-        </div>
-
-        <div class="npc-section-lbl">👥 本遊戲 6 位手繪夥伴（每局隨機 6 選 3 登場）</div>
-        <div class="npc-strip">
-          ${Object.values(NPCS).map(n => `
-            <div class="npc-chip" style="background:${n.bg};border-color:${n.color}55;">
-              <img src="${n.img}" alt="${n.name}" class="npc-chip-img" />
-              <span class="npc-chip-name">${n.name}</span>
-              <span class="npc-chip-tag">${n.role}</span>
-            </div>
-          `).join("")}
-        </div>
-
-        <div class="plain-note" style="margin-top:14px;margin-bottom:0;">
-          <strong>💡 核心防雷三問：</strong>他真正需要什麼？我的幫忙撐得住嗎？這會讓他變強，還是更依賴我？
-          <span class="buddha-ref">（關聯佛教術語：四攝法・利行與同事）</span>
-        </div>
-      </section>
+    const tab = state.coverTab || "modes";
+    const sub = state.itemGallerySub || "base";
+    const tabBar = `
+      <nav class="lobby-tabs" role="tablist" aria-label="遊戲導覽分頁">
+        <button type="button" class="lobby-tab ${tab === "modes" ? "active" : ""}" data-cover-tab="modes">
+          <span class="tab-ico">🎮</span><span>模式選擇</span>
+        </button>
+        <button type="button" class="lobby-tab ${tab === "intro" ? "active" : ""}" data-cover-tab="intro">
+          <span class="tab-ico">📖</span><span>遊戲介紹</span>
+        </button>
+        <button type="button" class="lobby-tab ${tab === "npcs" ? "active" : ""}" data-cover-tab="npcs">
+          <span class="tab-ico">👥</span><span>角色介紹</span>
+        </button>
+        <button type="button" class="lobby-tab ${tab === "items" ? "active" : ""}" data-cover-tab="items">
+          <span class="tab-ico">🃏</span><span>道具圖鑑</span>
+        </button>
+      </nav>
     `;
-    document.getElementById("btn-mode-base").addEventListener("click", () => handlers.onStartMode("base"));
-    document.getElementById("btn-mode-dlc1").addEventListener("click", () => handlers.onStartMode("dlc1"));
-    document.getElementById("btn-mode-dlc2").addEventListener("click", () => handlers.onStartMode("dlc2"));
+
+    let tabContent = "";
+    if (tab === "modes") {
+      tabContent = `
+        <section class="card cover-card doodle-frame">
+          <div class="hero-compact">
+            <div class="cover-hero-wrap">
+              <img src="${COVER_IMG}" alt="善意過量兒童塗鴉主視覺" class="cover-hero-img" />
+            </div>
+            <div>
+              <div class="cover-pill">🖍️ 120 題校園互動測驗</div>
+              <h1 class="cover-title">善意過量：你是不是濫好人？</h1>
+              <p class="cover-sub">挑一種模式，展開 7 天大學生存實測！</p>
+            </div>
+          </div>
+
+          <div class="mode-hub">
+            <button id="btn-mode-base" type="button" class="mode-btn mode-base">
+              <div class="mode-btn-head">
+                <span>🎮 本體版｜自由心理測驗</span>
+                <span class="mode-tag">新手必玩</span>
+              </div>
+              <p>照直覺選回應，測出你的 12 種團隊助人原型！</p>
+              <div class="mode-pills-row">
+                <span class="mode-mini-pill">📚 120 題情境</span>
+                <span class="mode-mini-pill">💥 角色專屬危機</span>
+                <span class="mode-mini-pill">⚡ 可觸發提前結局</span>
+              </div>
+            </button>
+
+            <button id="btn-mode-dlc1" type="button" class="mode-btn mode-dlc1">
+              <div class="mode-btn-head">
+                <span>🎭 DLC 1｜角色扮演挑戰</span>
+                <span class="mode-tag dlc1-tag">1–100% 評分</span>
+              </div>
+              <p>隨機抽 1 位人格劇本入戲扮演，結算看你破沒破功！</p>
+              <div class="mode-pills-row">
+                <span class="mode-mini-pill">🎲 12 選 3 角色</span>
+                <span class="mode-mini-pill">🎯 同步率大考驗</span>
+              </div>
+            </button>
+
+            <button id="btn-mode-dlc2" type="button" class="mode-btn mode-dlc2">
+              <div class="mode-btn-head">
+                <span>🃏 DLC 2｜策略卡牌挑戰</span>
+                <span class="mode-tag dlc2-tag">搞笑水牌 × 進化</span>
+              </div>
+              <p>出牌應對校園危機！每回合必配 1–2 張搞笑水牌，打完鎖 3 回合。</p>
+              <div class="mode-pills-row">
+                <span class="mode-mini-pill">🃏 36 張三階進化卡</span>
+                <span class="mode-mini-pill">🙂 必配搞笑水牌</span>
+                <span class="mode-mini-pill">🛠️ 局外自訂加減分</span>
+              </div>
+            </button>
+          </div>
+        </section>
+      `;
+    } else if (tab === "intro") {
+      tabContent = `
+        <section class="card doodle-frame">
+          <div class="cover-pill">📖 30 秒看懂怎麼玩</div>
+          <h2 class="draft-title">三步驟玩懂《善意過量》</h2>
+
+          <div class="intro-steps">
+            <div class="intro-step-card">
+              <div class="intro-step-ico">📅</div>
+              <div>
+                <h3>① 7 天校園突發劇本</h3>
+                <p>每局隨機抽出 3 位夥伴登場，從 120 題（60 共用＋60 角色專屬）展開一週挑戰。</p>
+              </div>
+            </div>
+
+            <div class="intro-step-card">
+              <div class="intro-step-ico">📊</div>
+              <div>
+                <h3>② 守住 4 項核心指標</h3>
+                <p>每個決定都會牽動 4 項數值，別顧著討好別人卻把自己榨乾！</p>
+                <div class="stat-chip-row">
+                  <span class="stat-mini-chip">⚡ 精力</span>
+                  <span class="stat-mini-chip">🤝 信任</span>
+                  <span class="stat-mini-chip">🌱 對方成長</span>
+                  <span class="stat-mini-chip">🛡️ 自我界線</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="intro-step-card">
+              <div class="intro-step-ico">🏆</div>
+              <div>
+                <h3>③ 解鎖 12 種團隊人格結局</h3>
+                <p>遇到「💥 極端危機」選錯路線可能提前結束！也能挑戰 DLC 1 演技評分與 DLC 2 卡牌模式。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="plain-note" style="margin-bottom:14px;">
+            <strong>💡 幫人前先問自己三句話</strong>
+            <span class="buddha-ref">（關聯佛教術語：四攝法・利行與同事）</span>
+            <div class="three-q-grid">
+              <div class="three-q-item">1. 他真正需要什麼？</div>
+              <div class="three-q-item">2. 我撐得住嗎？</div>
+              <div class="three-q-item">3. 會讓他更依賴嗎？</div>
+            </div>
+          </div>
+
+          <button type="button" class="primary-btn" id="btn-go-modes">🚀 看懂了！馬上選模式開玩 →</button>
+        </section>
+      `;
+    } else if (tab === "npcs") {
+      const expandedId = state.expandedNpcId || null;
+      tabContent = `
+        <section class="card doodle-frame">
+          <div class="cover-pill">👥 6 位手繪夥伴（每局 6 選 3 登場）</div>
+          <h2 class="draft-title">點擊角色看相處秘訣</h2>
+          <p class="draft-sub">每位夥伴都有 10 題專屬劇情（含 3 題極端危機）！</p>
+
+          <div class="npc-gallery-grid">
+            ${Object.values(NPCS).map(n => {
+              const isOpen = expandedId === n.id;
+              return `
+                <button type="button" class="npc-visual-card" data-npc-bio="${n.id}" style="background:${n.bg};border-color:${n.color}77;">
+                  <div class="npc-visual-top">
+                    <img src="${n.img}" alt="${n.name}" class="npc-visual-img" />
+                    <div>
+                      <div class="npc-visual-name">${n.name}</div>
+                      <span class="npc-visual-role">${n.role}</span>
+                    </div>
+                  </div>
+                  <p class="npc-visual-hook">${n.personality}</p>
+                  ${isOpen ? `<div class="npc-visual-more">📌 ${n.bio}</div>` : `<div class="npc-tap-hint">點擊展開背景 ▾</div>`}
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <button type="button" class="primary-btn" id="btn-go-modes" style="margin-top:14px;">🎮 前往選擇模式開局 →</button>
+        </section>
+      `;
+    } else {
+      const cardsHtml = sub === "base"
+        ? CARDS.map(c => `
+            <div class="item-mini-card">
+              <div class="item-mini-head">
+                <span class="item-mini-title">${c.icon} ${c.name}</span>
+                <span class="draft-tag ${c.kind === "active" ? "active" : ""}">${c.kind === "active" ? "主動" : "常駐"}</span>
+              </div>
+              <p class="item-mini-desc">${c.desc}</p>
+            </div>
+          `).join("")
+        : DLC_DECK_CARDS.map(c => {
+            const ct = CARD_TYPES[c.type] || { icon: "🃏", label: "卡牌", color: "#2F4154", bg: "#EEE" };
+            return `
+              <div class="item-mini-card" style="border-left:4px solid ${ct.color};">
+                <div class="item-mini-head">
+                  <span class="item-mini-title">${c.icon} ${c.name}</span>
+                  <span class="ws-type-pill" style="background:${ct.bg};color:${ct.color};">${c.roleOnly ? "🌟專屬" : ct.label}</span>
+                </div>
+                <p class="item-mini-desc">${c.desc}</p>
+              </div>
+            `;
+          }).join("");
+
+      tabContent = `
+        <section class="card doodle-frame">
+          <div class="cover-pill">🃏 道具與卡牌圖鑑</div>
+          <h2 class="draft-title">先逛逛有哪些好物與搞笑水牌</h2>
+
+          <div class="sub-pill-bar">
+            <button type="button" class="sub-pill ${sub === "base" ? "active" : ""}" data-item-sub="base">🎒 本體／DLC1 道具（${CARDS.length}張）</button>
+            <button type="button" class="sub-pill ${sub === "dlc2" ? "active" : ""}" data-item-sub="dlc2">🃏 DLC 2 卡牌（${DLC_DECK_CARDS.length}張）</button>
+          </div>
+
+          <div class="item-gallery-grid">
+            ${cardsHtml}
+          </div>
+
+          <button type="button" class="primary-btn" id="btn-go-modes" style="margin-top:14px;">🎮 前往選擇模式開局 →</button>
+        </section>
+      `;
+    }
+
+    main.innerHTML = tabBar + tabContent;
+
+    main.querySelectorAll("button[data-cover-tab]").forEach(btn => {
+      btn.addEventListener("click", () => handlers.onSwitchCoverTab(btn.dataset.coverTab));
+    });
+    main.querySelectorAll("button[data-npc-bio]").forEach(btn => {
+      btn.addEventListener("click", () => handlers.onToggleNpcBio(btn.dataset.npcBio));
+    });
+    main.querySelectorAll("button[data-item-sub]").forEach(btn => {
+      btn.addEventListener("click", () => handlers.onSwitchItemTab(btn.dataset.itemSub));
+    });
+    const goModes = document.getElementById("btn-go-modes");
+    if (goModes) goModes.addEventListener("click", () => handlers.onSwitchCoverTab("modes"));
+    const bBase = document.getElementById("btn-mode-base");
+    if (bBase) bBase.addEventListener("click", () => handlers.onStartMode("base"));
+    const bDlc1 = document.getElementById("btn-mode-dlc1");
+    if (bDlc1) bDlc1.addEventListener("click", () => handlers.onStartMode("dlc1"));
+    const bDlc2 = document.getElementById("btn-mode-dlc2");
+    if (bDlc2) bDlc2.addEventListener("click", () => handlers.onStartMode("dlc2"));
   }
 
   // ================= 2. DLC ROLE PICKER (12 選 3) =================
@@ -271,12 +433,10 @@ export function renderApp(state, handlers) {
     const isDlc2 = state.gameMode === "dlc2";
     main.innerHTML = `
       <section class="card doodle-frame">
-        <div class="cover-pill">${isDlc2 ? "🃏 DLC 2・策略角色挑選（12 選 3）" : "🎭 DLC 1・劇本角色挑選（12 選 3）"}</div>
-        <h2 class="draft-title">請選擇本局要扮演的角色</h2>
+        <div class="step-flow-pill">🎭 步驟 1｜角色挑選（12 選 3）</div>
+        <h2 class="draft-title">挑 1 位本局要扮演的角色</h2>
         <p class="draft-sub">
-          ${isDlc2
-            ? "每位角色都有專屬強化流派、反效果（Debuff）或封印流派，選好後立刻領取專屬牌庫出戰！"
-            : "仔細閱讀角色特質，接下來 7 天請盡力照該角色的個性做決定，結算將評分 1～100% 同步率！"}
+          ${isDlc2 ? "點選即可領取該角色的專屬強化與招牌卡！" : "照角色特質做選擇，最後結算 1～100% 同步率！"}
         </p>
         <div class="role-pick-list">
           ${state.roleOptions.map(r => `
@@ -290,14 +450,13 @@ export function renderApp(state, handlers) {
                 <div class="role-dlc2-mods">
                   ${(() => {
                     const sig = DLC_DECK_CARDS.find(c => c.roleOnly === r.id);
-                    return sig ? `<div class="mod-line mod-sig">🌟 職業專屬卡：${sig.icon} ${sig.name}</div>` : "";
+                    return sig ? `<div class="mod-line mod-sig">🌟 專屬卡：${sig.icon} ${sig.name}</div>` : "";
                   })()}
-                  <div class="mod-line mod-buff">🟢 強化：${r.dlc2.buffDesc}</div>
-                  <div class="mod-line mod-debuff">🔴 反效果：${r.dlc2.debuffDesc}</div>
-                  <div class="mod-line mod-seal">🔒 特性：${r.dlc2.sealedDesc}</div>
+                  <div class="mod-line mod-buff">🟢 ${r.dlc2.buffDesc}</div>
+                  <div class="mod-line mod-debuff">🔴 ${r.dlc2.debuffDesc}</div>
                 </div>
               ` : `
-                <div class="role-dlc1-tip">🎯 扮演提示：${r.playTip}</div>
+                <div class="role-dlc1-tip">🎯 ${r.playTip}</div>
               `}
             </button>
           `).join("")}
@@ -311,12 +470,16 @@ export function renderApp(state, handlers) {
     document.getElementById("btn-back-cover").addEventListener("click", handlers.onBackCover);
   }
 
-  // ================= 3. BASE & DLC 1 DRAFT =================
-  else if (state.phase === "draft") {
-    const castBlock = state.slot === 1 ? `
-      <div class="cast-reveal-box doodle-frame">
-        <div class="cast-title">🎭 本週隨機抽出的 3 位互動夥伴（6 選 3）</div>
-        <div class="cast-list">
+  // ================= 2.5 CAST REVEAL (DEDICATED PARTNER PAGE) =================
+  else if (state.phase === "cast_reveal") {
+    const isDlc2 = state.gameMode === "dlc2";
+    main.innerHTML = `
+      ${renderRoleBanner(state)}
+      <section class="card doodle-frame">
+        <div class="step-flow-pill">👥 ${isDlc2 ? "開局預告" : "步驟 1 / 2"}｜本週登場夥伴（6 選 3）</div>
+        <h2 class="draft-title">這週會遇到這 3 位夥伴</h2>
+        <p class="draft-sub">先瞄一眼他們的個性，等一下應對更順手！</p>
+        <div class="cast-list" style="margin:12px 0 16px;">
           ${state.castIds.map(id => {
             const n = NPCS[id];
             return `
@@ -330,13 +493,20 @@ export function renderApp(state, handlers) {
             `;
           }).join("")}
         </div>
-      </div>
-    ` : "";
+        <button id="btn-confirm-cast" class="primary-btn" type="button">
+          ${isDlc2 ? "🃏 認識好了！進入第 1 天出牌 →" : "🎒 認識好了！前往挑選道具 →"}
+        </button>
+      </section>
+    `;
+    document.getElementById("btn-confirm-cast").addEventListener("click", handlers.onConfirmCast);
+  }
 
+  // ================= 3. BASE & DLC 1 DRAFT (PURE ITEM SELECTION PAGE) =================
+  else if (state.phase === "draft") {
     main.innerHTML = `
       ${renderRoleBanner(state)}
-      ${castBlock}
       <section class="card doodle-frame">
+        <div class="step-flow-pill">🎒 ${state.slot === 1 ? "步驟 2 / 2｜起手道具選擇" : "週中補給｜新增道具"}</div>
         <h2 class="draft-title">🃏 ${state.draftTitle}</h2>
         <p class="draft-sub">${state.draftSub}</p>
         <div class="draft-cards">
@@ -347,7 +517,6 @@ export function renderApp(state, handlers) {
                 <span class="draft-tag ${c.kind === "active" ? "active" : ""}">${c.tag}</span>
               </div>
               <p class="draft-desc">${c.desc}</p>
-              <p class="draft-ref">（${c.ref}）</p>
             </button>
           `).join("")}
         </div>
