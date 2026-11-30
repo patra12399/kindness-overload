@@ -106,7 +106,10 @@ export function prepareDlc2Turn(state, slot) {
   state.currentScene = scene;
   state.currentNpcId = npcId;
   state.usedSceneIds.add(scene.id);
-  state.dlc2Hand = shuffle(state.dlc2Deck).slice(0, Math.min(4, state.dlc2Deck.length));
+  if (!state.dlc2Cooldowns) state.dlc2Cooldowns = {};
+  const avail = state.dlc2Deck.filter(c => !(state.dlc2Cooldowns[c.id] > 0));
+  const pool = avail.length > 0 ? avail : state.dlc2Deck;
+  state.dlc2Hand = shuffle(pool).slice(0, Math.min(4, pool.length));
   state.phase = "dlc2_scene";
 }
 
@@ -155,12 +158,70 @@ export function playDlc2Card(state, handIdx) {
     ctxNote
   });
 
+  // Decrement existing cooldowns by 1, then lock the played card for the next 3 rounds!
+  if (!state.dlc2Cooldowns) state.dlc2Cooldowns = {};
+  Object.keys(state.dlc2Cooldowns).forEach(cid => {
+    state.dlc2Cooldowns[cid] = Math.max(0, state.dlc2Cooldowns[cid] - 1);
+    if (state.dlc2Cooldowns[cid] === 0) delete state.dlc2Cooldowns[cid];
+  });
+  state.dlc2Cooldowns[card.id] = 3;
+
   state.lastFeedback = {
     npc,
     card,
     ctxNote,
     roleTag,
     npcReaction: formatNpcText(npc.reactions[reactTypeMap[card.type] || "conditional"] || "", npc.name),
+    deltas: fx
+  };
+  state.phase = "dlc2_feedback";
+}
+
+export function playDlc2Fallback(state, mode) {
+  const scene = state.currentScene;
+  const npc = NPCS[state.currentNpcId];
+  let fx, title, note, react;
+  if (mode === "freeze") {
+    fx = { energy: -4, trust: -5, growth: 0, boundary: 0 };
+    title = "😵‍💫 腦袋當機放空一回合";
+    note = "手牌跟現場完全對不上，你盯著訊息呆愣三秒什麼都沒說出口…";
+    react = `${npc.name}滿臉問號地揮揮手：「欸你還好嗎？怎麼突然斷線了？」`;
+  } else {
+    fx = { energy: 2, trust: -8, growth: 0, boundary: 3 };
+    title = "🤪 緊張到已讀亂回貼圖";
+    note = "大腦一片空白，你手滑傳了一張超不搭嘎的搞笑迷因貼圖，場面瞬間社死！";
+    react = `${npc.name}盯著你傳的貼圖沉默五秒：「……你現在是在敷衍我嗎？」`;
+  }
+
+  state.energy = clamp(state.energy + fx.energy);
+  state.trust = clamp(state.trust + fx.trust);
+  state.growth = clamp(state.growth + fx.growth);
+  state.boundary = clamp(state.boundary + fx.boundary);
+  const nst = state.npcState[state.currentNpcId];
+  nst.encounters += 1;
+  nst.bond += fx.trust;
+
+  if (!state.dlc2Cooldowns) state.dlc2Cooldowns = {};
+  Object.keys(state.dlc2Cooldowns).forEach(cid => {
+    state.dlc2Cooldowns[cid] = Math.max(0, state.dlc2Cooldowns[cid] - 1);
+    if (state.dlc2Cooldowns[cid] === 0) delete state.dlc2Cooldowns[cid];
+  });
+
+  state.history.push({
+    slot: state.slot,
+    day: scene.day,
+    npcName: npc.name,
+    title: formatNpcText(scene.title, npc.name),
+    playedCard: title,
+    ctxNote: note
+  });
+
+  state.lastFeedback = {
+    npc,
+    card: { icon: mode === "freeze" ? "😵‍💫" : "🤪", name: title, level: 1 },
+    ctxNote: note,
+    roleTag: null,
+    npcReaction: react,
     deltas: fx
   };
   state.phase = "dlc2_feedback";
@@ -180,7 +241,7 @@ export function finalizeDlc2Run(state) {
   const avgScore = Math.round((state.energy + state.trust + state.growth + state.boundary) / 4);
   const ending = evaluateEnding(state);
   let rank = "B｜穩健通關";
-  if (avgScore >= 82) rank = "S｜肉鴿構築大師！";
+  if (avgScore >= 82) rank = "S｜策略卡牌大師！";
   else if (avgScore >= 70) rank = "A｜策略牌手！";
   else if (avgScore < 52) rank = "C｜翻車預警！";
   const metaReward = avgScore >= 80 ? 8 : (avgScore >= 65 ? 6 : 4);

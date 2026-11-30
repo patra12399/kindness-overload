@@ -196,7 +196,7 @@ export function renderApp(state, handlers) {
   const inPlay = !["cover", "result", "dlc2_result"].includes(state.phase);
   progressBar.classList.toggle("hidden", !inPlay);
   if (inPlay) {
-    const modeLabel = state.gameMode === "dlc1" ? "🎭 DLC1 角色扮演" : (state.gameMode === "dlc2" ? "🃏 DLC2 肉鴿構築" : "🎮 本體版");
+    const modeLabel = state.gameMode === "dlc1" ? "🎭 DLC1 角色扮演" : (state.gameMode === "dlc2" ? "🃏 DLC2 策略卡牌" : "🎮 本體版");
     progressBar.innerHTML = `
       <span class="turn-pill">${modeLabel}｜第 ${state.slot} / ${TOTAL_TURNS} 天</span>
       <span class="time-pill">${state.currentScene ? state.currentScene.day : "準備階段"}</span>
@@ -237,7 +237,7 @@ export function renderApp(state, handlers) {
 
           <button id="btn-mode-dlc2" type="button" class="mode-btn mode-dlc2">
             <div class="mode-btn-head">
-              <span>🃏 DLC 2｜肉鴿卡牌構築</span>
+              <span>🃏 DLC 2｜策略卡牌挑戰</span>
               <span class="mode-tag dlc2-tag">局內升級 × 局外工坊</span>
             </div>
             <p>12 選 3 角色（專屬 Buff／反效果／封印）＋ 16 張情境差異化出卡策略，還能到局外工坊自由微調每張卡數值！</p>
@@ -271,7 +271,7 @@ export function renderApp(state, handlers) {
     const isDlc2 = state.gameMode === "dlc2";
     main.innerHTML = `
       <section class="card doodle-frame">
-        <div class="cover-pill">${isDlc2 ? "🃏 DLC 2・肉鴿牌手挑選（12 選 3）" : "🎭 DLC 1・劇本角色挑選（12 選 3）"}</div>
+        <div class="cover-pill">${isDlc2 ? "🃏 DLC 2・策略角色挑選（12 選 3）" : "🎭 DLC 1・劇本角色挑選（12 選 3）"}</div>
         <h2 class="draft-title">請選擇本局要扮演的角色</h2>
         <p class="draft-sub">
           ${isDlc2
@@ -511,32 +511,69 @@ export function renderApp(state, handlers) {
         </div>
       </section>
 
-      <div class="action-divider">🃏 本回合手牌（同張卡在不同情境加減分不同，請取捨出牌！）</div>
-
-      <section class="dlc2-hand-grid">
-        ${state.dlc2Hand.map((card, idx) => {
-          const ct = CARD_TYPES[card.type];
-          const { fx, ctxNote, roleTag } = computeDlc2CardOutcome(card, sc.category, state.selectedRole);
-          const statChip = (lbl, v) => v === 0 ? "" : `<span class="c-stat ${v > 0 ? "c-pos" : "c-neg"}">${lbl}${v > 0 ? "+" + v : v}</span>`;
-          return `
-            <button type="button" class="dlc2-card-btn ${roleTag ? "card-" + roleTag.kind : ""}" data-play-hand="${idx}">
-              <div class="dlc2-card-top">
-                <span class="dlc2-card-title">${card.icon} ${card.name} <em class="lvl-pill">Lv.${card.level}</em></span>
-                <span class="ws-type-pill" style="background:${ct.bg};color:${ct.color};">${ct.icon} ${ct.label}</span>
-              </div>
-              <div class="dlc2-card-desc">${card.desc}</div>
-              <div class="dlc2-ctx-note">${ctxNote}</div>
-              ${roleTag ? `<div class="dlc2-role-tag ${roleTag.kind}">${roleTag.text}</div>` : ""}
-              <div class="dlc2-stat-row">
-                ${statChip("⚡", fx.energy)}${statChip("🤝", fx.trust)}${statChip("🌱", fx.growth)}${statChip("🛡️", fx.boundary)}
-              </div>
-            </button>
-          `;
-        }).join("")}
-      </section>
+      ${(() => {
+        const playableCount = state.dlc2Hand.filter(c => !c.validCategories || c.validCategories.includes(sc.category)).length;
+        const dividerText = playableCount === 0
+          ? "🚨 完蛋！手上 4 張牌跟這個情境完全無關，只能硬著頭皮當機或亂回！"
+          : "🃏 本回合手牌（請依當下情境與角色個性直覺出牌，出牌後才揭曉結果！）";
+        const fallbackHtml = playableCount === 0 ? `
+          <div class="fallback-box">
+            <div class="fallback-head">😵‍💫 手牌全數無連結！請選擇你的緊急反應：</div>
+            <div class="fallback-btns">
+              <button type="button" class="choice-btn choice-cursed" data-dlc2-fallback="freeze">
+                <span class="choice-letter">!</span>
+                <span class="choice-content"><span class="choice-text">😵‍💫 腦袋當機放空一回合（呆住三秒不知道怎麼回）</span></span>
+              </button>
+              <button type="button" class="choice-btn choice-cursed" data-dlc2-fallback="gibberish">
+                <span class="choice-letter">!</span>
+                <span class="choice-content"><span class="choice-text">🤪 緊張到已讀亂回（手滑傳了一張超不搭嘎的迷因貼圖）</span></span>
+              </button>
+            </div>
+          </div>
+        ` : "";
+        return `
+          <div class="action-divider">${dividerText}</div>
+          ${fallbackHtml}
+          <section class="dlc2-hand-grid">
+            ${state.dlc2Hand.map((card, idx) => {
+              const ct = CARD_TYPES[card.type];
+              const isValid = !card.validCategories || card.validCategories.includes(sc.category);
+              const isBuff = state.selectedRole.dlc2.buffType === card.type;
+              const isDebuff = state.selectedRole.dlc2.debuffType === card.type;
+              const roleCls = !isValid ? "card-invalid" : (isBuff ? "card-buff" : (isDebuff ? "card-debuff" : ""));
+              return `
+                <button type="button" class="dlc2-card-btn ${roleCls}" data-play-hand="${idx}" ${isValid ? "" : "disabled"}>
+                  <div class="dlc2-card-top">
+                    <span class="dlc2-card-title">${card.icon} ${card.name} <em class="lvl-pill">Lv.${card.level}</em></span>
+                    <span class="ws-type-pill" style="background:${ct.bg};color:${ct.color};">${ct.icon} ${ct.label}</span>
+                  </div>
+                  <div class="dlc2-card-desc">${card.desc}</div>
+                  ${!isValid
+                    ? `<div class="invalid-tag">🚫 與本情境無關・本回合無法使用</div>`
+                    : (isBuff ? `<div class="dlc2-role-tag buff">🟢 契合你的角色特質</div>` : (isDebuff ? `<div class="dlc2-role-tag debuff">⚠️ 與你的角色特質相沖，小心反效果</div>` : ""))}
+                </button>
+              `;
+            }).join("")}
+          </section>
+        `;
+      })()}
+      ${Object.keys(state.dlc2Cooldowns || {}).length > 0 ? `
+        <div class="cd-strip">
+          <div class="cd-title">⏳ 休息中卡牌（出牌後接下來 3 輪不會抽到）：</div>
+          <div class="cd-chips">
+            ${Object.entries(state.dlc2Cooldowns).map(([cid, left]) => {
+              const cardObj = state.dlc2Deck.find(x => x.id === cid);
+              return cardObj ? `<span class="cd-chip">${cardObj.icon} ${cardObj.name}（剩 ${left} 輪）</span>` : "";
+            }).join("")}
+          </div>
+        </div>
+      ` : ""}
     `;
-    main.querySelectorAll("button[data-play-hand]").forEach(btn => {
+    main.querySelectorAll("button[data-play-hand]:not([disabled])").forEach(btn => {
       btn.addEventListener("click", () => handlers.onPlayDlc2Card(Number(btn.dataset.playHand)));
+    });
+    main.querySelectorAll("button[data-dlc2-fallback]").forEach(btn => {
+      btn.addEventListener("click", () => handlers.onDlc2Fallback(btn.dataset.dlc2Fallback));
     });
   }
 
@@ -569,7 +606,7 @@ export function renderApp(state, handlers) {
           </div>
         </div>
         <button id="btn-dlc2-next" class="primary-btn" type="button">
-          ${state.slot >= TOTAL_TURNS ? "查看肉鴿構築總結算 →" : ([2, 4, 6].includes(state.slot) ? "進入局內卡牌升級／抽新卡 →" : "前往下一天 →")}
+          ${state.slot >= TOTAL_TURNS ? "查看策略卡牌總結算 →" : ([2, 4, 6].includes(state.slot) ? "進入局內卡牌升級／抽新卡 →" : "前往下一天 →")}
         </button>
       </section>
     `;
@@ -668,7 +705,7 @@ export function renderApp(state, handlers) {
       const r = state.selectedRole;
       specialHero = `
         <div class="sync-hero-box dlc2-hero-box">
-          <div class="sync-label">🃏 DLC 2 肉鴿構築總分｜出戰角色：${r.emoji} ${r.title}</div>
+          <div class="sync-label">🃏 DLC 2 策略卡牌總分｜出戰角色：${r.emoji} ${r.title}</div>
           <div class="sync-pct">${f.avgScore} <span style="font-size:1.1rem;">分</span></div>
           <div class="sync-grade">${f.rank}</div>
           <p class="sync-comment">最終牌庫（${state.dlc2Deck.length} 張）：${state.dlc2Deck.map(c => `${c.icon}${c.name}Lv.${c.level}`).join("、")}</p>

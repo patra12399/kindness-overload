@@ -4,7 +4,7 @@ import { DLC_DECK_CARDS } from "./data/dlc_deck.js";
 import { Sound } from "./core/audio.js";
 import { saveUnlockedEnding, getMetaProfile, saveMetaProfile, awardMetaPoints } from "./core/storage.js";
 import { TOTAL_TURNS, createInitialState, drawDraftOptions, prepareTurn, rerollChoices, resolveChoice, evaluateEnding } from "./core/engine.js";
-import { drawThreeRoles, computeRoleplaySync, buildStarterDeckForRole, prepareDlc2Turn, playDlc2Card, drawDlc2UpgradeChoices, finalizeDlc2Run } from "./core/dlc_engine.js";
+import { drawThreeRoles, computeRoleplaySync, buildStarterDeckForRole, prepareDlc2Turn, playDlc2Card, playDlc2Fallback, drawDlc2UpgradeChoices, finalizeDlc2Run } from "./core/dlc_engine.js";
 import { renderApp, renderGalleryModal, renderWorkshopModal, updateTopBadges, showToast } from "./ui/renderer.js";
 
 let state = createInitialState();
@@ -16,7 +16,7 @@ function copyResultText() {
   if (state.gameMode === "dlc1" && state.dlc1Sync) {
     head = `【善意過量 DLC1 角色扮演】扮演「${state.selectedRole.title}」同步率 ${state.dlc1Sync.pct}%（${state.dlc1Sync.grade}）`;
   } else if (state.gameMode === "dlc2" && state.dlc2Final) {
-    head = `【善意過量 DLC2 肉鴿構築】使用「${state.selectedRole.title}」總分 ${state.dlc2Final.avgScore} 分（${state.dlc2Final.rank}）`;
+    head = `【善意過量 DLC2 策略卡牌】使用「${state.selectedRole.title}」總分 ${state.dlc2Final.avgScore} 分（${state.dlc2Final.rank}）`;
   }
   const text = [
     head,
@@ -83,6 +83,7 @@ const handlers = {
     } else if (state.gameMode === "dlc2") {
       const { deck, sealedCardName } = buildStarterDeckForRole(role);
       state.dlc2Deck = deck;
+      state.dlc2Cooldowns = {};
       if (sealedCardName) showToast(`🔒 角色特性：已封印【${sealedCardName}】！`);
       prepareDlc2Turn(state, state.slot);
     }
@@ -166,6 +167,12 @@ const handlers = {
   onPlayDlc2Card(handIdx) {
     Sound.play("card");
     playDlc2Card(state, handIdx);
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+  onDlc2Fallback(mode) {
+    Sound.play("event");
+    playDlc2Fallback(state, mode);
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   },

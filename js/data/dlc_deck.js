@@ -39,6 +39,11 @@ export const CARD_TYPES = {
 export const DLC_DECK_CARDS = [
   {
     "id": "dk_arch20",
+    "validCategories": [
+      "teaching",
+      "report",
+      "club"
+    ],
     "name": "20 分鐘架構速成",
     "type": "empower",
     "icon": "📐",
@@ -91,6 +96,12 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_demo_step",
+    "validCategories": [
+      "teaching",
+      "report",
+      "club",
+      "daily"
+    ],
     "name": "示範第一步換你做",
     "type": "empower",
     "icon": "🪜",
@@ -143,6 +154,11 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_tool_kit",
+    "validCategories": [
+      "teaching",
+      "report",
+      "club"
+    ],
     "name": "神級模板＋教學連結",
     "type": "empower",
     "icon": "🧰",
@@ -195,6 +211,11 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_warm_listen",
+    "validCategories": [
+      "emotion",
+      "daily",
+      "teaching"
+    ],
     "name": "熱飲＋限時 20 分鐘傾聽",
     "type": "aigo",
     "icon": "☕",
@@ -247,6 +268,13 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_soft_no",
+    "validCategories": [
+      "daily",
+      "teaching",
+      "report",
+      "club",
+      "emotion"
+    ],
     "name": "先誇再拒・三明治話術",
     "type": "aigo",
     "icon": "🥪",
@@ -299,6 +327,12 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_humor_swap",
+    "validCategories": [
+      "daily",
+      "club",
+      "report",
+      "teaching"
+    ],
     "name": "幽默開玩笑談互惠",
     "type": "aigo",
     "icon": "😄",
@@ -351,6 +385,11 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_split_sheet",
+    "validCategories": [
+      "report",
+      "club",
+      "daily"
+    ],
     "name": "白紙黑字分工貢獻表",
     "type": "cooperate",
     "icon": "📋",
@@ -403,6 +442,11 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_flash_coop",
+    "validCategories": [
+      "report",
+      "club",
+      "teaching"
+    ],
     "name": "15 分鐘快閃共編局",
     "type": "cooperate",
     "icon": "⚡",
@@ -455,6 +499,11 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_scope_cut",
+    "validCategories": [
+      "club",
+      "report",
+      "daily"
+    ],
     "name": "提案縮小規模減法術",
     "type": "cooperate",
     "icon": "✂️",
@@ -507,6 +556,11 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_peer_bridge",
+    "validCategories": [
+      "teaching",
+      "club",
+      "daily"
+    ],
     "name": "媒合戰友／外部資源",
     "type": "cooperate",
     "icon": "🌐",
@@ -559,6 +613,13 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_timebox",
+    "validCategories": [
+      "daily",
+      "teaching",
+      "report",
+      "club",
+      "emotion"
+    ],
     "name": "精準時間上限：只幫 30 分",
     "type": "boundary",
     "icon": "⏱️",
@@ -611,6 +672,13 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_airplane",
+    "validCategories": [
+      "daily",
+      "teaching",
+      "report",
+      "club",
+      "emotion"
+    ],
     "name": "開啟飛航・先睡飽再說",
     "type": "boundary",
     "icon": "✈️",
@@ -663,6 +731,12 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_straight_no",
+    "validCategories": [
+      "report",
+      "daily",
+      "club",
+      "teaching"
+    ],
     "name": "直球拒絕：這是你的事",
     "type": "boundary",
     "icon": "🛑",
@@ -715,6 +789,12 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_allnighter",
+    "validCategories": [
+      "report",
+      "club",
+      "teaching",
+      "emotion"
+    ],
     "name": "灌冰美式・通宵全包",
     "type": "sacrifice",
     "icon": "🔥",
@@ -767,6 +847,11 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_wallet_hero",
+    "validCategories": [
+      "daily",
+      "club",
+      "emotion"
+    ],
     "name": "先墊錢再說・海派扛單",
     "type": "sacrifice",
     "icon": "💸",
@@ -819,6 +904,13 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_yes_bot",
+    "validCategories": [
+      "daily",
+      "teaching",
+      "report",
+      "club",
+      "emotion"
+    ],
     "name": "秒回「沒問題交給我」",
     "type": "sacrifice",
     "icon": "🤖",
