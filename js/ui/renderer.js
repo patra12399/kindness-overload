@@ -897,12 +897,18 @@ export function renderApp(state, handlers) {
     if (isDlc1 && state.dlc1Sync) {
       const s = state.dlc1Sync;
       const r = state.selectedRole;
-      const cmpRow = (lbl, actual, tgt) => `
-        <div class="cmp-row">
-          <span>${lbl}</span>
-          <span>實際 <strong>${actual}</strong> vs 目標 <strong>${tgt}</strong>（差距 ${Math.abs(actual - tgt)}）</span>
-        </div>
-      `;
+      const cmpRow = (lbl, actual, tgt) => {
+        let note = `差距 ${Math.abs(actual - tgt)}`;
+        if (tgt >= 65 && actual >= tgt) note = "✨ 超標達陣";
+        else if (tgt <= 30 && actual <= tgt) note = "✨ 完美到位";
+        else if (Math.abs(actual - tgt) <= 4) note = "✅ 精準命中";
+        return `
+          <div class="cmp-row">
+            <span>${lbl}</span>
+            <span>實際 <strong>${actual}</strong> vs 目標 <strong>${tgt}</strong>（${note}）</span>
+          </div>
+        `;
+      };
       specialHero = `
         <div class="sync-hero-box">
           <div class="sync-label">🎭 DLC 1 角色扮演評分｜扮演目標：${r.emoji} ${r.title}</div>

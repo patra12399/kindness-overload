@@ -9,32 +9,42 @@ export function drawThreeRoles() {
 }
 
 // --- DLC 1: Roleplay 1-100% Sync Scoring ---
+function axisPenalty(actual, tgt) {
+  // 高標型指標（目標 >= 65）：超標不扣分！
+  if (tgt >= 65) return actual >= tgt ? 0 : (tgt - actual);
+  // 低標型指標（目標 <= 30）：更低更入戲，不扣分！
+  if (tgt <= 30) return actual <= tgt ? 0 : (actual - tgt);
+  // 中間區間指標：±4 內視為精準命中不扣分
+  return Math.max(0, Math.abs(actual - tgt) - 4);
+}
+
 export function computeRoleplaySync(role, finalState, reachedEndingId, choiceTypesTaken) {
   const tgt = role.target;
   const dist = (
-    Math.abs(finalState.energy - tgt.energy) +
-    Math.abs(finalState.trust - tgt.trust) +
-    Math.abs(finalState.growth - tgt.growth) +
-    Math.abs(finalState.boundary - tgt.boundary)
+    axisPenalty(finalState.energy, tgt.energy) +
+    axisPenalty(finalState.trust, tgt.trust) +
+    axisPenalty(finalState.growth, tgt.growth) +
+    axisPenalty(finalState.boundary, tgt.boundary)
   ) / 4;
-  const statScore = Math.max(0, 70 * (1 - dist / 65));
+  const statScore = Math.max(0, 70 * (1 - dist / 55));
 
   const prefs = new Set(role.preferredChoices);
   const hitRatio = choiceTypesTaken.length > 0
     ? choiceTypesTaken.filter(c => prefs.has(c)).length / choiceTypesTaken.length
     : 0;
-  const behavScore = 20 * hitRatio;
+  // 考量隨機選項與強制事件，達 72% 行為吻合即給滿 20 分演技分
+  const behavScore = 20 * Math.min(1, hitRatio / 0.72);
   const endBonus = reachedEndingId === role.id ? 10 : 0;
 
   const pct = Math.round(Math.max(1, Math.min(100, statScore + behavScore + endBonus)));
   let grade = "C｜徹底破功啦！";
   let comment = "你的內心本能還是戰勝了劇本，演到一半直接變成原本的自己！";
-  if (pct >= 88) {
+  if (pct >= 90) {
     grade = "S｜金馬影帝級神還原！";
     comment = "太扯了！你完全抓到這位角色的核心精髓與行為慣性，從頭到尾零破功！";
-  } else if (pct >= 74) {
+  } else if (pct >= 75) {
     grade = "A｜超入戲實力派！";
-    comment = "絕大多數關鍵時刻都演得維妙維肖，只差一兩題就能完美貼合！";
+    comment = "絕大多數關鍵時刻都演得維妙維肖，只差一點點就能完美貼合！";
   } else if (pct >= 56) {
     grade = "B｜差點破功的雙面演員";
     comment = "你有努力照劇本走，但遇到某些熟人還是忍不住手滑選了別條路！";
