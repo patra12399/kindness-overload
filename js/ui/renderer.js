@@ -95,31 +95,53 @@ function renderBottomHud(state, handlers) {
 
   const lowCls = state.energy <= 28 ? "low" : "";
   const expanded = state.hudExpanded;
+  const d = state.lastDeltas;
+  const showDelta = (state.phase === "feedback" || state.phase === "dlc2_feedback") && d;
+
+  let deltaHtml = "";
+  if (showDelta) {
+    const pills = [];
+    const pushD = (lbl, v) => {
+      if (!v) return;
+      pills.push(`<span class="delta-chip ${v > 0 ? "delta-pos" : "delta-neg"}">${lbl} ${v > 0 ? "+" + v : v}</span>`);
+    };
+    pushD("⚡精力", d.energy); pushD("🤝信任", d.trust); pushD("🌱成長", d.growth); pushD("🛡️界線", d.boundary);
+    (state.lastCardTriggers || []).forEach(ct => pills.push(`<span class="delta-chip delta-card">${ct}</span>`));
+    if (pills.length > 0) {
+      deltaHtml = `<div class="hud-delta-row"><div class="hud-delta-lbl">📌 本回合數值變動</div><div class="delta-chips" style="margin:4px 0 0;">${pills.join("")}</div></div>`;
+    }
+  }
+
+  const debuffsHtml = (state.activeDebuffs && state.activeDebuffs.length > 0)
+    ? `<div class="hud-debuff-row">${state.activeDebuffs.map(db => `<span class="debuff-mini-pill">${db.icon} ${db.name}（${db.remTurns === -1 ? "常態" : `剩${db.remTurns}回合`}）</span>`).join("")}</div>`
+    : "";
 
   hud.innerHTML = `
     <div class="hud-card">
       <button type="button" id="btn-toggle-hud" class="hud-toggle-bar">
         <span class="hud-mini-summary">
-          📊 狀態儀表板（可收合）｜⚡ <strong>${state.energy}</strong>${state.energy <= 28 ? " ⚠️快斷電" : ""}
+          📊 ${showDelta ? "數值與本回合加減" : "狀態儀表板"}｜⚡ <strong>${state.energy}</strong>${state.energy <= 28 ? " ⚠️快斷電" : ""}
         </span>
-        <span class="hud-chevron">${expanded ? "收合 ▲" : "展開數值 ▼"}</span>
+        <span class="hud-chevron">${expanded ? "收合 ▲" : "點我看數值 ▼"}</span>
       </button>
       <div class="hud-body ${expanded ? "" : "hidden"}">
+        ${deltaHtml}
+        ${debuffsHtml}
         <div class="stats-grid">
           <div class="stat-item">
-            <div class="stat-row"><span>⚡ 精力值</span><span>${state.energy}</span></div>
+            <div class="stat-row"><span>⚡ 精力</span><span>${state.energy}</span></div>
             <div class="stat-track"><div class="stat-fill fill-energy ${lowCls}" style="width:${state.energy}%"></div></div>
           </div>
           <div class="stat-item">
-            <div class="stat-row"><span>🤝 團隊信任</span><span>${state.trust}</span></div>
+            <div class="stat-row"><span>🤝 信任</span><span>${state.trust}</span></div>
             <div class="stat-track"><div class="stat-fill fill-trust" style="width:${state.trust}%"></div></div>
           </div>
           <div class="stat-item">
-            <div class="stat-row"><span>🌱 他人成長</span><span>${state.growth}</span></div>
+            <div class="stat-row"><span>🌱 成長</span><span>${state.growth}</span></div>
             <div class="stat-track"><div class="stat-fill fill-growth" style="width:${state.growth}%"></div></div>
           </div>
           <div class="stat-item">
-            <div class="stat-row"><span>🛡️ 自我界線</span><span>${state.boundary}</span></div>
+            <div class="stat-row"><span>🛡️ 界線</span><span>${state.boundary}</span></div>
             <div class="stat-track"><div class="stat-fill fill-boundary" style="width:${state.boundary}%"></div></div>
           </div>
         </div>
@@ -551,8 +573,18 @@ export function renderApp(state, handlers) {
     else if (state.rolledCount <= 2) actionHint = `😵 腦袋有點卡住，只想到 ${state.currentChoices.length} 個回應`;
     else if (state.rolledCount >= 6) actionHint = `✨ 靈感大爆發！一口氣想到 ${state.currentChoices.length} 種回應`;
 
+    const debuffBanner = (state.activeDebuffs && state.activeDebuffs.length > 0) ? `
+      <div class="debuff-banner">
+        ${state.activeDebuffs.map(db => `
+          <div><strong>${db.icon} 狀態：${db.name}</strong> <span class="debuff-dur-tag">${db.remTurns === -1 ? "常態至週末" : `剩 ${db.remTurns} 回合`}</span></div>
+          <div class="debuff-banner-desc">${db.desc}</div>
+        `).join("")}
+      </div>
+    ` : "";
+
     main.innerHTML = `
       ${renderRoleBanner(state)}
+      ${debuffBanner}
       ${eventBanner}
       <section class="story-panel doodle-frame" style="--npc-color:${npc.color};--npc-bg:${npc.bg};">
         <div class="story-header">
@@ -592,7 +624,8 @@ export function renderApp(state, handlers) {
               conditional: ["probe-good", "🔍 透視：講明公平條件，兼顧界線與效率"],
               deflect: ["probe-neutral", "🔍 透視：省電安全下莊，關係平淡"],
               refuse: ["probe-warn", "🔍 透視：省電守底線，可能扣短期信任"],
-              extreme_refuse: ["probe-warn", "🔍 透視：極端開嗆！超傷信任且引爆關係結冰"]
+              extreme_refuse: ["probe-warn", "🔍 透視：極端開嗆！超傷信任且引爆關係結冰"],
+              joke: ["probe-neutral", "🤪 透視：純搞笑無效回應，幾乎不影響數值"]
             };
             const [pcls, ptxt] = map[ch.type] || ["probe-neutral", ""];
             probeHtml = `<div class="probe-hint ${pcls}">${ptxt}</div>`;
@@ -620,35 +653,30 @@ export function renderApp(state, handlers) {
   else if (state.phase === "feedback") {
     const fb = state.lastFeedback;
     const npc = fb.npc;
-    const d = fb.deltas;
-    const chips = [];
-    const fmt = (label, v) => {
-      if (v === 0) return;
-      chips.push(`<span class="delta-chip ${v > 0 ? "delta-pos" : "delta-neg"}">${label} ${v > 0 ? "+" + v : v}</span>`);
-    };
-    fmt("⚡ 精力", d.energy); fmt("🤝 信任", d.trust); fmt("🌱 成長", d.growth); fmt("🛡️ 界線", d.boundary);
-    fb.cardTriggers.forEach(ct => chips.push(`<span class="delta-chip delta-card">${ct}</span>`));
 
     main.innerHTML = `
       ${renderRoleBanner(state)}
       <section class="card doodle-frame">
         <div class="fb-header">
-          <span class="scene-tag">抉擇結果</span>
+          <span class="scene-tag">💬 現場後續</span>
           <span class="time-pill">${state.currentScene.day}</span>
         </div>
-        <div class="delta-chips">${chips.join("")}</div>
+        ${fb.earlyEndWarning ? `<div class="extreme-alert-box" style="background:#FEF2F2;border-color:#DC2626;color:#991B1B;">${fb.earlyEndWarning}</div>` : ""}
         ${fb.extremeWarning ? `<div class="extreme-alert-box">${fb.extremeWarning}</div>` : ""}
         <div class="npc-reaction-box npc-reaction-flex" style="background:${npc.bg};border-left:4px solid ${npc.color};">
           <img src="${npc.img}" alt="${npc.name}" class="react-avatar-img" />
           <div>
-            <div class="npc-react-title">${npc.name}（${npc.role}）的現場反應</div>
+            <div class="npc-react-title">${npc.name} 的反應</div>
             <p>${fb.npcReaction}</p>
           </div>
         </div>
-        <div class="feedback-box"><h4>⚡ 馬上發生的事</h4><p>${fb.short}</p></div>
-        <div class="feedback-box feedback-long"><h4>⏳ 悄悄埋下的後續伏筆</h4><p>${fb.long}</p></div>
+        <div class="feedback-box">
+          <p style="margin:0 0 6px;font-weight:700;color:#2F4154;">⚡ ${fb.short}</p>
+          <p style="margin:0;font-size:13px;color:#5A6B7C;">💡 ${fb.long}</p>
+        </div>
+        <div class="hud-peek-hint">👇 想知道精確加減分？點最下方「📊 數值與本回合加減」展開查看</div>
         <button id="btn-next" class="primary-btn" type="button">
-          ${state.slot >= TOTAL_TURNS ? (state.gameMode === "dlc1" ? "揭曉角色扮演 1–100% 同步率 →" : "揭曉 7 天心理測驗結局 →") : "前往下一天 →"}
+          ${state.earlyEndingId ? "⚡ 立即揭曉提前結局 →" : (state.slot >= TOTAL_TURNS ? (state.gameMode === "dlc1" ? "揭曉 1–100% 同步率 →" : "揭曉我的團隊結局 →") : "下一天 →")}
         </button>
       </section>
     `;
@@ -769,7 +797,7 @@ export function renderApp(state, handlers) {
           <span class="scene-tag">出牌結算：${fb.card.icon} ${getCardDisplayName(fb.card)}</span>
           <span class="time-pill">${state.currentScene.day}</span>
         </div>
-        <div class="delta-chips">${chips.join("")}</div>
+        <div class="hud-peek-hint">👇 想看這張牌的詳細加減分？點最下方「📊 數值與本回合加減」展開</div>
         <div class="feedback-box"><h4>🎯 情境相性判定</h4><p>${fb.ctxNote}${fb.roleTag ? `<br/><strong>${fb.roleTag.text}</strong>` : ""}</p></div>
         <div class="npc-reaction-box npc-reaction-flex" style="background:${npc.bg};border-left:4px solid ${npc.color};">
           <img src="${npc.img}" alt="${npc.name}" class="react-avatar-img" />

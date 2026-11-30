@@ -1,3 +1,4 @@
+import { RANDOM_DEBUFFS, FUNNY_JOKES } from "../data/debuffs.js";
 import { NPCS } from "../data/npcs.js";
 import { SCENES } from "../data/scenes.js";
 import { CARDS } from "../data/cards.js";
@@ -79,6 +80,11 @@ export function createInitialState() {
     hudExpanded: false,
     earlyEndingId: null,
     earlyEndingDay: null,
+    activeDebuffs: [],
+    debuffsTriggeredCount: 0,
+    newDebuffNotice: null,
+    lastDeltas: null,
+    lastCardTriggers: [],
     ending: null
   };
 }
@@ -185,6 +191,26 @@ export function prepareTurn(state, slot) {
     }
   }
 
+  // Tick existing temporary debuffs & occasionally roll 1 funny campus debuff (gentle rate, never frustrating)
+  state.newDebuffNotice = null;
+  state.activeDebuffs = (state.activeDebuffs || []).map(d => {
+    if (d.remTurns > 0) return { ...d, remTurns: d.remTurns - 1 };
+    return d;
+  }).filter(d => d.remTurns === -1 || d.remTurns > 0);
+
+  if (slot >= 2 && slot <= 6 && state.activeDebuffs.length === 0 && state.debuffsTriggeredCount < 2 && Math.random() < 0.22) {
+    const pick = RANDOM_DEBUFFS[Math.floor(Math.random() * RANDOM_DEBUFFS.length)];
+    state.activeDebuffs.push({ ...pick, remTurns: pick.duration });
+    state.debuffsTriggeredCount += 1;
+    state.newDebuffNotice = pick;
+  }
+
+  // Inject 0-1 hilarious useless joke response on normal turns (55% chance)
+  if (!state.isForcedOnly && Math.random() < 0.55) {
+    const joke = FUNNY_JOKES[Math.floor(Math.random() * FUNNY_JOKES.length)];
+    choices = shuffle([...choices, { ...joke, isJoke: true }]);
+  }
+
   state.currentChoices = choices;
   state.armedCardId = null;
   state.probeActive = false;
@@ -270,10 +296,23 @@ export function resolveChoice(state, choiceIdx) {
     }
   }
 
+  // Apply any active funny campus debuffs
+  const fxObj = { energy: de, trust: dt, growth: dg, boundary: db };
+  (state.activeDebuffs || []).forEach(db => {
+    const def = RANDOM_DEBUFFS.find(x => x.id === db.id);
+    if (def && def.apply) {
+      const msg = def.apply(fxObj, choice.type);
+      if (msg) cardTriggers.push(msg);
+    }
+  });
+  de = fxObj.energy; dt = fxObj.trust; dg = fxObj.growth; db = fxObj.boundary;
+
   state.energy = clamp(state.energy + de);
   state.trust = clamp(state.trust + dt);
   state.growth = clamp(state.growth + dg);
   state.boundary = clamp(state.boundary + db);
+  state.lastDeltas = { energy: de, trust: dt, growth: dg, boundary: db };
+  state.lastCardTriggers = cardTriggers.slice();
   state.depDebt = Math.max(0, state.depDebt + depDelta);
   state.emoDrain += emoDelta;
 
@@ -323,7 +362,7 @@ export function resolveChoice(state, choiceIdx) {
 
   state.lastFeedback = {
     npc,
-    npcReaction: formatNpcText(npc.reactions[choice.type] || "", npc.name),
+    npcReaction: choice.type === "joke" ? `${npc.name}愣了三秒忍不住笑出來：「你認真的嗎？算了我自己想辦法啦哈哈哈！」` : formatNpcText(npc.reactions[choice.type] || "", npc.name),
     short: formatNpcText(choice.short, npc.name),
     long: formatNpcText(choice.long, npc.name),
     extremeWarning,

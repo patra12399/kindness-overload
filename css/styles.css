@@ -1222,3 +1222,45 @@ body {
   color: #2F4154;
   border: 1px solid rgba(47,65,84,0.18);
 }
+
+/* ==================== v6.2 幽默 Debuff 與精簡回饋樣式 ==================== */
+.debuff-banner {
+  background: #FFF7ED;
+  border: 2px dashed #EA580C;
+  border-radius: 14px;
+  padding: 9px 13px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #9A3412;
+  text-align: left;
+}
+.debuff-dur-tag {
+  display: inline-block;
+  background: #FFEDD5;
+  color: #9A3412;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+.debuff-banner-desc { font-size: 12.5px; color: #7C2D12; margin-top: 2px; }
+.hud-delta-row {
+  background: #F7F3EA;
+  border-radius: 10px;
+  padding: 7px 9px;
+  margin-bottom: 8px;
+}
+.hud-delta-lbl { font-size: 11.5px; font-weight: 800; color: #4A5D6E; }
+.hud-debuff-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.debuff-mini-pill {
+  font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: #FFEDD5; color: #9A3412; border: 1px solid #FDBA74;
+}
+.hud-peek-hint {
+  font-size: 12px;
+  color: #6B7F90;
+  text-align: center;
+  margin: 8px 0 12px;
+  font-weight: 700;
+}

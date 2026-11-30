@@ -166,6 +166,8 @@ export function playDlc2Card(state, handIdx) {
   state.trust = clamp(state.trust + fx.trust);
   state.growth = clamp(state.growth + fx.growth);
   state.boundary = clamp(state.boundary + fx.boundary);
+  state.lastDeltas = { ...fx };
+  state.lastCardTriggers = roleTag ? [roleTag.text] : [];
 
   const nst = state.npcState[state.currentNpcId];
   nst.encounters += 1;
