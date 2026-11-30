@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>善意過量：你是不是團隊裡的濫好人？</title>
+  <title>善意過量：本體＋雙 DLC 兒童塗鴉完整版</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -11,22 +11,22 @@
     <header class="topbar">
       <div class="brand-mini">
         <span class="brand-dot"></span>
-        <span>善意過量・大學生存心理測驗</span>
+        <span>善意過量・塗鴉版</span>
       </div>
       <div class="topbar-actions">
-        <button id="btn-sound" class="icon-btn" type="button">🔊 音效</button>
-        <button id="btn-gallery" class="icon-btn" type="button">📖 圖鑑 <span id="gallery-count">0/12</span></button>
+        <button id="btn-sound" class="icon-btn" type="button">🔊</button>
+        <button id="btn-workshop" class="icon-btn" type="button">🛠️ 工坊 ✨<span id="meta-points-badge">12</span></button>
+        <button id="btn-gallery" class="icon-btn" type="button">📖 <span id="gallery-count">0/12</span></button>
       </div>
     </header>
 
     <div id="top-progress" class="top-progress hidden"></div>
-
     <main id="main-view"></main>
-
     <section id="hand-tray" class="hand-tray hidden"></section>
     <footer id="bottom-hud" class="bottom-hud hidden"></footer>
   </div>
 
+  <!-- 12 Endings Gallery Modal -->
   <div id="modal-gallery" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-head">
@@ -34,14 +34,31 @@
         <button id="btn-close-gallery" class="icon-btn" type="button">✕ 關閉</button>
       </div>
       <p style="font-size:0.82rem;color:var(--ink-muted);margin:0 0 12px;">
-        每局從 50 個校園事件中依時間軸與 6 選 3 立體夥伴 因果連鎖串聯 7 天，還有 10% 不可抗拒突發插曲。快來收集全部 12 種結局！
+        不論玩本體版、DLC 1 角色扮演或 DLC 2 肉鴿構築，解鎖的結局都會收錄在這裡！
       </p>
       <div id="gallery-grid" class="gallery-grid"></div>
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <!-- DLC 2 Meta Card Workshop Modal -->
+  <div id="modal-workshop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🛠️ DLC 2 局外卡牌工坊</h3>
+        <button id="btn-close-workshop" class="icon-btn" type="button">✕ 關閉</button>
+      </div>
+      <p style="font-size:0.8rem;color:var(--ink-muted);margin:0 0 10px;">
+        消耗「✨ 覺察點數」自由調整每張肉鴿卡牌的加減分（每項可微調 -4～+4，調低會退還點數！），完成任何一局即可賺取更多點數。
+      </p>
+      <div class="ws-header-bar">
+        <span>✨ 可用覺察點數：<strong id="workshop-pts">12</strong></span>
+        <button id="btn-reset-workshop" class="icon-btn" type="button">🔄 重置退點</button>
+      </div>
+      <div id="workshop-body" class="ws-list"></div>
+    </div>
+  </div>
 
+  <div id="toast" class="toast hidden"></div>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

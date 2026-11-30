@@ -827,3 +827,98 @@ body {
   flex-shrink: 0;
   background: #FAF6EF;
 }
+
+
+/* v5.0 Dual DLC & Meta Workshop Styles */
+.mode-hub { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.mode-btn {
+  width: 100%; text-align: left; border-radius: 15px; padding: 13px 15px; cursor: pointer;
+  border: 2px solid #2F4154; border-bottom-width: 4px; font-family: inherit;
+  transition: transform 0.12s ease, background 0.14s ease;
+}
+.mode-btn:hover { transform: translateY(-1px); }
+.mode-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+.mode-base { background: #2F4154; color: #FFF; }
+.mode-base p { color: #DDEBE3 !important; }
+.mode-dlc1 { background: #F7EEDB; color: #2F4154; }
+.mode-dlc2 { background: #E7F2EC; color: #2F4154; }
+.mode-btn-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 900; font-size: 0.96rem; margin-bottom: 4px; }
+.mode-btn p { margin: 0; font-size: 0.8rem; line-height: 1.45; color: var(--ink-muted); }
+.mode-tag { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.22); }
+.dlc1-tag { background: #EED5A3; color: #704B12; }
+.dlc2-tag { background: #BCD9C8; color: #214D39; }
+
+.role-pick-list { display: flex; flex-direction: column; gap: 11px; }
+.role-pick-card {
+  width: 100%; text-align: left; background: var(--surface-white);
+  border: 2px solid var(--ink); border-bottom-width: 4px; border-radius: 15px;
+  padding: 13px 14px; cursor: pointer; font-family: inherit;
+}
+.role-pick-card:hover { background: var(--sage-soft); }
+.role-pick-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.role-pick-name { font-size: 1.05rem; font-weight: 900; color: var(--ink); }
+.role-pick-traits { margin: 0 0 8px; font-size: 0.86rem; color: var(--ink); }
+.role-dlc1-tip { background: var(--ochre-soft); border-radius: 8px; padding: 7px 10px; font-size: 0.78rem; font-weight: 700; color: #704B12; }
+.role-dlc2-mods { display: flex; flex-direction: column; gap: 4px; font-size: 0.77rem; font-weight: 700; }
+.mod-buff { color: #214D39; }
+.mod-debuff { color: #8F3D27; }
+.mod-seal { color: var(--ink-muted); }
+
+.role-mission-bar {
+  background: var(--ochre-soft); border: 1.5px solid #D9BC84; border-radius: 12px;
+  padding: 9px 12px; margin-bottom: 10px; font-size: 0.82rem; color: var(--ink);
+}
+.role-dlc2-bar { background: var(--sage-soft); border-color: var(--sage-border); }
+.role-mission-sub { font-size: 0.75rem; color: var(--ink-muted); margin-top: 2px; line-height: 1.4; }
+
+/* DLC 2 Hand Cards */
+.dlc2-hand-grid { display: flex; flex-direction: column; gap: 10px; }
+.dlc2-card-btn {
+  width: 100%; text-align: left; background: #FFFDF9;
+  border: 2px solid var(--sage-border); border-bottom: 4px solid var(--sage-shadow);
+  border-radius: 14px; padding: 12px 13px; cursor: pointer; font-family: inherit;
+  transition: transform 0.12s ease, background 0.14s ease;
+}
+.dlc2-card-btn:hover { background: var(--sage-soft); border-color: var(--ink); transform: translateY(-1px); }
+.dlc2-card-btn.card-buff { border-color: #4A8C6A; background: #F0F9F4; }
+.dlc2-card-btn.card-debuff { border-color: #D08670; background: #FDF3F0; }
+.dlc2-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+.dlc2-card-title { font-size: 0.94rem; font-weight: 900; color: var(--ink); }
+.lvl-pill { font-style: normal; font-size: 0.72rem; background: var(--ink); color: #FFF; padding: 1px 6px; border-radius: 999px; margin-left: 4px; }
+.dlc2-card-desc { font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 5px; }
+.dlc2-ctx-note { font-size: 0.79rem; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+.dlc2-role-tag { font-size: 0.74rem; font-weight: 800; padding: 3px 7px; border-radius: 6px; margin-bottom: 6px; display: inline-block; }
+.dlc2-role-tag.buff { background: #D6EFE1; color: #1F4E37; }
+.dlc2-role-tag.debuff { background: #FADFD6; color: #8A321B; }
+.dlc2-stat-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.c-stat { font-size: 0.75rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+.c-pos { background: var(--sage-soft); color: var(--sage-deep); }
+.c-neg { background: var(--terra-soft); color: #8F3D27; }
+.up-section-lbl { font-size: 0.82rem; font-weight: 900; color: var(--ink-muted); margin: 8px 0 6px; }
+
+/* Sync & DLC2 Result Hero */
+.sync-hero-box {
+  background: var(--ochre-soft); border: 2px solid #2F4154; border-radius: 15px;
+  padding: 15px; text-align: center; margin-bottom: 16px;
+}
+.dlc2-hero-box { background: var(--sage-soft); }
+.sync-label { font-size: 0.8rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 4px; }
+.sync-pct { font-size: 2.6rem; font-weight: 900; color: var(--ink); line-height: 1.1; }
+.sync-grade { font-size: 1rem; font-weight: 900; color: #8A4322; margin: 4px 0 6px; }
+.sync-comment { font-size: 0.85rem; margin: 0 0 10px; color: var(--ink); }
+.cmp-grid { display: flex; flex-direction: column; gap: 4px; text-align: left; background: rgba(255,255,255,0.75); border-radius: 10px; padding: 9px 11px; font-size: 0.79rem; margin-bottom: 10px; }
+.cmp-row { display: flex; justify-content: space-between; }
+.meta-reward-pill { display: inline-block; background: var(--ink); color: #FFF; font-size: 0.76rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+
+/* Meta Workshop Modal */
+.ws-header-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--ochre-soft); border-radius: 10px; padding: 9px 12px; margin-bottom: 12px; font-size: 0.84rem; font-weight: 800; }
+.ws-list { display: flex; flex-direction: column; gap: 9px; }
+.ws-card { background: var(--surface-white); border: 1px solid var(--border); border-radius: 11px; padding: 10px 11px; }
+.ws-card-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; margin-bottom: 7px; }
+.ws-type-pill { font-size: 0.69rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.ws-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.ws-stat { display: flex; justify-content: space-between; align-items: center; background: var(--surface); border-radius: 8px; padding: 4px 7px; font-size: 0.76rem; }
+.ws-delta { font-style: normal; color: #34604E; font-weight: 800; margin-left: 2px; }
+.ws-btns { display: flex; gap: 4px; }
+.ws-btn { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--ink); background: #FFF; font-weight: 900; cursor: pointer; line-height: 1; }
+.ws-btn:disabled { opacity: 0.35; cursor: not-allowed; }
