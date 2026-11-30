@@ -492,11 +492,28 @@ export function renderApp(state, handlers) {
     document.getElementById("btn-back-cover").addEventListener("click", handlers.onBackCover);
   }
 
-  // ================= 2.5 CAST REVEAL (DEDICATED PARTNER PAGE) =================
+  // ================= 2.5 CAST REVEAL (DEDICATED PARTNER + OPENING EVENT PAGE) =================
   else if (state.phase === "cast_reveal") {
     const isDlc2 = state.gameMode === "dlc2";
+    const op = state.openingEvent;
+    const opCard = op ? `
+      <div class="opening-card opening-${op.tier || "normal"}">
+        <div class="opening-head">
+          <span class="opening-title">${op.icon} 本週隨機開局：${op.title}</span>
+          <span class="opening-badge">${op.tier === "disaster" ? "⚠️ 地獄難度" : (op.tier === "lucky" ? "✨ 好運加成" : (op.tier === "tough" ? "🌧️ 逆風起手" : "🎲 特色起手"))}</span>
+        </div>
+        <p class="opening-desc">${op.desc}</p>
+        <div class="opening-stats">
+          <span class="stat-mini-chip">⚡ 精力 ${op.stats.energy}</span>
+          <span class="stat-mini-chip">🤝 信任 ${op.stats.trust}</span>
+          <span class="stat-mini-chip">🌱 成長 ${op.stats.growth}</span>
+          <span class="stat-mini-chip">🛡️ 界線 ${op.stats.boundary}</span>
+        </div>
+      </div>
+    ` : "";
     main.innerHTML = `
       ${renderRoleBanner(state)}
+      ${opCard}
       <section class="card doodle-frame">
         <div class="step-flow-pill">👥 ${isDlc2 ? "開局預告" : "步驟 1 / 2"}｜本週登場夥伴（6 選 3）</div>
         <h2 class="draft-title">這週會遇到這 3 位夥伴</h2>

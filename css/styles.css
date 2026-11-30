@@ -1264,3 +1264,46 @@ body {
   margin: 8px 0 12px;
   font-weight: 700;
 }
+
+/* ==================== v6.3 隨機開局事件卡片 ==================== */
+.opening-card {
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border: 2px solid #2F4154;
+  background: #FAF6EE;
+  text-align: left;
+}
+.opening-disaster {
+  background: #FEF2F2;
+  border-color: #DC2626;
+}
+.opening-lucky {
+  background: #ECFDF5;
+  border-color: #059669;
+}
+.opening-tough {
+  background: #FFF7ED;
+  border-color: #EA580C;
+}
+.opening-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.opening-title { font-size: 15px; font-weight: 900; color: #2F4154; }
+.opening-disaster .opening-title { color: #991B1B; }
+.opening-badge {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.85);
+  color: #2F4154;
+  border: 1px solid rgba(47,65,84,0.2);
+}
+.opening-desc { margin: 0 0 8px; font-size: 13px; color: #36495B; line-height: 1.45; }
+.opening-stats { display: flex; flex-wrap: wrap; gap: 6px; }

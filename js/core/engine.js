@@ -1,3 +1,4 @@
+import { OPENING_EVENTS } from "../data/openings.js";
 import { RANDOM_DEBUFFS, FUNNY_JOKES } from "../data/debuffs.js";
 import { NPCS } from "../data/npcs.js";
 import { SCENES } from "../data/scenes.js";
@@ -44,13 +45,15 @@ export function createInitialState() {
     npcState[id] = { bond: 0, dep: 0, growth: 0, encounters: 0 };
   });
 
+  const opening = OPENING_EVENTS[Math.floor(Math.random() * OPENING_EVENTS.length)];
   return {
-    phase: "cover", // cover | draft | scene | feedback | result
+    phase: "cover", // cover | cast_reveal | draft | scene | feedback | result
     slot: 1,
-    energy: 100,
-    trust: 45,
-    growth: 25,
-    boundary: 35,
+    openingEvent: opening,
+    energy: opening.stats.energy,
+    trust: opening.stats.trust,
+    growth: opening.stats.growth,
+    boundary: opening.stats.boundary,
     depDebt: 0,
     emoDrain: 0,
     empowerCount: 0,
