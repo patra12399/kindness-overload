@@ -120,7 +120,8 @@ export const SCENES = [
         "short": "{npc}整個傻眼回一句「有必要這麼兇嗎」，氣氛降至冰點。",
         "long": "雖然從此沒人敢再麻煩你，但人際裂痕立刻擴大。"
       }
-    ]
+    ],
+    "sceneTag": "errand"
   },
   {
     "id": "s1_xiaoyu_ppt",
@@ -128,7 +129,7 @@ export const SCENES = [
     "day": "週一 10:20",
     "tag": "簡報急救",
     "category": "teaching",
-    "title": "學弟的純文字地獄簡報",
+    "title": "{npc}的純文字地獄簡報",
     "desc": "下課走廊上，{npc}抱著筆電快哭出來：「欸，我週三通識要上台，但我把字貼上去簡報超像長輩圖…你每次簡報都像設計系做的，可以幫我救一下嗎？」",
     "choices": [
       {
@@ -243,7 +244,8 @@ export const SCENES = [
         "short": "{npc}臉瞬間漲紅低頭道謝就閃人，場面超尷尬。",
         "long": "直球開嗆嚇跑了伸手黨，但也留下難纏的社交後座力。"
       }
-    ]
+    ],
+    "sceneTag": "skill_help"
   },
   {
     "id": "s1_chenghan_notes",
@@ -366,7 +368,8 @@ export const SCENES = [
         "short": "群組徹底死寂，沒人敢再標記你，但團隊氣氛直接炸裂。",
         "long": "強硬開嗆雖然爽快，後面可能會面臨被孤立的連鎖反應。"
       }
-    ]
+    ],
+    "sceneTag": "team_work"
   },
   {
     "id": "s1_yijun_poster",
@@ -489,7 +492,8 @@ export const SCENES = [
         "short": "群組徹底死寂，沒人敢再標記你，但團隊氣氛直接炸裂。",
         "long": "強硬開嗆雖然爽快，後面可能會面臨被孤立的連鎖反應。"
       }
-    ]
+    ],
+    "sceneTag": "team_work"
   },
   {
     "id": "s1_xiaohan_lunch",
@@ -612,7 +616,8 @@ export const SCENES = [
         "short": "空氣瞬間凝結，{npc}眼眶一紅直接轉身離開。",
         "long": "講得太狠雖然立刻清靜，但極可能引爆人際結冰連鎖。"
       }
-    ]
+    ],
+    "sceneTag": "emotion"
   },
   {
     "id": "s2_azhe_dinner",
@@ -620,7 +625,7 @@ export const SCENES = [
     "day": "週一 18:10",
     "tag": "宿舍跑腿",
     "category": "daily",
-    "title": "室友請你「順便」代買晚餐",
+    "title": "{npc}請你「順便」代買晚餐",
     "desc": "你換好鞋準備出門買晚餐，正在打遊戲的{npc}頭也沒回喊一聲：「欸你要去後門喔？順便幫我帶一份雞腿便當加巷口那家微糖綠，謝啦！」兩家店剛好一左一右要多繞十分鐘。",
     "choices": [
       {
@@ -735,7 +740,8 @@ export const SCENES = [
         "short": "{npc}整個傻眼回一句「有必要這麼兇嗎」，氣氛降至冰點。",
         "long": "雖然從此沒人敢再麻煩你，但人際裂痕立刻擴大。"
       }
-    ]
+    ],
+    "sceneTag": "errand"
   },
   {
     "id": "s2_xiaoyu_course",
@@ -743,7 +749,7 @@ export const SCENES = [
     "day": "週一 19:20",
     "tag": "選課求助",
     "category": "teaching",
-    "title": "大一直屬的選課系統大當機",
+    "title": "{npc}的選課系統大當機",
     "desc": "{npc}狂傳十張選課截圖：「欸，通識跟必選修規則我看得頭好痛！你可以直接幫我排一份涼又甜的課表嗎？我照你排的填志願就好！」",
     "choices": [
       {
@@ -858,7 +864,8 @@ export const SCENES = [
         "short": "{npc}臉瞬間漲紅低頭道謝就閃人，場面超尷尬。",
         "long": "直球開嗆嚇跑了伸手黨，但也留下難纏的社交後座力。"
       }
-    ]
+    ],
+    "sceneTag": "skill_help"
   },
   {
     "id": "s2_chenghan_powerbank",
@@ -981,7 +988,8 @@ export const SCENES = [
         "short": "{npc}整個傻眼回一句「有必要這麼兇嗎」，氣氛降至冰點。",
         "long": "雖然從此沒人敢再麻煩你，但人際裂痕立刻擴大。"
       }
-    ]
+    ],
+    "sceneTag": "errand"
   },
   {
     "id": "s2_yijun_groupbuy",
@@ -1104,7 +1112,8 @@ export const SCENES = [
         "short": "群組徹底死寂，沒人敢再標記你，但團隊氣氛直接炸裂。",
         "long": "強硬開嗆雖然爽快，後面可能會面臨被孤立的連鎖反應。"
       }
-    ]
+    ],
+    "sceneTag": "money"
   },
   {
     "id": "s2_xiaohan_trash",
@@ -1227,7 +1236,8 @@ export const SCENES = [
         "short": "空氣瞬間凝結，{npc}眼眶一紅直接轉身離開。",
         "long": "講得太狠雖然立刻清靜，但極可能引爆人際結冰連鎖。"
       }
-    ]
+    ],
+    "sceneTag": "emotion"
   },
   {
     "id": "s3_chenghan_report",
@@ -1350,7 +1360,8 @@ export const SCENES = [
         "short": "群組徹底死寂，沒人敢再標記你，但團隊氣氛直接炸裂。",
         "long": "強硬開嗆雖然爽快，後面可能會面臨被孤立的連鎖反應。"
       }
-    ]
+    ],
+    "sceneTag": "team_work"
   },
   {
     "id": "s3_xiaoyu_stage",
@@ -1473,7 +1484,8 @@ export const SCENES = [
         "short": "{npc}臉瞬間漲紅低頭道謝就閃人，場面超尷尬。",
         "long": "直球開嗆嚇跑了伸手黨，但也留下難纏的社交後座力。"
       }
-    ]
+    ],
+    "sceneTag": "skill_help"
   },
   {
     "id": "s3_azhe_scooter",
@@ -1596,7 +1608,8 @@ export const SCENES = [
         "short": "{npc}整個傻眼回一句「有必要這麼兇嗎」，氣氛降至冰點。",
         "long": "雖然從此沒人敢再麻煩你，但人際裂痕立刻擴大。"
       }
-    ]
+    ],
+    "sceneTag": "errand"
   },
   {
     "id": "s3_yijun_survey",
@@ -1719,7 +1732,8 @@ export const SCENES = [
         "short": "群組徹底死寂，沒人敢再標記你，但團隊氣氛直接炸裂。",
         "long": "強硬開嗆雖然爽快，後面可能會面臨被孤立的連鎖反應。"
       }
-    ]
+    ],
+    "sceneTag": "social_invite"
   },
   {
     "id": "s3_xiaohan_english",
@@ -1842,7 +1856,8 @@ export const SCENES = [
         "short": "{npc}臉瞬間漲紅低頭道謝就閃人，場面超尷尬。",
         "long": "直球開嗆嚇跑了伸手黨，但也留下難纏的社交後座力。"
       }
-    ]
+    ],
+    "sceneTag": "skill_help"
   },
   {
     "id": "s4_yijun_takeover",
@@ -1965,7 +1980,8 @@ export const SCENES = [
         "short": "群組徹底死寂，沒人敢再標記你，但團隊氣氛直接炸裂。",
         "long": "強硬開嗆雖然爽快，後面可能會面臨被孤立的連鎖反應。"
       }
-    ]
+    ],
+    "sceneTag": "team_work"
   },
   {
     "id": "s4_azhe_cleanup",
@@ -1973,7 +1989,7 @@ export const SCENES = [
     "day": "週三 21:10",
     "tag": "善後危機",
     "category": "daily",
-    "title": "聚餐完滿桌殘局，室友直接躺平",
+    "title": "聚餐完滿桌殘局，{npc}直接躺平",
     "desc": "剛在交誼廳跟{npc}和幾個朋友吃完外送聚餐，大家聊完天陸續閃人，{npc}吃飽喝足直接回房躺床滑手機。桌上還留著七八個空餐盒、灑出來的飲料跟沒分類的垃圾。",
     "choices": [
       {
@@ -2088,7 +2104,8 @@ export const SCENES = [
         "short": "{npc}整個傻眼回一句「有必要這麼兇嗎」，氣氛降至冰點。",
         "long": "雖然從此沒人敢再麻煩你，但人際裂痕立刻擴大。"
       }
-    ]
+    ],
+    "sceneTag": "errand"
   },
   {
     "id": "s4_xiaoyu_budget",
@@ -2097,7 +2114,7 @@ export const SCENES = [
     "tag": "行政卡關",
     "category": "teaching",
     "title": "剛接總務的{npc}，Excel 公式全炸",
-    "desc": "剛當上社團總務的{npc}抱著一疊揉皺的發票快哭出來：「課指組說週五沒交核銷表就不撥款，但我 Excel 公式全顯示 #REF!，欸可以幫我把這疊全重算嗎？」",
+    "desc": "剛當上{npc}抱著一疊揉皺的發票快哭出來：「課指組說週五沒交核銷表就不撥款，但我 Excel 公式全顯示 #REF!，欸可以幫我把這疊全重算嗎？」",
     "choices": [
       {
         "text": "「發票先放我這，我今晚熬夜幫你全部重新打完核平！」",
@@ -2211,7 +2228,8 @@ export const SCENES = [
         "short": "{npc}臉瞬間漲紅低頭道謝就閃人，場面超尷尬。",
         "long": "直球開嗆嚇跑了伸手黨，但也留下難纏的社交後座力。"
       }
-    ]
+    ],
+    "sceneTag": "skill_help"
   },
   {
     "id": "s4_chenghan_sponsor",
@@ -2334,7 +2352,8 @@ export const SCENES = [
         "short": "群組徹底死寂，沒人敢再標記你，但團隊氣氛直接炸裂。",
         "long": "強硬開嗆雖然爽快，後面可能會面臨被孤立的連鎖反應。"
       }
-    ]
+    ],
+    "sceneTag": "team_work"
   },
   {
     "id": "s4_xiaohan_shift",
@@ -2457,7 +2476,8 @@ export const SCENES = [
         "short": "空氣瞬間凝結，{npc}眼眶一紅直接轉身離開。",
         "long": "講得太狠雖然立刻清靜，但極可能引爆人際結冰連鎖。"
       }
-    ]
+    ],
+    "sceneTag": "errand"
   },
   {
     "id": "s5_xiaohan_midnight",
@@ -2580,7 +2600,8 @@ export const SCENES = [
         "short": "空氣瞬間凝結，{npc}眼眶一紅直接轉身離開。",
         "long": "講得太狠雖然立刻清靜，但極可能引爆人際結冰連鎖。"
       }
-    ]
+    ],
+    "sceneTag": "emotion"
   },
   {
     "id": "s5_azhe_breakup",
@@ -2588,7 +2609,7 @@ export const SCENES = [
     "day": "週四 22:30",
     "tag": "失戀陪聊",
     "category": "emotion",
-    "title": "室友剛分手，拉你去夜市逛整晚",
+    "title": "{npc}剛分手，拉你去夜市逛整晚",
     "desc": "晚上十點半，剛跟女友分手的{npc}眼神放空地站你桌邊：「我待在房間快窒息了，陪我去夜市散步吃宵夜好不好？我需要有人聽我吐苦水一整晚。」但你明天早上有小考還沒念完。",
     "choices": [
       {
@@ -2703,7 +2724,8 @@ export const SCENES = [
         "short": "空氣瞬間凝結，{npc}眼眶一紅直接轉身離開。",
         "long": "講得太狠雖然立刻清靜，但極可能引爆人際結冰連鎖。"
       }
-    ]
+    ],
+    "sceneTag": "emotion"
   },
   {
     "id": "s5_chenghan_resume",
@@ -2826,7 +2848,8 @@ export const SCENES = [
         "short": "{npc}臉瞬間漲紅低頭道謝就閃人，場面超尷尬。",
         "long": "直球開嗆嚇跑了伸手黨，但也留下難纏的社交後座力。"
       }
-    ]
+    ],
+    "sceneTag": "skill_help"
   },
   {
     "id": "s5_yijun_vent",
@@ -2949,7 +2972,8 @@ export const SCENES = [
         "short": "空氣瞬間凝結，{npc}眼眶一紅直接轉身離開。",
         "long": "講得太狠雖然立刻清靜，但極可能引爆人際結冰連鎖。"
       }
-    ]
+    ],
+    "sceneTag": "emotion"
   },
   {
     "id": "s5_xiaoyu_freework",
@@ -2957,7 +2981,7 @@ export const SCENES = [
     "day": "週四 22:00",
     "tag": "免費勞務",
     "category": "daily",
-    "title": "學弟幫系學會找你免費修 30 張照",
+    "title": "{npc}幫系學會找你免費修 30 張照",
     "desc": "晚上十點，{npc}不好意思地傳來三十張活動照片：「欸，系學會叫我明天交精修照但我不會用 Lightroom…你拍照修圖最神了，可以幫我調亮去背一下嗎？之後請你吃宵夜！」",
     "choices": [
       {
@@ -3072,7 +3096,8 @@ export const SCENES = [
         "short": "{npc}整個傻眼回一句「有必要這麼兇嗎」，氣氛降至冰點。",
         "long": "雖然從此沒人敢再麻煩你，但人際裂痕立刻擴大。"
       }
-    ]
+    ],
+    "sceneTag": "skill_help"
   },
   {
     "id": "s6_xiaoyu_ppt_backlash",
@@ -3197,7 +3222,8 @@ export const SCENES = [
       }
     ],
     "requiresNpcDep": true,
-    "chainHint": "因為你上半週直接幫{npc}代勞，他已經習慣把空白檔丟給你了"
+    "chainHint": "因為你上半週直接幫{npc}代勞，他已經習慣把空白檔丟給你了",
+    "sceneTag": "skill_help"
   },
   {
     "id": "s6_xiaoyu_ppt_payoff",
@@ -3279,50 +3305,51 @@ export const SCENES = [
         "long": "雖然守住習慣，但不小心澆熄了一點學弟的熱情。"
       },
       {
-        "text": "「看你弄這麼痛苦我直接幫你全做好算了，連下次的範本我也順便幫你先建好！」",
+        "text": "「太感動了！那我這週順便幫你把全部通識報告的簡報也都升級一遍！」",
         "type": "extreme_overhelp",
         "fx": {
-          "energy": -19,
-          "trust": 11,
-          "growth": -11,
-          "boundary": -11
+          "energy": -16,
+          "trust": 10,
+          "growth": -7,
+          "boundary": -9
         },
-        "dep": 3,
+        "dep": 2,
         "emoDrain": 0,
-        "short": "{npc}崇拜到不行，你卻不知不覺把自己綁成終身免費代工。",
-        "long": "完全剝奪對方練習機會，極端依賴連鎖即將啟動。"
+        "short": "{npc}嚇到連忙說不用啦，但你還是忍不住幫到底。",
+        "long": "對方已經獨立了，別又把責任搶回自己身上。"
       },
       {
-        "text": "「我先做第一步示範給你看，第二步你做我旁邊看，確認會了後面交給你發揮！」",
+        "text": "「超讚！把你的排版心得寫成三點小筆記貼系群，造福更多同學！」",
         "type": "empower",
         "fx": {
-          "energy": -8,
-          "trust": 7,
-          "growth": 11,
-          "boundary": 6
+          "energy": 5,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 5
         },
         "dep": 0,
         "emoDrain": 0,
-        "short": "手把手帶過第一步後，{npc}突然開竅越做越順手！",
-        "long": "標準的鷹架帶練，短期多花十分鐘換來長久省心。"
+        "short": "{npc}開心分享出去，全系都誇你們這組超有料。",
+        "long": "讓正向成長擴散出去，大家都變強！"
       },
       {
-        "text": "「網路上教學一堆都不會自己查嗎？一直伸手很煩耶，自己想辦法啦！」",
+        "text": "「喔不錯啦，反正你以後別再拿空白檔來煩我就好。」",
         "type": "extreme_refuse",
         "fx": {
-          "energy": 5,
-          "trust": -15,
-          "growth": 0,
-          "boundary": 10
+          "energy": 4,
+          "trust": -12,
+          "growth": -1,
+          "boundary": 7
         },
-        "dep": -2,
+        "dep": 0,
         "emoDrain": 0,
-        "short": "{npc}臉瞬間漲紅低頭道謝就閃人，場面超尷尬。",
-        "long": "直球開嗆嚇跑了伸手黨，但也留下難纏的社交後座力。"
+        "short": "{npc}臉上的笑容瞬間凍住，默默收起筆電走掉。",
+        "long": "明明是開心回饋的時刻，一句冷言瞬間澆熄熱情。"
       }
     ],
     "requiresNpcGrowth": true,
-    "chainHint": "因為你上半週願意花時間帶練，{npc}真的長出實力了！"
+    "chainHint": "因為你上半週願意花時間帶練，{npc}真的長出實力了！",
+    "sceneTag": "payoff_chat"
   },
   {
     "id": "s6_chenghan_lab",
@@ -3445,7 +3472,8 @@ export const SCENES = [
         "short": "群組徹底死寂，沒人敢再標記你，但團隊氣氛直接炸裂。",
         "long": "強硬開嗆雖然爽快，後面可能會面臨被孤立的連鎖反應。"
       }
-    ]
+    ],
+    "sceneTag": "team_work"
   },
   {
     "id": "s6_yijun_ta",
@@ -3568,7 +3596,8 @@ export const SCENES = [
         "short": "群組徹底死寂，沒人敢再標記你，但團隊氣氛直接炸裂。",
         "long": "強硬開嗆雖然爽快，後面可能會面臨被孤立的連鎖反應。"
       }
-    ]
+    ],
+    "sceneTag": "team_work"
   },
   {
     "id": "s6_azhe_dorm_noise",
@@ -3576,7 +3605,7 @@ export const SCENES = [
     "day": "週五 15:20",
     "tag": "生活磨合",
     "category": "daily",
-    "title": "室友帶朋友回寢室打電動吵翻天",
+    "title": "{npc}帶朋友來休息區打電動吵翻天",
     "desc": "週五下午你想在房間安靜補個眠，{npc}突然帶了兩個別寢朋友回來開語音打遊戲，笑聲跟鍵盤聲震天響，還順口問你：「欸不介意我們玩到六點吧？借用一下你的椅子喔！」",
     "choices": [
       {
@@ -3650,48 +3679,49 @@ export const SCENES = [
         "long": "房間立刻超安靜，但室友間空氣凝結了兩天。"
       },
       {
-        "text": "「小事啦不用客氣！不只今天，這整週你沒空的話我都順便幫你一起搞定！」",
+        "text": "「你們盡量玩到半夜沒關係！我還順便下去幫大家買飲料跟宵夜！」",
         "type": "extreme_overhelp",
         "fx": {
-          "energy": -18,
-          "trust": 10,
-          "growth": -9,
-          "boundary": -11
+          "energy": -17,
+          "trust": 9,
+          "growth": -7,
+          "boundary": -10
         },
-        "dep": 3,
+        "dep": 2,
         "emoDrain": 0,
-        "short": "{npc}樂不可支直呼你大善人，你卻默默幫自己簽了賣身契。",
-        "long": "無條件擴大承諾，很快就會迎來排山倒海的依賴反噬。"
+        "short": "大家歡呼封你為最佳主人，你累到半夜三點才能睡。",
+        "long": "為了當好人把自己的休息空間徹底讓出。"
       },
       {
-        "text": "「我們乾脆訂個輪流表，今天我幫你撐，下週換你罩我，有來有往最爽快！」",
+        "text": "「大家玩得超嗨耶！我們約好四點半前先降音量，晚上一起轉戰交誼廳續攤？」",
         "type": "empower",
         "fx": {
-          "energy": -5,
+          "energy": -4,
           "trust": 7,
-          "growth": 8,
+          "growth": 7,
           "boundary": 7
         },
         "dep": 0,
         "emoDrain": 0,
-        "short": "{npc}覺得超公平馬上擊掌成交，氣氛超好。",
-        "long": "把單向幫忙升級成雙向互助，人情最長久。"
+        "short": "大家立刻配合戴上耳機，氣氛既歡樂又互相尊重。",
+        "long": "用輕鬆方式立下空間公約，皆大歡喜。"
       },
       {
-        "text": "「我跟你很熟嗎？自己的生活瑣事別一直麻煩別人好不好，煩死了！」",
+        "text": "「吵死了全部給我滾出去！這裡是讀書休息的地方又非網咖！」",
         "type": "extreme_refuse",
         "fx": {
-          "energy": 6,
-          "trust": -15,
-          "growth": 1,
-          "boundary": 11
+          "energy": 4,
+          "trust": -14,
+          "growth": 0,
+          "boundary": 9
         },
-        "dep": -2,
+        "dep": 0,
         "emoDrain": 0,
-        "short": "{npc}整個傻眼回一句「有必要這麼兇嗎」，氣氛降至冰點。",
-        "long": "雖然從此沒人敢再麻煩你，但人際裂痕立刻擴大。"
+        "short": "現場空氣瞬間結冰，{npc}跟朋友臉色鐵青收包閃人。",
+        "long": "空間立刻安靜，但這段交情直接裂成兩半。"
       }
-    ]
+    ],
+    "sceneTag": "errand"
   },
   {
     "id": "s7_azhe_dinner_backlash",
@@ -3816,7 +3846,8 @@ export const SCENES = [
       }
     ],
     "requiresNpcDep": true,
-    "chainHint": "因為你上半週太好說話，{npc}已經把你當免費外送員了"
+    "chainHint": "因為你上半週太好說話，{npc}已經把你當免費外送員了",
+    "sceneTag": "errand"
   },
   {
     "id": "s7_azhe_dorm_payoff",
@@ -3898,50 +3929,51 @@ export const SCENES = [
         "long": "誠實沒錯，但稍微澆了一點室友的心意。"
       },
       {
-        "text": "「小事啦不用客氣！不只今天，這整週你沒空的話我都順便幫你一起搞定！」",
+        "text": "「你買飲料給我我超不好意思！明天起整週三餐跟垃圾全包在我身上！」",
         "type": "extreme_overhelp",
         "fx": {
-          "energy": -18,
-          "trust": 10,
-          "growth": -9,
-          "boundary": -11
+          "energy": -15,
+          "trust": 9,
+          "growth": -7,
+          "boundary": -9
         },
-        "dep": 3,
+        "dep": 2,
         "emoDrain": 0,
-        "short": "{npc}樂不可支直呼你大善人，你卻默默幫自己簽了賣身契。",
-        "long": "無條件擴大承諾，很快就會迎來排山倒海的依賴反噬。"
+        "short": "{npc}傻眼笑說「一杯茶而已不用賣身啦！」，你卻真的開始忙進忙出。",
+        "long": "接受一點善意不必焦慮到加倍還債。"
       },
       {
-        "text": "「我們乾脆訂個輪流表，今天我幫你撐，下週換你罩我，有來有往最爽快！」",
+        "text": "「讚啦這才是神隊友！那這週五我們一起合資買點心開個小慶功！」",
         "type": "empower",
         "fx": {
-          "energy": -5,
-          "trust": 7,
+          "energy": 7,
+          "trust": 9,
           "growth": 8,
-          "boundary": 7
+          "boundary": 5
         },
         "dep": 0,
         "emoDrain": 0,
-        "short": "{npc}覺得超公平馬上擊掌成交，氣氛超好。",
-        "long": "把單向幫忙升級成雙向互助，人情最長久。"
+        "short": "兩人擊掌成交，相處起來輕鬆又有默契。",
+        "long": "雙向流動的善意最讓人回血！"
       },
       {
-        "text": "「我跟你很熟嗎？自己的生活瑣事別一直麻煩別人好不好，煩死了！」",
+        "text": "「不用買飲料給我啦，免得欠你人情以後又要幫你跑腿。」",
         "type": "extreme_refuse",
         "fx": {
-          "energy": 6,
-          "trust": -15,
-          "growth": 1,
-          "boundary": 11
+          "energy": 4,
+          "trust": -13,
+          "growth": -2,
+          "boundary": 8
         },
-        "dep": -2,
+        "dep": 0,
         "emoDrain": 0,
-        "short": "{npc}整個傻眼回一句「有必要這麼兇嗎」，氣氛降至冰點。",
-        "long": "雖然從此沒人敢再麻煩你，但人際裂痕立刻擴大。"
+        "short": "{npc}尷尬愣在原地，把飲料默默拿回自己桌上。",
+        "long": "過度防禦把別人的好意都推開了。"
       }
     ],
     "requiresNpcGrowth": true,
-    "chainHint": "因為你上半週跟{npc}立好了公平互助規則"
+    "chainHint": "因為你上半週跟{npc}立好了公平互助規則",
+    "sceneTag": "payoff_chat"
   },
   {
     "id": "s7_xiaohan_karaoke",
@@ -4023,48 +4055,49 @@ export const SCENES = [
         "long": "{npc}覺得你突然人間蒸發，下次揪團可能就略過你了。"
       },
       {
-        "text": "「別擔心，我這週其他事全部先放掉，不管到半夜幾點我都陪你把這件事處理到好！」",
+        "text": "「衝啊我奉陪到天亮！明天早八就算直接陣亡我也無所謂！」",
         "type": "extreme_overhelp",
         "fx": {
-          "energy": -19,
-          "trust": 11,
-          "growth": -8,
+          "energy": -20,
+          "trust": 10,
+          "growth": -5,
           "boundary": -11
         },
-        "dep": 3,
-        "emoDrain": 2,
-        "short": "{npc}感動到快哭出來，但你自己的作息與課業直接全線崩盤。",
-        "long": "這種無上限保證會把彼此拉進極端依賴的漩渦。"
+        "dep": 2,
+        "emoDrain": 1,
+        "short": "你硬撐到清晨六點，整個週末徹底報銷起不來床。",
+        "long": "為了不掃興把身體壓榨到極限。"
       },
       {
-        "text": "「我們先深呼吸停五分鐘，拿張紙把最急的一件事寫出來，只處理那一件就好！」",
+        "text": "「今晚我先當乖寶寶充電，明天中午我揪大家吃早午餐聽你們分享夜唱八卦！」",
         "type": "empower",
         "fx": {
-          "energy": -6,
-          "trust": 6,
-          "growth": 9,
-          "boundary": 7
+          "energy": 7,
+          "trust": 7,
+          "growth": 6,
+          "boundary": 8
         },
         "dep": 0,
         "emoDrain": 0,
-        "short": "把情緒拆解成具體小步驟，{npc}瞬間沒那麼慌了。",
-        "long": "幫對方從焦慮漩渦拉回現實行動，既暖心又有效。"
+        "short": "大家笑說超期待早午餐，沒人覺得掃興！",
+        "long": "用替代方案保住友誼也保住肝臟。"
       },
       {
-        "text": "「你每次都這樣情緒爆炸找我，我又不是你的免費諮商師，自己消化完再來找我！」",
+        "text": "「都幾歲了還在夜唱浪費時間，以後這種無聊局別再標我！」",
         "type": "extreme_refuse",
         "fx": {
           "energy": 6,
           "trust": -15,
-          "growth": 0,
-          "boundary": 11
+          "growth": -1,
+          "boundary": 9
         },
-        "dep": -2,
+        "dep": 0,
         "emoDrain": 0,
-        "short": "空氣瞬間凝結，{npc}眼眶一紅直接轉身離開。",
-        "long": "講得太狠雖然立刻清靜，但極可能引爆人際結冰連鎖。"
+        "short": "群組瞬間死寂，沒人回話，之後揪團徹底略過你。",
+        "long": "不想去其實不用批評大家的興趣。"
       }
-    ]
+    ],
+    "sceneTag": "social_invite"
   },
   {
     "id": "s7_chenghan_shift",
@@ -4187,7 +4220,8 @@ export const SCENES = [
         "short": "{npc}整個傻眼回一句「有必要這麼兇嗎」，氣氛降至冰點。",
         "long": "雖然從此沒人敢再麻煩你，但人際裂痕立刻擴大。"
       }
-    ]
+    ],
+    "sceneTag": "errand"
   },
   {
     "id": "s7_yijun_deficit",
@@ -4310,7 +4344,8 @@ export const SCENES = [
         "short": "群組徹底死寂，沒人敢再標記你，但團隊氣氛直接炸裂。",
         "long": "強硬開嗆雖然爽快，後面可能會面臨被孤立的連鎖反應。"
       }
-    ]
+    ],
+    "sceneTag": "money"
   },
   {
     "id": "s8_chenghan_backlash",
@@ -4435,7 +4470,8 @@ export const SCENES = [
       }
     ],
     "requiresNpcDep": true,
-    "chainHint": "因為你上半週把{npc}的報告全扛下來，他決定繼續躺贏"
+    "chainHint": "因為你上半週把{npc}的報告全扛下來，他決定繼續躺贏",
+    "sceneTag": "team_work"
   },
   {
     "id": "s8_chenghan_payoff",
@@ -4517,50 +4553,51 @@ export const SCENES = [
         "long": "挑出錯誤沒錯，但先誇一句再指正氣氛會更好。"
       },
       {
-        "text": "「交給我吧！我今晚直接通宵把這塊加上周邊雜事全部做到 120 分，你們去睡就好！」",
+        "text": "「寫得太好了！為了感謝你，最後書面報告跟口頭簡報我直接通宵全包！」",
         "type": "extreme_overhelp",
         "fx": {
-          "energy": -20,
-          "trust": 11,
-          "growth": -10,
-          "boundary": -11
+          "energy": -17,
+          "trust": 9,
+          "growth": -8,
+          "boundary": -9
         },
-        "dep": 3,
+        "dep": 2,
         "emoDrain": 0,
-        "short": "大家狂刷神隊友貼圖，你一個人硬扛到太陽升起。",
-        "long": "極端包辦會讓團隊徹底失能，並引爆後續爛攤子雪崩。"
+        "short": "{npc}直說不用這麼拚，你卻忍不住把所有收尾全攬過來。",
+        "long": "隊友都站起來了，學著安心交棒吧！"
       },
       {
-        "text": "「這件事一個人做太硬了，我們開個 15 分鐘快閃共編，每人認領一小塊當場衝完！」",
+        "text": "「這水準根本滿分！明天我們花十分鐘對一下上台串場，穩拿高分！」",
         "type": "empower",
         "fx": {
-          "energy": -7,
-          "trust": 7,
-          "growth": 10,
-          "boundary": 6
+          "energy": 7,
+          "trust": 9,
+          "growth": 9,
+          "boundary": 5
         },
         "dep": 0,
         "emoDrain": 0,
-        "short": "大家邊聊天邊分工，出乎意料地超快推進一大截。",
-        "long": "把重擔拆小讓所有人參與，合作反而變得有成就感。"
+        "short": "合作順到像開外掛，整組氣氛超熱血。",
+        "long": "真正的團隊默契就是越合作越省力！"
       },
       {
-        "text": "「這種爛攤子愛找誰找誰，我只顧好我自己的份，再丟過來我就直接退群！」",
+        "text": "「早就該這樣寫了，前幾天到底在拖什麼？下次別再這麼慢。」",
         "type": "extreme_refuse",
         "fx": {
-          "energy": 6,
-          "trust": -15,
-          "growth": 1,
-          "boundary": 11
+          "energy": 3,
+          "trust": -13,
+          "growth": -2,
+          "boundary": 7
         },
-        "dep": -2,
+        "dep": 0,
         "emoDrain": 0,
-        "short": "群組徹底死寂，沒人敢再標記你，但團隊氣氛直接炸裂。",
-        "long": "強硬開嗆雖然爽快，後面可能會面臨被孤立的連鎖反應。"
+        "short": "{npc}原本興奮的表情瞬間垮掉，只回了一句「喔」。",
+        "long": "在夥伴進步時澆冷水，最容易抹殺下次的動力。"
       }
     ],
     "requiresNpcGrowth": true,
-    "chainHint": "因為你上半週沒有縱容摸魚，而是拉{npc}一起分工共作"
+    "chainHint": "因為你上半週沒有縱容摸魚，而是拉{npc}一起分工共作",
+    "sceneTag": "payoff_chat"
   },
   {
     "id": "s8_xiaohan_backlash",
@@ -4685,7 +4722,8 @@ export const SCENES = [
       }
     ],
     "requiresNpcDep": true,
-    "chainHint": "因為你上半週無上限當她的 24 小時情緒急診室"
+    "chainHint": "因為你上半週無上限當她的 24 小時情緒急診室",
+    "sceneTag": "emotion"
   },
   {
     "id": "s10_xiaohan_burnout",
@@ -4810,7 +4848,8 @@ export const SCENES = [
       }
     ],
     "requiresNpcDep": true,
-    "chainHint": "本週累積的多重透支，在週日深夜一次湧上來"
+    "chainHint": "本週累積的多重透支，在週日深夜一次湧上來",
+    "sceneTag": "emotion"
   },
   {
     "id": "s10_azhe_cocoa",
@@ -4818,7 +4857,7 @@ export const SCENES = [
     "day": "週日 21:45",
     "tag": "終局・深夜閒聊",
     "category": "daily",
-    "title": "室友遞來的熱可可與終極拷問",
+    "title": "{npc}遞來的熱可可與終極拷問",
     "desc": "週日晚上寫完最後一份筆記，{npc}遞給你一杯熱可可隨口問：「欸我觀察你這週每天都在幫各種人解任務，下週期中考週只會更炸，你打算怎麼活下去？」",
     "choices": [
       {
@@ -4892,48 +4931,49 @@ export const SCENES = [
         "long": "絕對安全，但也可能錯過互相打氣的溫暖。"
       },
       {
-        "text": "「小事啦不用客氣！不只今天，這整週你沒空的話我都順便幫你一起搞定！」",
+        "text": "「沒辦法啊大家需要我，下週期中週就算每天睡三小時我還是會全部幫到底！」",
         "type": "extreme_overhelp",
         "fx": {
-          "energy": -18,
-          "trust": 10,
-          "growth": -9,
-          "boundary": -11
+          "energy": -14,
+          "trust": 8,
+          "growth": -7,
+          "boundary": -10
         },
-        "dep": 3,
+        "dep": 2,
         "emoDrain": 0,
-        "short": "{npc}樂不可支直呼你大善人，你卻默默幫自己簽了賣身契。",
-        "long": "無條件擴大承諾，很快就會迎來排山倒海的依賴反噬。"
+        "short": "{npc}無奈搖頭說你真的太拼命了。",
+        "long": "沒有續航力的熱心，很快會讓自己徹底燃盡。"
       },
       {
-        "text": "「我們乾脆訂個輪流表，今天我幫你撐，下週換你罩我，有來有往最爽快！」",
+        "text": "「我打算開個『期中共學互助群』，大家各自念書、每天花 20 分鐘互相解題不代工！」",
         "type": "empower",
         "fx": {
-          "energy": -5,
-          "trust": 7,
-          "growth": 8,
-          "boundary": 7
+          "energy": 6,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 8
         },
         "dep": 0,
         "emoDrain": 0,
-        "short": "{npc}覺得超公平馬上擊掌成交，氣氛超好。",
-        "long": "把單向幫忙升級成雙向互助，人情最長久。"
+        "short": "{npc}眼睛一亮：「超讚我第一個報名！這招有夠聰明！」",
+        "long": "把單向救火升級成雙向共學，滿分收尾！"
       },
       {
-        "text": "「我跟你很熟嗎？自己的生活瑣事別一直麻煩別人好不好，煩死了！」",
+        "text": "「下週誰再來煩我我就直接封鎖，反正大家平常也只想佔我便宜！」",
         "type": "extreme_refuse",
         "fx": {
-          "energy": 6,
-          "trust": -15,
-          "growth": 1,
-          "boundary": 11
+          "energy": 5,
+          "trust": -13,
+          "growth": -1,
+          "boundary": 8
         },
-        "dep": -2,
+        "dep": 0,
         "emoDrain": 0,
-        "short": "{npc}整個傻眼回一句「有必要這麼兇嗎」，氣氛降至冰點。",
-        "long": "雖然從此沒人敢再麻煩你，但人際裂痕立刻擴大。"
+        "short": "{npc}喝可可的手停在半空，尷尬地回了一句「喔好喔…」。",
+        "long": "過度累積的怨氣讓真心關心你的人也嚇到。"
       }
-    ]
+    ],
+    "sceneTag": "payoff_chat"
   },
   {
     "id": "s10_chenghan_contest",
@@ -5015,48 +5055,49 @@ export const SCENES = [
         "long": "果斷保護週末與睡眠，毫不猶豫。"
       },
       {
-        "text": "「交給我吧！我今晚直接通宵把這塊加上周邊雜事全部做到 120 分，你們去睡就好！」",
+        "text": "「沒問題算我一個！初賽企劃書跟簡報我今晚通宵全部幫大家寫完！」",
         "type": "extreme_overhelp",
         "fx": {
-          "energy": -20,
-          "trust": 11,
-          "growth": -10,
+          "energy": -19,
+          "trust": 10,
+          "growth": -8,
           "boundary": -11
         },
         "dep": 3,
         "emoDrain": 0,
-        "short": "大家狂刷神隊友貼圖，你一個人硬扛到太陽升起。",
-        "long": "極端包辦會讓團隊徹底失能，並引爆後續爛攤子雪崩。"
+        "short": "{npc}歡呼把你拉進群組，你的期中週瞬間變成地獄模式。",
+        "long": "在掌聲中一口氣接下超載承諾，過勞警報大響。"
       },
       {
-        "text": "「這件事一個人做太硬了，我們開個 15 分鐘快閃共編，每人認領一小塊當場衝完！」",
+        "text": "「有興趣！我們先開 15 分鐘對焦每週投入上限跟分工，確認不會互雷就一起衝！」",
         "type": "empower",
         "fx": {
-          "energy": -7,
-          "trust": 7,
-          "growth": 10,
-          "boundary": 6
+          "energy": 4,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 8
         },
         "dep": 0,
         "emoDrain": 0,
-        "short": "大家邊聊天邊分工，出乎意料地超快推進一大截。",
-        "long": "把重擔拆小讓所有人參與，合作反而變得有成就感。"
+        "short": "{npc}大讚你超專業，馬上拉出清楚分工表。",
+        "long": "先談規則再點頭，才是成熟協作者的風範。"
       },
       {
-        "text": "「這種爛攤子愛找誰找誰，我只顧好我自己的份，再丟過來我就直接退群！」",
+        "text": "「下週要交還敢來找人？你們自己平常不準備，別拉我下水好不好！」",
         "type": "extreme_refuse",
         "fx": {
-          "energy": 6,
-          "trust": -15,
-          "growth": 1,
-          "boundary": 11
+          "energy": 5,
+          "trust": -14,
+          "growth": 0,
+          "boundary": 9
         },
-        "dep": -2,
+        "dep": 0,
         "emoDrain": 0,
-        "short": "群組徹底死寂，沒人敢再標記你，但團隊氣氛直接炸裂。",
-        "long": "強硬開嗆雖然爽快，後面可能會面臨被孤立的連鎖反應。"
+        "short": "{npc}瞬間臉色難看回了句「問一下而已幹嘛這麼嗆」。",
+        "long": "拒絕機會不必順手把對方的熱情踩碎。"
       }
-    ]
+    ],
+    "sceneTag": "team_work"
   },
   {
     "id": "s10_xiaoyu_midnight_msg",
@@ -5138,48 +5179,49 @@ export const SCENES = [
         "long": "遠離了一切麻煩，但門關太緊也少了人情味。"
       },
       {
-        "text": "「看你弄這麼痛苦我直接幫你全做好算了，連下次的範本我也順便幫你先建好！」",
+        "text": "「不行不能讓大家等！」熬夜到凌晨兩點把三條訊息寫成三篇萬字教學回覆完",
         "type": "extreme_overhelp",
         "fx": {
-          "energy": -19,
-          "trust": 11,
-          "growth": -11,
-          "boundary": -11
+          "energy": -16,
+          "trust": 9,
+          "growth": -6,
+          "boundary": -10
         },
-        "dep": 3,
-        "emoDrain": 0,
-        "short": "{npc}崇拜到不行，你卻不知不覺把自己綁成終身免費代工。",
-        "long": "完全剝奪對方練習機會，極端依賴連鎖即將啟動。"
+        "dep": 2,
+        "emoDrain": 1,
+        "short": "你清零了所有紅點，但隔天起床頭痛欲裂。",
+        "long": "習慣秒回所有人的人，往往最晚回覆自己的疲憊。"
       },
       {
-        "text": "「我先做第一步示範給你看，第二步你做我旁邊看，確認會了後面交給你發揮！」",
+        "text": "先群發一句「收到！不急的話明早九點我精神飽滿再仔細回你們，早點睡喔」",
         "type": "empower",
         "fx": {
-          "energy": -8,
+          "energy": 7,
           "trust": 7,
-          "growth": 11,
-          "boundary": 6
+          "growth": 6,
+          "boundary": 8
         },
         "dep": 0,
         "emoDrain": 0,
-        "short": "手把手帶過第一步後，{npc}突然開竅越做越順手！",
-        "long": "標準的鷹架帶練，短期多花十分鐘換來長久省心。"
+        "short": "大家秒回晚安貼圖，你安心泡熱水澡準時入睡。",
+        "long": "管理好彼此的期待，就是最舒服的界線。"
       },
       {
-        "text": "「網路上教學一堆都不會自己查嗎？一直伸手很煩耶，自己想辦法啦！」",
+        "text": "直接回「半夜傳這些不急的東西超沒禮貌，以後十點後別密我！」然後開飛航",
         "type": "extreme_refuse",
         "fx": {
-          "energy": 5,
-          "trust": -15,
+          "energy": 7,
+          "trust": -14,
           "growth": 0,
-          "boundary": 10
+          "boundary": 9
         },
-        "dep": -2,
+        "dep": 0,
         "emoDrain": 0,
-        "short": "{npc}臉瞬間漲紅低頭道謝就閃人，場面超尷尬。",
-        "long": "直球開嗆嚇跑了伸手黨，但也留下難纏的社交後座力。"
+        "short": "手機徹底安靜了，但原本只是隨手請教的朋友嚇到不敢再找你。",
+        "long": "設界線其實可以溫柔得多，不必直接引爆衝突。"
       }
-    ]
+    ],
+    "sceneTag": "payoff_chat"
   },
   {
     "id": "x4_pleaser_avalanche",
@@ -5304,7 +5346,8 @@ export const SCENES = [
         "short": "你爽到原地升天，但整個小圈圈直接大地震！",
         "long": "一刀切斷所有依賴債，但也引爆了人際大炎上。"
       }
-    ]
+    ],
+    "sceneTag": "crisis"
   },
   {
     "id": "x4_cold_blowback",
@@ -5429,7 +5472,8 @@ export const SCENES = [
         "short": "對話徹底死亡，你成為全系公認的孤狼傳說。",
         "long": "徹底無人打擾，但也關上了所有合作的門。"
       }
-    ]
+    ],
+    "sceneTag": "crisis"
   },
   {
     "id": "x5_pleaser_double_book",
@@ -5554,7 +5598,8 @@ export const SCENES = [
         "short": "你睡了個昏天暗地，隔天開機收到 30 條怒火訊息。",
         "long": "過度討好到最後的反彈，往往比一開始拒絕更傷人。"
       }
-    ]
+    ],
+    "sceneTag": "crisis"
   },
   {
     "id": "x5_cold_isolation",
@@ -5679,7 +5724,8 @@ export const SCENES = [
         "short": "你徹底放飛自我，離群體越來越遠。",
         "long": "極端防禦最後常變成自我孤立。"
       }
-    ]
+    ],
+    "sceneTag": "crisis"
   },
   {
     "id": "x6_pleaser_guilt",
@@ -5804,7 +5850,8 @@ export const SCENES = [
         "short": "世界瞬間清淨，但這段交情也宣告終結。",
         "long": "壓抑太久的大爆發，往往殺傷力最猛。"
       }
-    ]
+    ],
+    "sceneTag": "crisis"
   },
   {
     "id": "x6_cold_rumor",
@@ -5929,7 +5976,8 @@ export const SCENES = [
         "short": "全系徹底把你列入合作黑名單，成為傳奇孤島。",
         "long": "贏了嘴砲，輸掉整個大學人脈圈。"
       }
-    ]
+    ],
+    "sceneTag": "crisis"
   },
   {
     "id": "x7_pleaser_final_collapse",
@@ -6054,7 +6102,8 @@ export const SCENES = [
         "short": "積壓一整週的委屈徹底核爆，全場鴉雀無聲。",
         "long": "濫好人壓抑到極限的反撲，往往最難收拾。"
       }
-    ]
+    ],
+    "sceneTag": "crisis"
   },
   {
     "id": "x7_cold_final_island",
@@ -6179,6 +6228,7 @@ export const SCENES = [
         "short": "你徹底享受一個人的清淨世界，與所有人保持零交集。",
         "long": "成為校園裡最神秘的獨行俠。"
       }
-    ]
+    ],
+    "sceneTag": "crisis"
   }
 ];

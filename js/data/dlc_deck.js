@@ -334,7 +334,7 @@ export const DLC_DECK_CARDS = [
     "name": "幽默開玩笑談互惠",
     "type": "aigo",
     "icon": "😄",
-    "starter": false,
+    "starter": true,
     "desc": "用輕鬆嘴砲化解尷尬，順勢談成對等交換。",
     "ref": "關聯：愛語・布施互惠",
     "base": {
@@ -918,7 +918,7 @@ export const DLC_DECK_CARDS = [
     "name": "秒回「沒問題交給我」",
     "type": "sacrifice",
     "icon": "🤖",
-    "starter": false,
+    "starter": true,
     "desc": "沒看行事曆就先答應，事後再慢慢煩惱怎麼塞時間。",
     "ref": "關聯：慣性討好",
     "base": {
