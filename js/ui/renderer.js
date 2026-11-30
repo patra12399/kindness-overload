@@ -512,7 +512,7 @@ export function renderApp(state, handlers) {
       </section>
 
       ${(() => {
-        const playableCount = state.dlc2Hand.filter(c => !c.validCategories || c.validCategories.includes(sc.category)).length;
+        const playableCount = state.dlc2Hand.filter(c => !c.validTags || c.validTags.includes(sc.sceneTag)).length;
         const dividerText = playableCount === 0
           ? "🚨 完蛋！手上 4 張牌跟這個情境完全無關，只能硬著頭皮當機或亂回！"
           : "🃏 本回合手牌（請依當下情境與角色個性直覺出牌，出牌後才揭曉結果！）";
@@ -537,7 +537,7 @@ export function renderApp(state, handlers) {
           <section class="dlc2-hand-grid">
             ${state.dlc2Hand.map((card, idx) => {
               const ct = CARD_TYPES[card.type];
-              const isValid = !card.validCategories || card.validCategories.includes(sc.category);
+              const isValid = !card.validTags || card.validTags.includes(sc.sceneTag);
               const isBuff = state.selectedRole.dlc2.buffType === card.type;
               const isDebuff = state.selectedRole.dlc2.debuffType === card.type;
               const roleCls = !isValid ? "card-invalid" : (isBuff ? "card-buff" : (isDebuff ? "card-debuff" : ""));

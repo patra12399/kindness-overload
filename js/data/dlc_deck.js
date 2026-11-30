@@ -39,10 +39,9 @@ export const CARD_TYPES = {
 export const DLC_DECK_CARDS = [
   {
     "id": "dk_arch20",
-    "validCategories": [
-      "teaching",
-      "report",
-      "club"
+    "validTags": [
+      "skill_help",
+      "team_work"
     ],
     "name": "20 分鐘架構速成",
     "type": "empower",
@@ -96,11 +95,9 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_demo_step",
-    "validCategories": [
-      "teaching",
-      "report",
-      "club",
-      "daily"
+    "validTags": [
+      "skill_help",
+      "team_work"
     ],
     "name": "示範第一步換你做",
     "type": "empower",
@@ -154,10 +151,9 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_tool_kit",
-    "validCategories": [
-      "teaching",
-      "report",
-      "club"
+    "validTags": [
+      "skill_help",
+      "team_work"
     ],
     "name": "神級模板＋教學連結",
     "type": "empower",
@@ -211,10 +207,10 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_warm_listen",
-    "validCategories": [
+    "validTags": [
       "emotion",
-      "daily",
-      "teaching"
+      "payoff_chat",
+      "crisis"
     ],
     "name": "熱飲＋限時 20 分鐘傾聽",
     "type": "aigo",
@@ -268,12 +264,14 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_soft_no",
-    "validCategories": [
-      "daily",
-      "teaching",
-      "report",
-      "club",
-      "emotion"
+    "validTags": [
+      "money",
+      "errand",
+      "skill_help",
+      "team_work",
+      "emotion",
+      "social_invite",
+      "crisis"
     ],
     "name": "先誇再拒・三明治話術",
     "type": "aigo",
@@ -327,11 +325,11 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_humor_swap",
-    "validCategories": [
-      "daily",
-      "club",
-      "report",
-      "teaching"
+    "validTags": [
+      "errand",
+      "money",
+      "social_invite",
+      "payoff_chat"
     ],
     "name": "幽默開玩笑談互惠",
     "type": "aigo",
@@ -385,10 +383,11 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_split_sheet",
-    "validCategories": [
-      "report",
-      "club",
-      "daily"
+    "validTags": [
+      "team_work",
+      "money",
+      "errand",
+      "crisis"
     ],
     "name": "白紙黑字分工貢獻表",
     "type": "cooperate",
@@ -442,10 +441,10 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_flash_coop",
-    "validCategories": [
-      "report",
-      "club",
-      "teaching"
+    "validTags": [
+      "team_work",
+      "skill_help",
+      "crisis"
     ],
     "name": "15 分鐘快閃共編局",
     "type": "cooperate",
@@ -499,10 +498,10 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_scope_cut",
-    "validCategories": [
-      "club",
-      "report",
-      "daily"
+    "validTags": [
+      "team_work",
+      "social_invite",
+      "crisis"
     ],
     "name": "提案縮小規模減法術",
     "type": "cooperate",
@@ -556,10 +555,11 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_peer_bridge",
-    "validCategories": [
-      "teaching",
-      "club",
-      "daily"
+    "validTags": [
+      "skill_help",
+      "team_work",
+      "errand",
+      "social_invite"
     ],
     "name": "媒合戰友／外部資源",
     "type": "cooperate",
@@ -613,12 +613,12 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_timebox",
-    "validCategories": [
-      "daily",
-      "teaching",
-      "report",
-      "club",
-      "emotion"
+    "validTags": [
+      "skill_help",
+      "team_work",
+      "emotion",
+      "errand",
+      "crisis"
     ],
     "name": "精準時間上限：只幫 30 分",
     "type": "boundary",
@@ -672,12 +672,12 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_airplane",
-    "validCategories": [
-      "daily",
-      "teaching",
-      "report",
-      "club",
-      "emotion"
+    "validTags": [
+      "errand",
+      "emotion",
+      "social_invite",
+      "payoff_chat",
+      "crisis"
     ],
     "name": "開啟飛航・先睡飽再說",
     "type": "boundary",
@@ -731,11 +731,13 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_straight_no",
-    "validCategories": [
-      "report",
-      "daily",
-      "club",
-      "teaching"
+    "validTags": [
+      "money",
+      "errand",
+      "skill_help",
+      "team_work",
+      "social_invite",
+      "crisis"
     ],
     "name": "直球拒絕：這是你的事",
     "type": "boundary",
@@ -789,11 +791,10 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_allnighter",
-    "validCategories": [
-      "report",
-      "club",
-      "teaching",
-      "emotion"
+    "validTags": [
+      "team_work",
+      "skill_help",
+      "crisis"
     ],
     "name": "灌冰美式・通宵全包",
     "type": "sacrifice",
@@ -847,10 +848,10 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_wallet_hero",
-    "validCategories": [
-      "daily",
-      "club",
-      "emotion"
+    "validTags": [
+      "money",
+      "errand",
+      "social_invite"
     ],
     "name": "先墊錢再說・海派扛單",
     "type": "sacrifice",
@@ -904,12 +905,15 @@ export const DLC_DECK_CARDS = [
   },
   {
     "id": "dk_yes_bot",
-    "validCategories": [
-      "daily",
-      "teaching",
-      "report",
-      "club",
-      "emotion"
+    "validTags": [
+      "money",
+      "errand",
+      "skill_help",
+      "team_work",
+      "emotion",
+      "social_invite",
+      "payoff_chat",
+      "crisis"
     ],
     "name": "秒回「沒問題交給我」",
     "type": "sacrifice",
