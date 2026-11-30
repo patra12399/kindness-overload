@@ -61,7 +61,7 @@ export function getCardStars(card) {
 }
 
 export function buildStarterDeckForRole(role) {
-  let deck = DLC_DECK_CARDS.filter(c => c.starter && !c.roleOnly).map(c => ({ ...c, level: 1 }));
+  let deck = DLC_DECK_CARDS.filter(c => (c.starter || c.type === "filler") && !c.roleOnly).map(c => ({ ...c, level: 1 }));
   const sealedType = role.dlc2.sealedType;
   let sealedCardName = null;
   if (sealedType) {
@@ -126,9 +126,33 @@ export function prepareDlc2Turn(state, slot) {
   state.currentNpcId = npcId;
   state.usedSceneIds.add(scene.id);
   if (!state.dlc2Cooldowns) state.dlc2Cooldowns = {};
-  const avail = state.dlc2Deck.filter(c => !(state.dlc2Cooldowns[c.id] > 0));
-  const pool = avail.length > 0 ? avail : state.dlc2Deck;
-  state.dlc2Hand = shuffle(pool).slice(0, Math.min(4, pool.length));
+
+  // Separate funny filler cards vs normal strategy cards (respecting 3-turn cooldown)
+  const allFillers = state.dlc2Deck.filter(c => c.type === "filler");
+  const allNormals = state.dlc2Deck.filter(c => c.type !== "filler");
+  const availFillers = allFillers.filter(c => !(state.dlc2Cooldowns[c.id] > 0));
+  const availNormals = allNormals.filter(c => !(state.dlc2Cooldowns[c.id] > 0));
+
+  // Guarantee 1 or 2 funny filler cards into EVERY 4-card hand!
+  const wantFillers = Math.min(allFillers.length, Math.random() < 0.5 ? 1 : 2);
+  let chosenFillers = [];
+  if (availFillers.length >= wantFillers) {
+    chosenFillers = shuffle(availFillers).slice(0, wantFillers);
+  } else {
+    const sortedFillers = [...allFillers].sort((a, b) => (state.dlc2Cooldowns[a.id] || 0) - (state.dlc2Cooldowns[b.id] || 0));
+    chosenFillers = sortedFillers.slice(0, wantFillers);
+  }
+
+  const needNormals = Math.max(0, 4 - chosenFillers.length);
+  let chosenNormals = [];
+  if (availNormals.length >= needNormals) {
+    chosenNormals = shuffle(availNormals).slice(0, needNormals);
+  } else {
+    const sortedNormals = [...allNormals].sort((a, b) => (state.dlc2Cooldowns[a.id] || 0) - (state.dlc2Cooldowns[b.id] || 0));
+    chosenNormals = sortedNormals.slice(0, needNormals);
+  }
+
+  state.dlc2Hand = shuffle([...chosenFillers, ...chosenNormals]);
   state.phase = "dlc2_scene";
 }
 
@@ -151,10 +175,12 @@ export function playDlc2Card(state, handIdx) {
     state.depDebt += 2;
     nst.dep += 2;
     state.overhelpCount += 1;
-    if (scene.category === "emotion") state.emoDrain += 1;
+    if (scene.category === "emotion") state.emoDrain += 2;
   } else if (card.type === "empower" || card.type === "cooperate") {
     nst.growth += 1;
     state.empowerCount += 1;
+  } else if (card.type === "aigo" && scene.category === "emotion") {
+    state.emoDrain += 1;
   } else if (card.type === "boundary") {
     state.refuseCount += 1;
   }

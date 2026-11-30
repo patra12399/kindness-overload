@@ -511,14 +511,34 @@ const SCENE_TO_MOTIF = {
   x7_cold_final_island: "night_msg"
 };
 
+const TAG_MOTIF_BUCKETS = {
+  money: ["group_buy", "late_report", "cocoa_chat"],
+  errand: ["bento_rain", "dorm_errand", "rain_umbrella"],
+  skill_help: ["tutor_code", "slide_crisis", "late_report"],
+  team_work: ["slide_crisis", "group_buy", "club_poster"],
+  emotion: ["night_msg", "cocoa_chat", "rain_umbrella"],
+  social_invite: ["club_poster", "cocoa_chat", "bento_rain"],
+  payoff_chat: ["cocoa_chat", "tutor_code", "club_poster"],
+  crisis: ["extreme_avalanche", "extreme_crash", "extreme_15calls", "extreme_ice"]
+};
+
 export function renderSceneDoodle(scene) {
-  const key = SCENE_TO_MOTIF[scene.id] || "cocoa_chat";
+  let key = SCENE_TO_MOTIF[scene.id];
+  if (!key) {
+    const bucket = (scene.npcExtreme ? TAG_MOTIF_BUCKETS.crisis : TAG_MOTIF_BUCKETS[scene.sceneTag]) || TAG_MOTIF_BUCKETS.payoff_chat;
+    let hash = 0;
+    const sid = String(scene.id || "");
+    for (let i = 0; i < sid.length; i++) hash = (hash * 31 + sid.charCodeAt(i)) >>> 0;
+    key = bucket[hash % bucket.length];
+  }
   const fn = MOTIFS[key] || MOTIFS.cocoa_chat;
   return fn();
 }
 
 export function getMoodBadge(scene, specialEvent) {
   if (specialEvent && specialEvent.kind === "forced_only") return "🚨";
+  if (scene.npcExtreme) return "💥";
+  if (scene.exclusiveNpcId) return "⭐";
   if (scene.requiresExtreme === "pleaser") return "🔥";
   if (scene.requiresExtreme === "cold") return "❄️";
   if (scene.requiresNpcGrowth) return "✨";

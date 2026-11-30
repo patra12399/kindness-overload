@@ -77,6 +77,8 @@ export function createInitialState() {
     draftTitle: "",
     draftSub: "",
     hudExpanded: false,
+    earlyEndingId: null,
+    earlyEndingDay: null,
     ending: null
   };
 }
@@ -88,38 +90,58 @@ export function drawDraftOptions(state) {
 }
 
 export function selectSceneAndNpc(state, slot) {
-  const candidates = SCENES.filter(s => s.slot === slot && !state.usedSceneIds.has(s.id));
+  const activeSet = new Set(state.castIds);
+  const avail = SCENES.filter(s => !state.usedSceneIds.has(s.id));
+  const eligible = avail.filter(s => !s.exclusiveNpcId || activeSet.has(s.exclusiveNpcId));
 
   // Pick one of the 3 active cast NPCs (balanced screen time across the 7 turns)
   const minEnc = Math.min(...state.castIds.map(id => state.npcState[id].encounters));
   const leastSeen = state.castIds.filter(id => state.npcState[id].encounters === minEnc);
-  const npcId = leastSeen[Math.floor(Math.random() * leastSeen.length)];
+  const defaultNpcId = leastSeen[Math.floor(Math.random() * leastSeen.length)];
 
-  // 1. Priority: Extreme Escalation Chain!
+  // 1. Priority: Extreme Escalation Chain (Shared extreme chain OR active NPC's extreme crisis)
   const extPool = [];
   if (state.extremeFlags.pleaser > 0) {
-    extPool.push(...candidates.filter(s => s.requiresExtreme === "pleaser"));
+    extPool.push(...eligible.filter(s => s.slot === slot && s.requiresExtreme === "pleaser"));
   }
   if (state.extremeFlags.cold > 0) {
-    extPool.push(...candidates.filter(s => s.requiresExtreme === "cold"));
+    extPool.push(...eligible.filter(s => s.slot === slot && s.requiresExtreme === "cold"));
   }
-  if (extPool.length > 0 && Math.random() < 0.85) {
-    return { scene: extPool[Math.floor(Math.random() * extPool.length)], npcId };
+  if (slot >= 3 && (state.depDebt >= 4 || state.extremeFlags.pleaser > 0 || state.extremeFlags.cold > 0)) {
+    extPool.push(...eligible.filter(s => s.npcExtreme));
+  }
+  if (extPool.length > 0 && Math.random() < 0.70) {
+    const sc = extPool[Math.floor(Math.random() * extPool.length)];
+    return { scene: sc, npcId: sc.exclusiveNpcId || defaultNpcId };
   }
 
-  // 2. Priority: Per-NPC Causal Chain
-  const nst = state.npcState[npcId];
+  // 2. Priority: Active NPC Exclusive Storylines (30% on Day 1, 42% on Days 2-7 -> guarantees all 60 exclusive scenes!)
+  const exclPool = eligible.filter(s => Boolean(s.exclusiveNpcId));
+  if (exclPool.length > 0 && Math.random() < (slot === 1 ? 0.30 : 0.42)) {
+    const slotExcl = exclPool.filter(s => s.slot === slot);
+    const pickPool = slotExcl.length > 0 ? slotExcl : exclPool;
+    // Prefer least-seen NPC if present in pickPool
+    const leastExcl = pickPool.filter(s => leastSeen.includes(s.exclusiveNpcId));
+    const finalExcl = leastExcl.length > 0 ? leastExcl : pickPool;
+    const sc = finalExcl[Math.floor(Math.random() * finalExcl.length)];
+    return { scene: sc, npcId: sc.exclusiveNpcId };
+  }
+
+  // 3. Priority: Per-NPC Causal Chain (Shared chain scenes)
+  const sharedSlot = eligible.filter(s => !s.exclusiveNpcId && s.slot === slot);
+  const nst = state.npcState[defaultNpcId];
   const causalPool = [];
-  if (nst.dep >= 1) causalPool.push(...candidates.filter(s => s.requiresNpcDep));
-  if (nst.growth >= 1) causalPool.push(...candidates.filter(s => s.requiresNpcGrowth));
+  if (nst.dep >= 1) causalPool.push(...sharedSlot.filter(s => s.requiresNpcDep));
+  if (nst.growth >= 1) causalPool.push(...sharedSlot.filter(s => s.requiresNpcGrowth));
   if (causalPool.length > 0 && Math.random() < 0.72) {
-    return { scene: causalPool[Math.floor(Math.random() * causalPool.length)], npcId };
+    return { scene: causalPool[Math.floor(Math.random() * causalPool.length)], npcId: defaultNpcId };
   }
 
-  // 3. Regular Pool
-  const reg = candidates.filter(s => !s.requiresExtreme && !s.requiresNpcDep && !s.requiresNpcGrowth);
-  const pool = reg.length > 0 ? reg : candidates;
-  return { scene: pool[Math.floor(Math.random() * pool.length)], npcId };
+  // 4. Regular Shared Pool matching slot (fallback to any eligible)
+  const reg = sharedSlot.filter(s => !s.requiresExtreme && !s.requiresNpcDep && !s.requiresNpcGrowth);
+  const pool = reg.length > 0 ? reg : (sharedSlot.length > 0 ? sharedSlot : eligible);
+  const sc = pool[Math.floor(Math.random() * pool.length)] || SCENES[0];
+  return { scene: sc, npcId: sc.exclusiveNpcId || defaultNpcId };
 }
 
 export function prepareTurn(state, slot) {
@@ -292,12 +314,20 @@ export function resolveChoice(state, choiceIdx) {
     hadSpecialEvent: Boolean(state.activeSpecialEvent)
   });
 
+  let earlyEndWarning = null;
+  if (choice.earlyEnd) {
+    state.earlyEndingId = choice.earlyEnd;
+    state.earlyEndingDay = state.slot;
+    earlyEndWarning = "⚡ 觸發極端提前結局！你的這個關鍵決定直接翻轉了本週走向，這趟旅程將提前結算！";
+  }
+
   state.lastFeedback = {
     npc,
     npcReaction: formatNpcText(npc.reactions[choice.type] || "", npc.name),
     short: formatNpcText(choice.short, npc.name),
     long: formatNpcText(choice.long, npc.name),
     extremeWarning,
+    earlyEndWarning,
     deltas: { energy: de, trust: dt, growth: dg, boundary: db },
     cardTriggers
   };
@@ -306,6 +336,10 @@ export function resolveChoice(state, choiceIdx) {
 }
 
 export function evaluateEnding(st) {
+  if (st.earlyEndingId) {
+    const forced = ENDINGS.find(item => item.id === st.earlyEndingId);
+    if (forced) return forced;
+  }
   const { energy: e, trust: t, growth: g, boundary: b, depDebt: dep, emoDrain: emo, empowerCount: emp, refuseCount: ref, burnoutTriggered: burn } = st;
   let id = "kindness_wanderer";
   if (e <= 22 || (burn && e < 32)) id = "burnout_firefighter";

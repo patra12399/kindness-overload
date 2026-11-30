@@ -135,7 +135,7 @@ const handlers = {
   },
   onNext() {
     Sound.play("tap");
-    if (state.slot >= TOTAL_TURNS) {
+    if (state.slot >= TOTAL_TURNS || state.earlyEndingId) {
       state.ending = evaluateEnding(state);
       saveUnlockedEnding(state.ending.id);
       if (state.gameMode === "dlc1" && state.selectedRole) {
@@ -178,7 +178,7 @@ const handlers = {
   },
   onNextDlc2() {
     Sound.play("tap");
-    if (state.slot >= TOTAL_TURNS) {
+    if (state.slot >= TOTAL_TURNS || state.earlyEndingId) {
       state.dlc2Final = finalizeDlc2Run(state);
       state.ending = state.dlc2Final.ending;
       saveUnlockedEnding(state.ending.id);

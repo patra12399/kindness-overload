@@ -1,3 +1,4 @@
+// Auto-generated v6.0 36-Card Deck (24 Base incl. 4 Filler + 12 Role Signature, 108 custom tier names)
 export const CARD_TYPES = {
   "empower": {
     "label": "帶練賦能",

@@ -1,3 +1,4 @@
+// Auto-generated v6.0 120-Scene Pool (60 Shared + 60 NPC-Exclusive, incl. 18 Extreme Early-End)
 export const SCENES = [
   {
     "id": "s1_azhe_rollcall",
@@ -6230,5 +6231,8829 @@ export const SCENES = [
       }
     ],
     "sceneTag": "crisis"
+  },
+  {
+    "id": "s1_shared_extension",
+    "slot": 1,
+    "day": "週一 14:30",
+    "tag": "借物人情",
+    "category": "daily",
+    "sceneTag": "errand",
+    "title": "「借一下筆電充電器，晚上還你」",
+    "desc": "下午通識課剛開始，{npc}看著 5% 電量的筆電湊過來：「救命我忘記帶充電器，你的先借我撐到晚上回宿舍還你行不行？」但你傍晚自己也要去咖啡廳趕報告。",
+    "choices": [
+      {
+        "text": "「拿去用整天沒關係！我傍晚改去系辦借桌上型電腦慢慢打就好！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -16,
+          "trust": 10,
+          "growth": -8,
+          "boundary": -10
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "{npc}感動到不行，你傍晚跑去系辦發現電腦全被佔滿。",
+        "long": "犧牲自己核心工具換一句謝謝，超容易內耗。"
+      },
+      {
+        "text": "心軟把充電器借出去，自己傍晚把螢幕調最暗省電硬撐",
+        "type": "overhelp",
+        "fx": {
+          "energy": -10,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -7
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "{npc}順利撐完下午，你的筆電晚上寫到一半直接關機。",
+        "long": "為了方便別人讓自己陷入危機。"
+      },
+      {
+        "text": "「這節課我們坐一起輪流充，下課前你充到 60% 應該夠撐到回宿舍！」",
+        "type": "empower",
+        "fx": {
+          "energy": -5,
+          "trust": 7,
+          "growth": 8,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "兩人輪流插著充完這堂課，下課各自都有電可用！",
+        "long": "聰明共享資源，誰都不用吃虧。"
+      },
+      {
+        "text": "「我四點半要用，借你充這兩小時，四點二十鬧鐘響我來收喔」",
+        "type": "empower",
+        "fx": {
+          "energy": -4,
+          "trust": 6,
+          "growth": 7,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}爽快答應，四點二十準時歸還，乾淨俐落。",
+        "long": "講好歸還鬧鐘，借東西零壓力。"
+      },
+      {
+        "text": "「借你充到下課沒問題，但下課你要幫我買一杯無糖綠當電費喔」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 6,
+          "growth": 5,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}大笑成交，下課雙手奉上飲料加充電器。",
+        "long": "用幽默小條件建立互惠感。"
+      },
+      {
+        "text": "「我傍晚要趕報告真的不能借，教室後門服務台憑學生證可以借公用充電器」",
+        "type": "deflect",
+        "fx": {
+          "energy": 1,
+          "trust": 0,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}立刻去服務台借到一顆，省下彼此麻煩。",
+        "long": "指路正確資源最省電。"
+      },
+      {
+        "text": "「我等一下要用沒辦法借喔，拍謝！」",
+        "type": "refuse",
+        "fx": {
+          "energy": 2,
+          "trust": -5,
+          "growth": 1,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}摸摸鼻子去問別排同學，你安心保住電力。",
+        "long": "簡短俐落不內耗。"
+      },
+      {
+        "text": "「每次出門都不帶充電器，當大家都是你的行動插座喔？自己想辦法！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 5,
+          "trust": -14,
+          "growth": 0,
+          "boundary": 9
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}當場臉超僵收起筆電，旁邊同學全轉頭看你。",
+        "long": "拒絕其實不用順手羞辱對方。"
+      }
+    ]
+  },
+  {
+    "id": "s2_shared_bbq_carry",
+    "slot": 2,
+    "day": "週二 17:40",
+    "tag": "體力支援",
+    "category": "club",
+    "sceneTag": "errand",
+    "title": "系烤大採買，沒人開車全叫你扛",
+    "desc": "週五系上要烤肉，{npc}在大賣場門口傳訊：「原本說要開車載食材的學長臨時放鳥！你機車腳踏板最大，可以跑三趟幫忙把六大箱飲料和烤肉架載回社辦嗎？」",
+    "choices": [
+      {
+        "text": "「別擔心全交給我！我現在立刻來回跑四趟載到社辦擺好！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -20,
+          "trust": 11,
+          "growth": -9,
+          "boundary": -11
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你騎到腰快斷掉，社辦大家吹著冷氣喊你超罩。",
+        "long": "無條件接下整個團隊的後勤黑洞。"
+      },
+      {
+        "text": "嘆口氣幫忙跑兩趟把最重的飲料箱載回去",
+        "type": "overhelp",
+        "fx": {
+          "energy": -13,
+          "trust": 8,
+          "growth": -5,
+          "boundary": -7
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "手臂痠痛兩天，但食材總算順利到位。",
+        "long": "幫了大忙，但也默默透支了體力。"
+      },
+      {
+        "text": "「一個人跑三趟太危險！我們在系群喊三台機車一起分擔，一人一趟十分鐘收工！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "馬上揪到三台車組成車隊，十幾分鐘輕鬆搞定！",
+        "long": "把一人硬扛轉成團隊分工，安全又熱血。"
+      },
+      {
+        "text": "「直接叫一台小貨車或計程車平分車資，一人多出 30 塊省下兩小時！」",
+        "type": "empower",
+        "fx": {
+          "energy": -3,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "大家一算一人只要 30 元全場叫好，零人受傷！",
+        "long": "用小預算買回全體的時間與安全，超聰明。"
+      },
+      {
+        "text": "「我只能順路載一箱烤肉架，剩下五箱要另外找兩個人一起分喔」",
+        "type": "conditional",
+        "fx": {
+          "energy": -5,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}立刻去拉另外兩台車，大家公平分攤。",
+        "long": "只接合理份量，逼出團隊合作。"
+      },
+      {
+        "text": "「我機車最近避震壞了載不了重物耶，建議直接改叫賣場外送送到校門口！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 1,
+          "trust": 1,
+          "growth": 4,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "賣場外送免運直接送到校門口，完全沒人需要搬！",
+        "long": "善用外部服務解套。"
+      },
+      {
+        "text": "「我今天下課超累沒辦法跑三趟喔，你們再另找人手吧」",
+        "type": "refuse",
+        "fx": {
+          "energy": 2,
+          "trust": -6,
+          "growth": 1,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}急得像熱鍋上的螞蟻，但你保住了腰跟晚餐時間。",
+        "long": "保護自己但語氣稍微冷淡。"
+      },
+      {
+        "text": "「原本說要開車的放鳥關我屁事？不會自己叫計程車嗎別來煩我！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 5,
+          "trust": -14,
+          "growth": 0,
+          "boundary": 9
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "群組瞬間結冰，{npc}已讀不回直接自己扛。",
+        "long": "火氣太大傷了整體氣氛。"
+      }
+    ]
+  },
+  {
+    "id": "s2_shared_late_meet",
+    "slot": 2,
+    "day": "週二 09:20",
+    "tag": "開會遲到",
+    "category": "report",
+    "sceneTag": "team_work",
+    "title": "約好九點開會，{npc}九點半才剛醒",
+    "desc": "分組約好早九在圖書館討論，你準時到場乾等半小時，{npc}才傳來訊息：「靠我剛醒！你們先幫我把我的部分一起討論完寫好，我等一下買早餐過去請客補償！」",
+    "choices": [
+      {
+        "text": "「沒關係你慢慢睡！我們幫你把進度跟簡報全部先寫好，不用破費啦！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -17,
+          "trust": 10,
+          "growth": -10,
+          "boundary": -11
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "{npc}安心睡到中午，下次開會直接不設鬧鐘。",
+        "long": "無底線包庇遲到，只會養出永久躺平隊友。"
+      },
+      {
+        "text": "幫他把最難的架構先擬好，等他十點來再照著填",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 6,
+          "growth": -6,
+          "boundary": -7
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "進度勉強沒卡住，但你心裡越寫越悶。",
+        "long": "短期效率換來長期不公平。"
+      },
+      {
+        "text": "「我們先開線語音讓你邊刷牙邊聽 15 分鐘，你的段落留白等你到場自己補完！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 5,
+          "growth": 9,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}邊刷牙邊對齊方向，十點乖乖到場把段落補齊。",
+        "long": "不代工也不乾等，把人拉回參與軌道。"
+      },
+      {
+        "text": "「先幫你列三個待補題目貼雲端，我們十點準時散會，你中午前補完貼上來！」",
+        "type": "empower",
+        "fx": {
+          "energy": -5,
+          "trust": 4,
+          "growth": 9,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你沒浪費時間等人，{npc}也知道得自己負責。",
+        "long": "把遲到成本留給遲到的人承擔。"
+      },
+      {
+        "text": "「我們只等你到九點四十，沒到就照剩餘組員決議直接指派你負責最硬的數據整理喔」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 2,
+          "growth": 7,
+          "boundary": 9
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}看到「最硬數據整理」五分鐘內飛奔到場！",
+        "long": "清楚的後果機制比念他一小時還有效。"
+      },
+      {
+        "text": "「沒事啦你先來再說，我剛好趁現在念一下別科的書」",
+        "type": "deflect",
+        "fx": {
+          "energy": 1,
+          "trust": 2,
+          "growth": -2,
+          "boundary": 3
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你不生氣也不催，但討論效率拖慢了一整小時。",
+        "long": "表面和平但團隊進度被拖累。"
+      },
+      {
+        "text": "「大家時間都很寶貴，今天流會改約週四，遲到的人負責先交初稿」",
+        "type": "refuse",
+        "fx": {
+          "energy": 3,
+          "trust": -6,
+          "growth": 3,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "全組瞬間嚴肅起來，沒人敢再隨便放鳥。",
+        "long": "立下鐵律，但氣氛稍微緊繃。"
+      },
+      {
+        "text": "「約九點九點半才醒，這種態度別跟我們同組了直接去跟老師講！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 5,
+          "trust": -15,
+          "growth": 1,
+          "boundary": 10
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}爆氣回嗆「遲到一次而已至於嗎」，整組直接吵翻。",
+        "long": "一次失誤直接核爆，後面報告更難收尾。"
+      }
+    ]
+  },
+  {
+    "id": "s3_shared_ipad_notes",
+    "slot": 3,
+    "day": "週三 13:10",
+    "tag": "設備出借",
+    "category": "teaching",
+    "sceneTag": "skill_help",
+    "title": "借平板抄重點，順便要你教操作",
+    "desc": "{npc}看你用平板做超美筆記，興奮湊過來：「借我玩一下你的平板好不好？順便花一節課教我怎麼做這種美美的電子手寫筆記，我也想買一台！」但這節課老師講的是期末必考題。",
+    "choices": [
+      {
+        "text": "「好啊平板給你玩！這節課我不聽了，從頭到尾手把手教你寫一套！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -16,
+          "trust": 10,
+          "growth": -6,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "{npc}玩得超開心，但你整堂必考重點一個字都沒聽到。",
+        "long": "為了討好別人把自己的核心課程直接放生。"
+      },
+      {
+        "text": "邊分心聽課邊把平板遞給他試寫，結果自己漏抄一半筆記",
+        "type": "overhelp",
+        "fx": {
+          "energy": -10,
+          "trust": 7,
+          "growth": -3,
+          "boundary": -7
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "{npc}很滿足，你下課得另外找人補抄今天重點。",
+        "long": "兩頭兼顧反而兩頭落空。"
+      },
+      {
+        "text": "「這堂老師講必考題！下課後我花 10 分鐘示範三個最實用功能給你試寫！」",
+        "type": "empower",
+        "fx": {
+          "energy": -5,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "兩人都專心上完必考課，下課十分鐘教學又快又有效！",
+        "long": "先顧好當下核心，再給出高品質短教學。"
+      },
+      {
+        "text": "「我下課傳我的筆記介面截圖＋兩個免費 App 教學影片給你，比這堂邊聽邊摸清楚！」",
+        "type": "empower",
+        "fx": {
+          "energy": -3,
+          "trust": 6,
+          "growth": 8,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}覺得超貼心，專心回去聽課了。",
+        "long": "把對的學習資源放進對的時間。"
+      },
+      {
+        "text": "「下課借你試寫 15 分鐘，交換條件是這節課你要幫我盯黑板有沒有漏抄重點！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 6,
+          "growth": 6,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}超認真幫你盯板書，下課開心試用平板。",
+        "long": "互相成就的聰明交換。"
+      },
+      {
+        "text": "「我這台快沒電了而且老師在看，下課去 YouTube 搜平板筆記教學超多喔」",
+        "type": "deflect",
+        "fx": {
+          "energy": 1,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}點點頭收回手，你安穩聽完整堂課。",
+        "long": "無痛防打擾。"
+      },
+      {
+        "text": "「上課不要聊天，我要專心聽這堂必考題喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 2,
+          "trust": -5,
+          "growth": 1,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}尷尬閉嘴坐好，你拿到滿分筆記。",
+        "long": "效率滿分但稍微有點嚴肅。"
+      },
+      {
+        "text": "「自己的平板自己去買來研究，上課吵死了別打擾我讀書！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -14,
+          "growth": 0,
+          "boundary": 9
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}瞬間臉垮掉整個下午不敢跟你講話。",
+        "long": "其實一句「下課再聊」就能解決的事不用開火。"
+      }
+    ]
+  },
+  {
+    "id": "s3_shared_wallet_forgot",
+    "slot": 3,
+    "day": "週三 18:40",
+    "tag": "金錢代墊",
+    "category": "daily",
+    "sceneTag": "money",
+    "title": "校外聚餐結帳，{npc}才發現沒帶錢包",
+    "desc": "剛跟一群人吃完校外拉麵準備結帳，{npc}摸遍口袋臉一白：「完蛋我錢包跟手機行動支付都沒開，你可以先幫我墊這 380 元嗎？我回宿舍一定馬上轉你！」但你記得他上次欠的 150 元到現在還沒還。",
+    "choices": [
+      {
+        "text": "「小錢啦不用還！連上次那 150 一起算我請客，朋友計較什麼！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -12,
+          "trust": 10,
+          "growth": -8,
+          "boundary": -11
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "{npc}樂歪了直呼你是大金主，你月底生活費直接吃緊。",
+        "long": "用花錢免去催帳尷尬，反而養成對方隨手忘帶錢。"
+      },
+      {
+        "text": "「沒問題啦先幫你刷！」笑笑墊了 380，卻不好意思提上次那 150",
+        "type": "overhelp",
+        "fx": {
+          "energy": -8,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -7
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "帳結完了，但你心裡默默記著總共被欠 530 元。",
+        "long": "不敢講出口的小債只會越滾越大。"
+      },
+      {
+        "text": "「我先幫你墊，不過現在直接打開分帳小工具連上次 150 一起記進去，回宿舍一次轉清喔！」",
+        "type": "empower",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 8,
+          "boundary": 9
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}拍額頭說「天啊上次我真的忘了！」，回宿舍五分鐘內全額轉清！",
+        "long": "透明記帳一次結清，既救急又沒糊塗帳。"
+      },
+      {
+        "text": "「我先幫你墊 380，交換條件是這週五換你請我吃一頓同價位的拉麵直接抵銷！」",
+        "type": "empower",
+        "fx": {
+          "energy": -3,
+          "trust": 7,
+          "growth": 6,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}大笑說「這招超讚絕不會忘！週五見！」。",
+        "long": "用具體約定取代遙遙無期的轉帳。"
+      },
+      {
+        "text": "「可以幫你墊，但門口就有 ATM，吃完我們順路去領一下現結最省事！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -2,
+          "trust": 3,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "走兩步路領完現金立刻兩清，零呆帳！",
+        "long": "現場結清完全免去後續催債內耗。"
+      },
+      {
+        "text": "「我今天現金剛好只夠付我自己的耶，問看看隔壁桌誰有開行動支付？」",
+        "type": "deflect",
+        "fx": {
+          "energy": 1,
+          "trust": -1,
+          "growth": 2,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "旁邊另一位同學順手幫他刷了，你全身而退。",
+        "long": "無痛脫身不當固定提款機。"
+      },
+      {
+        "text": "「上次 150 你還沒還我，這次我沒辦法再幫你墊喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 2,
+          "trust": -7,
+          "growth": 3,
+          "boundary": 9
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "櫃台前氣氛瞬間凝結，{npc}臉超紅趕緊找別人借。",
+        "long": "講的是事實，但在櫃台當眾講稍微有點社死。"
+      },
+      {
+        "text": "「每次吃飯就裝沒帶錢包，你是專程來蹭飯的嗎？自己留著洗碗吧！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -15,
+          "growth": 0,
+          "boundary": 10
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "全桌同學瞬間傻眼，{npc}氣到發抖當場跟別桌借錢甩在你桌上。",
+        "long": "當眾翻臉直接把友情燒成灰。"
+      }
+    ]
+  },
+  {
+    "id": "s4_shared_suit_loan",
+    "slot": 4,
+    "day": "週四 11:00",
+    "tag": "貴重物品",
+    "category": "daily",
+    "sceneTag": "errand",
+    "title": "明天實習面試，拜託借你最貴的西裝外套",
+    "desc": "{npc}突然敲你：「我明天早上臨時收到大公司實習面試通知，但我根本沒買正裝！你那件超挺的西裝外套可以借我穿一天嗎？我會超小心的！」那件外套是你存打工錢買的，而且後天你自己也要拍證件照。",
+    "choices": [
+      {
+        "text": "「整套西裝加襯衫皮鞋全拿去穿！我後天拍照再隨便穿 T 恤就好！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -14,
+          "trust": 11,
+          "growth": -6,
+          "boundary": -11
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "{npc}感動到快哭，你後天只能臨時花錢再去租別套。",
+        "long": "把自己的重要需求全讓位，太委屈自己了。"
+      },
+      {
+        "text": "心裡超怕被弄髒，但看他面試很急還是把最貴的外套借出去",
+        "type": "overhelp",
+        "fx": {
+          "energy": -9,
+          "trust": 7,
+          "growth": -4,
+          "boundary": -7
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "一整天你都在擔心外套會不會沾到醬油，超焦慮。",
+        "long": "勉強出借只會讓自己提心吊膽。"
+      },
+      {
+        "text": "「我那件後天要拍照不能冒險，但我陪你花 20 分鐘去學校職涯中心或二手店挑一件超划算的正裝！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "居然用三百塊挖到超合身正裝，{npc}從此有自己的面試戰袍！",
+        "long": "幫他真正解決長期需求，比借一天強太多。"
+      },
+      {
+        "text": "「職涯中心有免費學生正裝租借！我幫你把預約連結跟穿搭檢查表傳給你！」",
+        "type": "empower",
+        "fx": {
+          "energy": -2,
+          "trust": 6,
+          "growth": 8,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}秒約到免費西裝，驚呼原來學校有這福利！",
+        "long": "對接正確資源，零風險又大幫忙。"
+      },
+      {
+        "text": "「借你可以，但要講好明天下午五點前乾洗完或確認無污漬歸還，我後天一早要拍照！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 5,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}鄭重保證並準時完好歸還，皆大歡喜。",
+        "long": "借貴重物先把責任講清楚最安心。"
+      },
+      {
+        "text": "「我那件剛好拿去送洗了這兩天拿不到耶，快去問問系辦能不能借！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 1,
+          "trust": 0,
+          "growth": 2,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "無痛避開尷尬，雙方毫無摩擦。",
+        "long": "安全下莊。"
+      },
+      {
+        "text": "「那件很貴我平常不外借喔，面試加油！」",
+        "type": "refuse",
+        "fx": {
+          "energy": 2,
+          "trust": -5,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}愣了一下說「好拍謝打擾了」，轉去問別人。",
+        "long": "清楚守住物權底線。"
+      },
+      {
+        "text": "「那件外套三千多塊弄髒你賠得起嗎？要面試不會自己提早買喔！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -14,
+          "growth": 0,
+          "boundary": 9
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}面紅耳赤直接轉身走掉，緊張到面試差點失常。",
+        "long": "拒絕不必順手刺傷對方自尊。"
+      }
+    ]
+  },
+  {
+    "id": "s4_shared_moving_dorm",
+    "slot": 4,
+    "day": "週四 15:20",
+    "tag": "週末大搬家",
+    "category": "daily",
+    "sceneTag": "errand",
+    "title": "週末搬租屋處，{npc}揪你當免費搬家工",
+    "desc": "{npc}笑嘻嘻勾你肩：「我週六要搬去校外新租屋處，五樓沒電梯！搬家公司好貴喔，你力氣最大，週末早上九點來幫我扛書桌跟十箱書好不好？搬完請吃便當！」",
+    "choices": [
+      {
+        "text": "「小事！我週六整天留給你，從打包、搬上五樓到組裝家具我全包！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -21,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -11
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你搬到星期天起不來床，貼了六片痠痛貼布。",
+        "long": "拿整週體力換一個便當，嚴重超載！"
+      },
+      {
+        "text": "答應去搬半天，結果現場箱子還沒打包好硬生生搬到傍晚",
+        "type": "overhelp",
+        "fx": {
+          "energy": -15,
+          "trust": 8,
+          "growth": -5,
+          "boundary": -8
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "腰快斷了，週末原本要寫的報告全面延誤。",
+        "long": "沒有先設好時間與條件就被拖整天。"
+      },
+      {
+        "text": "「五樓沒電梯兩個人搬會往生！我們一起揪四個人分工，每人只搬 90 分鐘最安全！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "五個人接力搬不到一小時半全數搞定，還超歡樂！",
+        "long": "把苦力活變成安全有效的團隊合作。"
+      },
+      {
+        "text": "「我教你用自助搬家平台找小貨車含司機搬運，大家分攤比看復健科便宜多了！」",
+        "type": "empower",
+        "fx": {
+          "energy": -2,
+          "trust": 6,
+          "growth": 8,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}一查發現只要幾百塊，立刻下訂省下所有人的腰！",
+        "long": "用聰明方法取代燃燒體力。"
+      },
+      {
+        "text": "「我週六只能支援 10:00 到 11:30，而且前提是你前晚要先把全部箱子封好喔！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -6,
+          "trust": 6,
+          "growth": 7,
+          "boundary": 9
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}乖乖前晚打包完畢，你準時搬完一個半小時撤退。",
+        "long": "設好前提與時間上限，幫忙最健康。"
+      },
+      {
+        "text": "「我週六剛好要回家幫家裡忙真的走不開耶，搬家加油喔！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 2,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "輕鬆避開五樓地獄，不傷感情。",
+        "long": "萬用脫身術。"
+      },
+      {
+        "text": "「五樓沒電梯太傷腰了我沒辦法幫忙搬喔，建議直接請搬家公司」",
+        "type": "refuse",
+        "fx": {
+          "energy": 3,
+          "trust": -5,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}摸摸鼻子說「好吧我查查搬家公司」。",
+        "long": "務實直白，保護身體第一。"
+      },
+      {
+        "text": "「為了省幾百塊搬家費拿朋友的腰去賭喔？要搬自己扛啦！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 5,
+          "trust": -14,
+          "growth": 0,
+          "boundary": 9
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}臉超臭回「不幫就算了講話幹嘛這麼難聽」。",
+        "long": "講太衝把交情直接搬空了。"
+      }
+    ]
+  },
+  {
+    "id": "s5_shared_ig_tag",
+    "slot": 5,
+    "day": "週五 12:15",
+    "tag": "社群人情",
+    "category": "club",
+    "sceneTag": "social_invite",
+    "title": "被硬 tag 轉發活動抽獎限動",
+    "desc": "{npc}為了幫友社衝互動率，沒先問你就直接在公開限動 tag 你的帳號寫：「快跟 @你 一起來參加超棒講座，轉發抽大獎！」接著私訊你：「拜託快按轉發幫我衝觸及率！」",
+    "choices": [
+      {
+        "text": "立刻轉發三則外加幫他寫長篇推薦文，還私訊十個好友叫他們一起轉",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -12,
+          "trust": 9,
+          "growth": -6,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "觸及率暴衝，但你把自己的個人版面變成免費廣告牆。",
+        "long": "毫無界線配合宣傳，以後人人拿你當人肉看板。"
+      },
+      {
+        "text": "雖然不太想發廣告，但看在面子上還是默默按了轉發",
+        "type": "overhelp",
+        "fx": {
+          "energy": -6,
+          "trust": 6,
+          "growth": -4,
+          "boundary": -7
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "限動發出去後心裡一直覺得怪怪的。",
+        "long": "不好意思拒絕的結果就是委屈自己的空間。"
+      },
+      {
+        "text": "「我個人帳號不太發廣告，但我幫你把貼文設計一句超吸睛標題，這樣自然觸及率高三倍！」",
+        "type": "empower",
+        "fx": {
+          "energy": -4,
+          "trust": 7,
+          "growth": 8,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}照著改完文案竟然真的爆紅，還超感謝你的建議！",
+        "long": "幫對方找到真正有效的解法，不消耗自己版面。"
+      },
+      {
+        "text": "「下次 tag 我前先問一下喔！我這次幫你留一則留言衝演算法，但不轉發限動囉」",
+        "type": "empower",
+        "fx": {
+          "energy": -2,
+          "trust": 5,
+          "growth": 7,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}連忙道歉說下次一定先問，也超感謝你的留言助攻。",
+        "long": "溫和立下數位邊界，同時給出替代支持。"
+      },
+      {
+        "text": "「我只轉發摯友限動幫你問問看，公開版面我有在整理作品集不方便放廣告喔」",
+        "type": "conditional",
+        "fx": {
+          "energy": -2,
+          "trust": 4,
+          "growth": 5,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}完全理解並道謝，雙方都舒服。",
+        "long": "清楚說明個人原則。"
+      },
+      {
+        "text": "按一顆愛心已讀不轉發，過兩天再說「哎呀限動過期沒看到」",
+        "type": "deflect",
+        "fx": {
+          "energy": 1,
+          "trust": -1,
+          "growth": 1,
+          "boundary": 5
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低調閃過，零衝突零壓力。",
+        "long": "佛系防廣告妙招。"
+      },
+      {
+        "text": "「不好意思我不幫轉發宣傳文喔，下次別直接 tag 我」",
+        "type": "refuse",
+        "fx": {
+          "energy": 2,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}尷尬收回標記，以後絕不敢未經同意亂標你。",
+        "long": "立下清晰數位規範。"
+      },
+      {
+        "text": "直接截圖嗆他：「沒經過同意亂 tag 當我是你的免費公關喔？退追了掰！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -15,
+          "growth": 0,
+          "boundary": 9
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}直接社死在螢幕前，兩人正式斷交。",
+        "long": "殺雞用牛刀，把小誤會燒成大火災。"
+      }
+    ]
+  },
+  {
+    "id": "s5_shared_group_lottery",
+    "slot": 5,
+    "day": "週五 14:20",
+    "tag": "分組人情",
+    "category": "report",
+    "sceneTag": "team_work",
+    "title": "通識分組滿員，{npc}拜託你擠進來",
+    "desc": "這門通識課規定每組最多四人，你們組已經找好四位神隊友。下課時{npc}孤單走過來：「我剛剛落單沒組了…你可以去求老師通融加我當第五人嗎？我什麼都可以配合！」",
+    "choices": [
+      {
+        "text": "立刻衝去幫他跟老師軟磨硬泡，還承諾「第五人的報告份量我幫大家一起吸收」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -16,
+          "trust": 10,
+          "growth": -8,
+          "boundary": -10
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "老師勉強點頭，但原本組員超傻眼、你工作量暴增。",
+        "long": "沒問過組員就擅自兜底，反而製造更大矛盾。"
+      },
+      {
+        "text": "不好意思拒絕，先答應幫他塞進來再自己去安撫其他組員",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -7
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "你夾在組員跟{npc}中間兩邊協調累翻天。",
+        "long": "好心辦壞事的典型現場。"
+      },
+      {
+        "text": "「老師規定四人滿額我沒辦法直接塞人，但我陪你花五分鐘去問另外兩個只有三人的組別！」",
+        "type": "empower",
+        "fx": {
+          "energy": -5,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "不到三分鐘就幫他媒合到超友善的三人組，{npc}超感動！",
+        "long": "幫他找到真正合適的位置，不破壞原本團隊規則。"
+      },
+      {
+        "text": "「我們組滿了，但我幫你舉手請老師把現場所有落單同學現場配對，順便借你我們的參考架構！」",
+        "type": "empower",
+        "fx": {
+          "energy": -4,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "老師馬上現場幫落單同學組好新隊伍，大家都有歸屬！",
+        "long": "用制度解法照顧所有人。"
+      },
+      {
+        "text": "「我先問過另外三位組員跟老師意願，如果大家都同意、而且你願意認領上台報告再加喔」",
+        "type": "conditional",
+        "fx": {
+          "energy": -4,
+          "trust": 5,
+          "growth": 7,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "尊重全體共識又先講清楚分工，專業無可挑剔。",
+        "long": "團隊決策交給團隊一起決定。"
+      },
+      {
+        "text": "「這堂老師對人數超嚴的啦，你快趁下課去講台找老師幫你安排最快」",
+        "type": "deflect",
+        "fx": {
+          "energy": 0,
+          "trust": 0,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}跑去講台馬上被老師分進別組，零負擔。",
+        "long": "把問題交回老師處理最自然。"
+      },
+      {
+        "text": "「我們已經滿四人了沒辦法加喔，拍謝！」",
+        "type": "refuse",
+        "fx": {
+          "energy": 2,
+          "trust": -5,
+          "growth": 1,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}點點頭自己去問別組，你保住原本神隊友陣容。",
+        "long": "直接但合理。"
+      },
+      {
+        "text": "「誰叫你自己不提早找組員，現在滿了才來裝可憐，別來拖累我們組！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -15,
+          "growth": -1,
+          "boundary": 9
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}眼眶瞬間泛紅轉身離開，連你原本組員都覺得你太兇。",
+        "long": "拒絕不需要踩在別人的焦慮上。"
+      }
+    ]
+  },
+  {
+    "id": "s6_shared_format_boom",
+    "slot": 6,
+    "day": "週六 20:30",
+    "tag": "排版災難",
+    "category": "report",
+    "sceneTag": "team_work",
+    "title": "交稿前三小時，Word 排版全跑掉",
+    "desc": "期末書面報告晚上十二點截止，{npc}把所有人檔案合併後整個頁碼、圖表跟目錄全炸開！他在群組發哀嚎：「我用 Mac 轉檔整個跑版救命啊！你電腦最穩，可以幫我重排這 30 頁嗎？」",
+    "choices": [
+      {
+        "text": "「檔案給我！」直接取消晚餐跟休息，自己一個人逐頁重調 30 頁到午夜",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 10,
+          "growth": -8,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "報告美到像出版社印的，但你肩膀僵硬到快抽筋。",
+        "long": "又一次把團隊的技術債全攬回自己身上。"
+      },
+      {
+        "text": "硬著頭皮幫他修完前 20 頁，留最後 10 頁給他收尾",
+        "type": "overhelp",
+        "fx": {
+          "energy": -12,
+          "trust": 7,
+          "growth": -4,
+          "boundary": -7
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "順利趕上截止線，但整個週六晚上全泡湯。",
+        "long": "短期救急但還是耗掉大把時間。"
+      },
+      {
+        "text": "「別用 Word 合併了！馬上開 Google Docs 共編，四個人一人認領 7 頁，二十分鐘一起修完！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "四個人同時在線上調版面，二十五分鐘完美匯出 PDF！",
+        "long": "用對協作工具＋分工，把三小時地獄變半小時爽局。"
+      },
+      {
+        "text": "「我螢幕分享 5 分鐘教你用『樣式與分頁符號』一鍵修復，修完我們一起檢查目錄！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 7,
+          "growth": 11,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}驚呼「原來有這鍵！以前都白忙了！」，以後再也不會跑版！",
+        "long": "教會關鍵一招，幫對方省下未來四年青春。"
+      },
+      {
+        "text": "「我可以幫你救目錄跟圖表，但這 30 頁的內文字體跟行距要你先全部統一清乾淨再傳我！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -5,
+          "trust": 5,
+          "growth": 7,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}火速清完格式，你花十五分鐘就完美收尾。",
+        "long": "合理切分粗工與精修。"
+      },
+      {
+        "text": "「直接轉成 PDF 貼上雲端看哪幾頁跑掉，丟給格式修復教學文照著按三步就好了」",
+        "type": "deflect",
+        "fx": {
+          "energy": -1,
+          "trust": 0,
+          "growth": 4,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}自己照教學修好八成，勉強準時交稿。",
+        "long": "零耗電過關。"
+      },
+      {
+        "text": "「我今天排程滿了沒空重排 30 頁，誰合併跑掉的誰想辦法修喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 2,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "群組一陣緊張，{npc}自己熬夜硬修完。",
+        "long": "權責分明但氣氛偏冷。"
+      },
+      {
+        "text": "「連轉個檔都能搞炸，合併前都不會先備份喔？這鍋你自己背！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -15,
+          "growth": 0,
+          "boundary": 9
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "{npc}直接回嗆「我好心幫忙合併還被你罵，不幹了！」，全組差點交白卷。",
+        "long": "緊急時刻互相指責是最糟的解方。"
+      }
+    ]
+  },
+  {
+    "id": "ex_azhe_01",
+    "exclusiveNpcId": "azhe",
+    "npcExtreme": false,
+    "slot": 1,
+    "day": "週一 22:10",
+    "tag": "⭐ 專屬劇情・宿舍開黑",
+    "category": "daily",
+    "sceneTag": "errand",
+    "title": "阿哲排位晉級賽缺一，硬拉你上線",
+    "desc": "阿哲拍你椅背喊：「就差一場上大師！我隊友斷線了，快開電腦陪我打這把！」你剛打算洗洗睡。",
+    "choices": [
+      {
+        "text": "「上號！陪你打到凌晨三點上大師為止！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫阿哲扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「我陪你打這一場 25 分鐘，打完不管輸贏我準時睡覺喔！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「陪你打這把可以，但明天早八鬧鐘換你叫我加買早餐！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「打個破遊戲吵整晚，不會自己排路人喔煩死了！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_azhe_02",
+    "exclusiveNpcId": "azhe",
+    "npcExtreme": false,
+    "slot": 2,
+    "day": "週二 12:30",
+    "tag": "⭐ 專屬劇情・網購包裹",
+    "category": "daily",
+    "sceneTag": "errand",
+    "title": "阿哲五大箱網購全寄到宿舍收發室",
+    "desc": "阿哲在系館上課傳訊：「我買的泡麵跟衛生紙到貨了，收發室說四點前沒領會退件！你沒課幫我搬回四樓好不好？」",
+    "choices": [
+      {
+        "text": "「包在我身上！我分五趟幫你全扛上四樓拆箱歸位！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫阿哲扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「我先幫你跟收發室講延到五點，下課我們兩人一起搬上樓！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我幫你領最輕那兩箱，重箱等你下課自己扛！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「自己買五箱還叫別人搬，退件活該啦！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_azhe_03",
+    "exclusiveNpcId": "azhe",
+    "npcExtreme": false,
+    "slot": 3,
+    "day": "週三 23:15",
+    "tag": "⭐ 專屬劇情・宵夜誘惑",
+    "category": "daily",
+    "sceneTag": "money",
+    "title": "阿哲揪叫深夜外送卻湊不到免運",
+    "desc": "阿哲滑著外送喊：「還差 180 元免運耶！你幫我湊一下順便用你的會員免運刷卡好不好？錢我下週領零用錢再給！」",
+    "choices": [
+      {
+        "text": "「免運我刷！想吃什麼全點，這頓宵夜全算我請客！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫阿哲扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「我們合點一份共享點心，現在立刻轉帳結清就不怕忘記！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「借你會員下單可以，但你要現場把上次欠的飲料錢一起結！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「沒錢還半夜一直點外送，少來蹭我免運！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_azhe_04",
+    "exclusiveNpcId": "azhe",
+    "npcExtreme": false,
+    "slot": 4,
+    "day": "週四 16:00",
+    "tag": "⭐ 專屬劇情・機車借騎",
+    "category": "daily",
+    "sceneTag": "errand",
+    "title": "阿哲想借你的機車載聯誼學妹",
+    "desc": "阿哲一臉燦笑：「我車剛好爆胎，今晚聯誼聚餐借我騎你的車好不好？保證加滿油還你！」",
+    "choices": [
+      {
+        "text": "「鑰匙拿去！我順便幫你把安全帽擦亮再借你兩千塊吃飯！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫阿哲扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「機車保險只保我本人出事很麻煩，但我幫你查好校門口租車行超便宜！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我不外借機車喔，但我可以順路載你去捷運站！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「自己車不顧好還要借別人的車把妹，門都沒有！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_azhe_05",
+    "exclusiveNpcId": "azhe",
+    "npcExtreme": false,
+    "slot": 5,
+    "day": "週五 11:20",
+    "tag": "⭐ 專屬劇情・宿舍檢查",
+    "category": "daily",
+    "sceneTag": "errand",
+    "title": "宿委突擊內務檢查，阿哲書桌像戰場",
+    "desc": "宿舍公告下午一點內務檢查沒過會記點，阿哲早上出門忘記收，桌上一堆空手搖杯跟臭襪子，急密你：「幫我塞進衣櫃救救我！」",
+    "choices": [
+      {
+        "text": "「放心我幫你整區洗杯子拖地摺衣服清到像飯店！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫阿哲扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「我先幫你把空杯掃進垃圾袋防蟲，剩下衣服等你回來自己收，下週公共區換你掃！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我只幫你把桌上明顯垃圾清掉，衣櫃跟床位你自己負責！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「髒得像垃圾場被記點剛好而已，誰幫你收誰倒楣！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_azhe_06",
+    "exclusiveNpcId": "azhe",
+    "npcExtreme": false,
+    "slot": 6,
+    "day": "週六 14:15",
+    "tag": "⭐ 專屬劇情・打工求救",
+    "category": "daily",
+    "sceneTag": "errand",
+    "title": "阿哲飲料店外送機車半路拋錨",
+    "desc": "阿哲打來滿頭大汗：「我送二十杯飲料半路拋錨在巷口，店家催爆了！可以騎車來幫我接駁送去系館嗎？」",
+    "choices": [
+      {
+        "text": "「定位發來！我幫你把飲料送完再陪你推車去修車行到晚上！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫阿哲扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「我馬上騎去幫你載飲料先交差，你同時叫車行來拖車，分工最快！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我幫你把這二十杯載去系館，但修車你自己處理喔！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「車壞了就自己叫道路救援跟店長賠罪，我週末要休息！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_azhe_07",
+    "exclusiveNpcId": "azhe",
+    "npcExtreme": false,
+    "slot": 6,
+    "day": "週六 21:00",
+    "tag": "⭐ 專屬劇情・深夜談心",
+    "category": "emotion",
+    "sceneTag": "payoff_chat",
+    "title": "阿哲難得認真問你大學畢業想幹嘛",
+    "desc": "阿哲關掉遊戲螢幕難得正經：「欸看你平常這麼罩，其實我滿羨慕你知道自己在忙什麼的，我好像一直都在混日子…」",
+    "choices": [
+      {
+        "text": "「別怕！我今晚幫你寫一份完整四年職涯規劃表，以後每天我盯你念書！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 2,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫阿哲扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「你其實超講義氣又好聊！下週我們一起去聽一場職涯講座聊聊看？」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「不用急著想四年，我們先約好下週一起完成一件小目標試試！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「整天打電動現在才來假裝感性喔？省省吧！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_azhe_08",
+    "exclusiveNpcId": "azhe",
+    "npcExtreme": true,
+    "slot": 5,
+    "day": "週五 23:50",
+    "tag": "💥 極端專屬・寢室跳電爆肝",
+    "category": "daily",
+    "sceneTag": "crisis",
+    "title": "💥 宿舍跳電＋期中雙炸：阿哲求你全扛",
+    "desc": "週五深夜寢室突然跳電，阿哲的電腦沒存檔作業全毀，他崩潰喊：「明天早上交不出我會被二一！你筆電還有電，幫我重寫一份吧！」你自己也還有兩份報告沒交。",
+    "choices": [
+      {
+        "text": "「筆電給你用、你去睡，我點手電筒通宵幫你重寫完再寫我自己的！」（⚠️ 極限過勞警告）",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！（⚠️ 身心徹底超載，觸發提前結局！）",
+        "long": "過度犧牲的雪球正式滾到最高點。",
+        "earlyEnd": "burnout_firefighter"
+      },
+      {
+        "text": "心軟幫阿哲扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「快去 24 小時超商找插座！我們一人負責一半，你口述架構我幫你抓重點！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我借你筆電 40 分鐘救草稿，時間到換我趕我自己的！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「平常不存檔活該被二一，別來拖我下水！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_azhe_09",
+    "exclusiveNpcId": "azhe",
+    "npcExtreme": true,
+    "slot": 6,
+    "day": "週六 19:00",
+    "tag": "💥 極端專屬・宿舍押金危機",
+    "category": "daily",
+    "sceneTag": "money",
+    "title": "💥 房東扣押金三萬，阿哲把牆弄壞卻裝死",
+    "desc": "退租前檢查，阿哲貼海報扯掉整片油漆，房東喊要扣全寢押金六千元。阿哲尷尬笑說：「反正大家平分一人也才一千五嘛…」",
+    "choices": [
+      {
+        "text": "「沒關係啦大家住一場，這六千元我全額自己貼，別傷了室友和氣！」（⚠️ 極端聖人透支）",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！（⚠️ 身心徹底超載，觸發提前結局！）",
+        "long": "過度犧牲的雪球正式滾到最高點。",
+        "earlyEnd": "saint_mode"
+      },
+      {
+        "text": "心軟幫阿哲扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「這塊是你貼海報扯掉的！我陪你去五金行買補土一起刷回去，兩百塊搞定！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「油漆修補費你出大頭，我出人力幫你一起粉刷善後！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「你自己弄壞還敢叫大家平分？滾去跟房東講清楚，從此絕交！」（⚠️ 極端決裂警告）",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！（⚠️ 關係徹底核爆，觸發提前結局！）",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。",
+        "earlyEnd": "hands_off_boss"
+      }
+    ]
+  },
+  {
+    "id": "ex_azhe_10",
+    "exclusiveNpcId": "azhe",
+    "npcExtreme": true,
+    "slot": 7,
+    "day": "週日 17:00",
+    "tag": "💥 極端專屬・全寢大掃除攤牌",
+    "category": "daily",
+    "sceneTag": "crisis",
+    "title": "💥 退宿總清算：三名室友全跑光留你一人",
+    "desc": "週日退宿檢查倒數兩小時，阿哲跟另外兩位室友居然先搭車回家了，只留訊息：「拜託最罩的你幫忙掃一下，過關請吃大餐！」",
+    "choices": [
+      {
+        "text": "「算了反正我最能幹…」一個人刷廁所拖地扛垃圾到虛脫倒地！（⚠️ 過勞倒下提前結局）",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！（⚠️ 身心徹底超載，觸發提前結局！）",
+        "long": "過度犧牲的雪球正式滾到最高點。",
+        "earlyEnd": "burnout_firefighter"
+      },
+      {
+        "text": "心軟幫阿哲扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「立刻打視訊給他們三選一：現在叫清潔阿姨大家平分費用，不然我只掃我這區！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我只把我的床位清乾淨拍照存證，公共區叫清潔外包費用四人平分！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "直接拍未掃照片傳給舍監註明三人先落跑，並把三人全封鎖！（⚠️ 徹底翻臉提前結局）",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！（⚠️ 關係徹底核爆，觸發提前結局！）",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。",
+        "earlyEnd": "hands_off_boss"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaoyu_01",
+    "exclusiveNpcId": "xiaoyu",
+    "npcExtreme": false,
+    "slot": 1,
+    "day": "週一 15:00",
+    "tag": "⭐ 專屬劇情・直屬家聚",
+    "category": "daily",
+    "sceneTag": "social_invite",
+    "title": "小宇緊張問直屬家聚要穿什麼講什麼",
+    "desc": "大一小宇第一次參加家聚，緊張傳訊：「學長／姊我好怕冷場被學長姐討厭，你可以先幫我想十個話題，家聚全程坐我旁邊幫我接話嗎？」",
+    "choices": [
+      {
+        "text": "「沒問題我幫你寫好逐字腳本，整場只要有人問你我都搶先幫你答！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫小宇扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「放輕鬆！我教你三個萬用提問，開場我幫你破冰十分鐘，後面你一定越聊越順！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我坐你旁邊幫你開場前二十分鐘，後面換你自己跟學長姐認識！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「吃個飯而已也在那邊焦慮，不敢講就別去啊！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaoyu_02",
+    "exclusiveNpcId": "xiaoyu",
+    "npcExtreme": false,
+    "slot": 2,
+    "day": "週二 11:00",
+    "tag": "⭐ 專屬劇情・筆記焦慮",
+    "category": "teaching",
+    "sceneTag": "skill_help",
+    "title": "小宇抄筆記追不上教授語速快哭了",
+    "desc": "上完必修大課，小宇舉著只寫三行的空白紙快哭出來：「教授講超快我完全跟不上，你可以每堂課下課都把你的筆記完整抄一份給我嗎？」",
+    "choices": [
+      {
+        "text": "「別哭！這學期每堂課我都幫你多整理一份彩色重點講義！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫小宇扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「上課別逐字抄！我花 10 分鐘教你『關鍵字＋錄音時間軸』抄法，下堂課馬上見效！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「這週借你對照我的架構，下週換你拍你的筆記給我幫你看哪裡能精簡！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「聽不懂就錄音回家自己聽啊，別一直想靠別人筆記！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaoyu_03",
+    "exclusiveNpcId": "xiaoyu",
+    "npcExtreme": false,
+    "slot": 3,
+    "day": "週三 16:30",
+    "tag": "⭐ 專屬劇情・社團面試",
+    "category": "teaching",
+    "sceneTag": "skill_help",
+    "title": "小宇想進熱門社團，拜託你代寫自傳",
+    "desc": "小宇拿著報名表猶豫：「這個社團超競爭，我文筆好爛怕被刷掉，你可以直接幫我寫一份超厲害的自我介紹嗎？」",
+    "choices": [
+      {
+        "text": "「表格給我，我幫你從頭包裝寫到保證錄取！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫小宇扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「你講三個你最熱血的經歷給我聽，我幫你抓出亮點，你自己寫出來才最真誠！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「你先寫 300 字草稿給我，我只幫你修開頭跟結尾兩句！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「連自我介紹都要別人代寫，進去了也是雷包吧！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaoyu_04",
+    "exclusiveNpcId": "xiaoyu",
+    "npcExtreme": false,
+    "slot": 4,
+    "day": "週四 10:15",
+    "tag": "⭐ 專屬劇情・買二手書",
+    "category": "daily",
+    "sceneTag": "money",
+    "title": "小宇差點被網路賣家騙買天價舊版課本",
+    "desc": "小宇把連結傳給你：「這本二手原文書賣 1,500 好貴喔，可是我不敢跟賣家殺價，你可以幫我跟他談價順便幫我面交嗎？」",
+    "choices": [
+      {
+        "text": "「別買這本貴的！我直接幫你去比價網殺價面交再幫你搬回宿舍！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫小宇扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「這本新版才 1,200！我教你兩句禮貌議價話術，順便給你系上二手書社團連結！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我幫你查好合理行情價，私訊跟面交你自己去練習一次！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「不會自己比價喔？被當盤子剛好學一次教訓！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaoyu_05",
+    "exclusiveNpcId": "xiaoyu",
+    "npcExtreme": false,
+    "slot": 5,
+    "day": "週五 14:00",
+    "tag": "⭐ 專屬劇情・程式報錯",
+    "category": "teaching",
+    "sceneTag": "skill_help",
+    "title": "小宇作業出現紅字 Bug 僵在電腦前",
+    "desc": "通識資訊課實作，小宇盯著螢幕一行紅字不敢動滑鼠：「我是不是把電腦弄壞了？學長／姊快幫我把整段程式重寫好！」",
+    "choices": [
+      {
+        "text": "「滑鼠給我，我直接幫你把整份作業從頭寫到跑過測試！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫小宇扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「別怕電腦不會爆炸！我帶你念這行紅字翻譯，找出少打的分號你自己改改看！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我幫你圈出錯在哪三行，你查完解法改好再叫我看！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「那行英文寫得清清楚楚都不會看喔？自己 Google 啦！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaoyu_06",
+    "exclusiveNpcId": "xiaoyu",
+    "npcExtreme": false,
+    "slot": 5,
+    "day": "週五 19:20",
+    "tag": "⭐ 專屬劇情・室友摩擦",
+    "category": "emotion",
+    "sceneTag": "emotion",
+    "title": "小宇跟室友作息不合卻不敢開口",
+    "desc": "小宇悶悶不樂找你吃晚餐：「我室友每天凌晨兩點還在開大燈講電話，但我好怕講了會吵架…你可以幫我傳訊息去跟他說嗎？」",
+    "choices": [
+      {
+        "text": "「把他的聯絡方式給我，我直接去幫你跟他談判搞定！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 2,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫小宇扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「我幫你代講他反而會覺得尷尬！我陪你一起擬一句超溫和的訊息，你親自傳給他！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我們先模擬演練兩分鐘怎麼溫柔開口，明天你自己跟他聊！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「你自己室友不敢講關我什麼事？怕吵就自己搬出去啊！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaoyu_07",
+    "exclusiveNpcId": "xiaoyu",
+    "npcExtreme": false,
+    "slot": 6,
+    "day": "週六 13:00",
+    "tag": "⭐ 專屬劇情・回饋卡片",
+    "category": "teaching",
+    "sceneTag": "payoff_chat",
+    "title": "小宇親手寫了一張感謝小卡給你",
+    "desc": "小宇害羞遞來一張畫滿塗鴉的卡片：「謝謝你這週一直很有耐心！我第一次覺得大學沒有想像中那麼可怕了！」",
+    "choices": [
+      {
+        "text": "「哇好感動！以後大學四年不管什麼大小事都直接丟給我罩！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫小宇扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「超可愛的卡片！你這週真的進步超快，下次換你當神隊友罩我喔！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「收下了謝謝！保持這個節奏，你很快就能帶下一屆學弟妹了！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「不用搞這些啦，以後自己獨立一點少問問題就是最好的回報。」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaoyu_08",
+    "exclusiveNpcId": "xiaoyu",
+    "npcExtreme": true,
+    "slot": 5,
+    "day": "週五 10:00",
+    "tag": "💥 極端專屬・上台前五分崩潰",
+    "category": "teaching",
+    "sceneTag": "crisis",
+    "title": "💥 專題決賽前 5 分鐘，小宇在後台哭到講不出話",
+    "desc": "全系專題競賽只剩五分鐘上台，小宇突然換氣過度發抖：「我忘光所有台詞了…拜託你直接替我上台講全部，不然我會當場昏倒！」",
+    "choices": [
+      {
+        "text": "「稿子給我！你坐台下休息，全部 15 分鐘我一個人硬扛到底！」（⚠️ 徹底剝奪成長・工具人提前結局）",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！（⚠️ 身心徹底超載，觸發提前結局！）",
+        "long": "過度犧牲的雪球正式滾到最高點。",
+        "earlyEnd": "omnipotent_tool"
+      },
+      {
+        "text": "心軟幫小宇扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「深呼吸三口！我陪你一起站上台，前兩頁我開頭暖場，第三頁你拿小抄接力！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我先幫你頂最難的數據頁，你只講最後兩分鐘結論就好！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「爛泥扶不上牆，現在臨陣退縮搞砸全組，以後別再出現在我面前！」（⚠️ 傷人決裂提前結局）",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！（⚠️ 關係徹底核爆，觸發提前結局！）",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。",
+        "earlyEnd": "hands_off_boss"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaoyu_09",
+    "exclusiveNpcId": "xiaoyu",
+    "npcExtreme": true,
+    "slot": 6,
+    "day": "週六 22:00",
+    "tag": "💥 極端專屬・小宇想直接休學",
+    "category": "emotion",
+    "sceneTag": "crisis",
+    "title": "💥 期中考爆掉，小宇深夜傳訊說想辦休學",
+    "desc": "小宇考完期中徹底崩潰：「我考了全班倒數第三，我是不是根本不適合念大學？我明天就去辦休學算了…」",
+    "choices": [
+      {
+        "text": "「千萬別休學！從今天起我每天陪你念書到半夜兩點，所有作業我陪你盯到歐趴！」（⚠️ 過度承接提前結局）",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 2,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！（⚠️ 身心徹底超載，觸發提前結局！）",
+        "long": "過度犧牲的雪球正式滾到最高點。",
+        "earlyEnd": "emotional_sponge"
+      },
+      {
+        "text": "心軟幫小宇扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「先別在半夜做重大決定！今晚先睡飽，明天中午我帶你去校內諮商跟學輔中心一起看怎麼補救！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「這科本來就大魔王，我們明天花 30 分鐘分析錯題，找出原因再決定！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「考一次倒數就喊休學也太草莓了吧，要休快去休。」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaoyu_10",
+    "exclusiveNpcId": "xiaoyu",
+    "npcExtreme": true,
+    "slot": 7,
+    "day": "週日 15:00",
+    "tag": "💥 極端專屬・小宇奇蹟逆襲",
+    "category": "teaching",
+    "sceneTag": "crisis",
+    "title": "💥 期末模擬評圖：小宇獨立交出全場最猛作品！",
+    "desc": "你這週帶練的小宇竟然在週日模擬評圖拿下全場最高評價！老師當眾誇讚他進步神速，小宇轉頭把功勞全推給你：「都是靠你啦！」",
+    "choices": [
+      {
+        "text": "「哪有啦其實核心架構都是我幫的，下次有大案子還是我來主導比較穩！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫小宇扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「這全是你自己熬夜練習拚出來的！恭喜出師，我們現在是平等的神隊友啦！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「超替你開心！把這套心得分享給其他同學，大家一起升級！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「行了別客套，反正以後別再這麼依賴我就好。」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_chenghan_01",
+    "exclusiveNpcId": "chenghan",
+    "npcExtreme": false,
+    "slot": 1,
+    "day": "週一 16:00",
+    "tag": "⭐ 專屬劇情・點子王摸魚",
+    "category": "report",
+    "sceneTag": "team_work",
+    "title": "承翰丟出超神企劃點子，但叫你寫正文",
+    "desc": "開會時承翰五分鐘就想出全班最有梗的報告主題，接著往後一靠笑說：「核心創意我搞定了，剩下 3000 字書面資料就交給細心的你啦！」",
+    "choices": [
+      {
+        "text": "「這點子超神！沒問題，3000 字書面跟圖表我全幫你寫出來！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫承翰扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「點子超猛！既然你最懂這個梗，核心論述 1500 字你寫才夠味，我負責補數據！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「點子過關，但全組每人固定寫 800 字才算有貢獻度喔！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「光出一張嘴誰不會？不寫字就別掛名字！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_chenghan_02",
+    "exclusiveNpcId": "chenghan",
+    "npcExtreme": false,
+    "slot": 2,
+    "day": "週二 20:00",
+    "tag": "⭐ 專屬劇情・死線前失蹤",
+    "category": "report",
+    "sceneTag": "team_work",
+    "title": "承翰已讀群組兩天，突然發吃火鍋限動",
+    "desc": "明晚報告截止，承翰在群組已讀不回兩天，結果你滑 IG 看到他正在發吃麻辣鍋的限動寫「人生就是要及時行樂」。",
+    "choices": [
+      {
+        "text": "算了不想吵架，默默打開電腦把他的部分一起補寫完",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫承翰扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "直接回覆限動笑說：「吃飽記得上線！明早十點前我們線上對稿，你那段等你神發揮！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "在群組標記他：「明午十二點截稿，沒貼上來我們就照實填分工表交囉！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "直接截圖他吃火鍋的限動貼到大群公審：「吃很爽嘛組員？」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_chenghan_03",
+    "exclusiveNpcId": "chenghan",
+    "npcExtreme": false,
+    "slot": 3,
+    "day": "週三 14:00",
+    "tag": "⭐ 專屬劇情・簡報救場",
+    "category": "report",
+    "sceneTag": "team_work",
+    "title": "承翰交出只有標題的「極簡風」簡報",
+    "desc": "承翰自信滿滿上傳他的簡報段落：「走蘋果極簡風！」你點開一看——六頁裡面每頁只有五個字，完全沒數據也沒圖表。",
+    "choices": [
+      {
+        "text": "「好啦我幫你把六頁的數據、圖表跟講稿全部補齊！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫承翰扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「視覺概念超帥！但老師會問數據，我們花 15 分鐘一人補三頁關鍵圖表上去！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「版型我留著，今晚八點前每頁至少補上兩條實證數據再交！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「這叫擺爛不是極簡風！重做不然滾出這組！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_chenghan_04",
+    "exclusiveNpcId": "chenghan",
+    "npcExtreme": false,
+    "slot": 4,
+    "day": "週四 17:30",
+    "tag": "⭐ 專屬劇情・口才救火",
+    "category": "report",
+    "sceneTag": "team_work",
+    "title": "承翰提議交換分工：他全講、你全寫",
+    "desc": "承翰突然提議：「我最會嘴砲上台，你最會寫報告，乾脆書面全給你寫，上台我幫你全包！」但這次書面佔 70%、上台只佔 30%。",
+    "choices": [
+      {
+        "text": "「好啊我很怕上台，書面 100% 交給我熬夜寫！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫承翰扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「書面佔七成太失衡啦！書面我們對半寫，上台你當主講我當 Q&A 救援最剛好！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「可以讓你主講，但你要先負責整理完全部參考資料跟初稿大綱！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「想拿 30% 換我做 70% 當我是盤子喔？滾！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_chenghan_05",
+    "exclusiveNpcId": "chenghan",
+    "npcExtreme": false,
+    "slot": 5,
+    "day": "週五 13:00",
+    "tag": "⭐ 專屬劇情・跨組抄近路",
+    "category": "report",
+    "sceneTag": "team_work",
+    "title": "承翰拿來去年學長姐的舊報告說直接改名",
+    "desc": "承翰神秘兮兮傳來一份舊檔：「我跟學長要到去年滿分報告，我們改幾個字直接交省超多時間！」",
+    "choices": [
+      {
+        "text": "怕他不高興又怕被抓，只好自己熬夜從零重寫整份新的掩護大家",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫承翰扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「直接改字會被比對系統抓爆！我們只參考它的章節邏輯，內容全換今年新案例一起寫！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「舊檔可以當參考，但這份報告必須 100% 原創，每人認領一章今天動工！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「你想被記大過自己去交，我立刻去跟教授舉報你抄襲！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_chenghan_06",
+    "exclusiveNpcId": "chenghan",
+    "npcExtreme": false,
+    "slot": 6,
+    "day": "週六 16:00",
+    "tag": "⭐ 專屬劇情・意外超罩",
+    "category": "report",
+    "sceneTag": "payoff_chat",
+    "title": "承翰終於認真起來，做出了超炫互動圖表",
+    "desc": "在你的明確死線壓力下，承翰熬了一晚竟然做出超酷的動態圖表，得意傳給你：「怎樣，認真起來還是有點東西吧？」",
+    "choices": [
+      {
+        "text": "「超猛！那剩下結尾跟校對全部交給我來包辦回報你！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫承翰扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「太神了吧！你根本隱藏版王牌，下週上台這段交給你秀全場！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「有料！照這水準我們穩拿 A+，謝謝神隊友！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「早就該認真做了，平常在那邊拖拖拉拉煩死了。」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_chenghan_07",
+    "exclusiveNpcId": "chenghan",
+    "npcExtreme": false,
+    "slot": 6,
+    "day": "週六 21:30",
+    "tag": "⭐ 專屬劇情・實習內推",
+    "category": "daily",
+    "sceneTag": "social_invite",
+    "title": "承翰問你要不要一起組隊投黑客松",
+    "desc": "承翰難得主動密你：「跟你合作完覺得你超穩！下個月有個獎金五萬的黑客松，要不要跟我組隊拚一次？」",
+    "choices": [
+      {
+        "text": "「衝啊！企劃書、簡報跟簡報檔我全部先扛起來寫！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫承翰扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「有興趣！但這次開局先簽好『絕不死線前失蹤條款』我們就衝！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「聽起來很讚，我先確認下月期中排程跟明確分工再回覆你！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「跟你同組太累了，我可不想黑客松又幫你擦屁股！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_chenghan_08",
+    "exclusiveNpcId": "chenghan",
+    "npcExtreme": true,
+    "slot": 5,
+    "day": "週五 22:00",
+    "tag": "💥 極端專屬・抄襲比對紅燈",
+    "category": "report",
+    "sceneTag": "crisis",
+    "title": "💥 交稿前兩小時：承翰的段落抄襲率 88%！",
+    "desc": "上傳系統前跑比對，承翰負責的那半份報告竟然直接照抄維基百科、相似度 88%！若交出去全組零分，但承翰手機已經關機聯絡不上。",
+    "choices": [
+      {
+        "text": "「完蛋了！」腎上腺素狂飆兩小時硬寫 2500 字幫他全數洗白，自己直接虛脫！（⚠️ 極端硬扛提前結局）",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！（⚠️ 身心徹底超載，觸發提前結局！）",
+        "long": "過度犧牲的雪球正式滾到最高點。",
+        "earlyEnd": "burnout_firefighter"
+      },
+      {
+        "text": "心軟幫承翰扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「立刻緊急通知另外兩位組員開語音，三人各重寫 500 字救場，並如實回報分工狀況！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「立刻寄信向老師誠實說明組內突發狀況請求延交 12 小時，明天當面找承翰補寫！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「不管了直接把他的抄襲段落標紅字連同原檔交給老師，讓他自己被當！」（⚠️ 核爆切割提前結局）",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！（⚠️ 關係徹底核爆，觸發提前結局！）",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。",
+        "earlyEnd": "hands_off_boss"
+      }
+    ]
+  },
+  {
+    "id": "ex_chenghan_09",
+    "exclusiveNpcId": "chenghan",
+    "npcExtreme": true,
+    "slot": 6,
+    "day": "週六 11:00",
+    "tag": "💥 極端專屬・互評分數攤牌",
+    "category": "report",
+    "sceneTag": "crisis",
+    "title": "💥 期末組內互評表：承翰私訊求你幫他打滿分",
+    "desc": "老師發出匿名組內貢獻度互評表，承翰私訊你：「兄弟／姊妹幫個忙，互評給我打 100 分好不好？這科沒過我會延畢，拜託啦！」",
+    "choices": [
+      {
+        "text": "「好啦誰叫我們同組，我幫你打滿分還順便幫你寫超長好評！」（⚠️ 縱容躺平・工具人提前結局）",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！（⚠️ 身心徹底超載，觸發提前結局！）",
+        "long": "過度犧牲的雪球正式滾到最高點。",
+        "earlyEnd": "omnipotent_tool"
+      },
+      {
+        "text": "心軟幫承翰扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「我沒辦法違背良心打 100，但我會照你實際參與的創意與最後補交如實給及格分！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「互評是照分工紀錄打的，這份我會客觀填寫，你把最後上台講好就能拉高個人分！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「憑什麼給你打滿分？我直接給你打 0 分再寫千字檢舉信！」（⚠️ 極端報復提前結局）",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！（⚠️ 關係徹底核爆，觸發提前結局！）",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。",
+        "earlyEnd": "hands_off_boss"
+      }
+    ]
+  },
+  {
+    "id": "ex_chenghan_10",
+    "exclusiveNpcId": "chenghan",
+    "npcExtreme": true,
+    "slot": 7,
+    "day": "週日 19:00",
+    "tag": "💥 極端專屬・奇蹟合作突破",
+    "category": "report",
+    "sceneTag": "crisis",
+    "title": "💥 專案入選校級特優，承翰公開致謝你",
+    "desc": "你們這組的報告意外入選全校特優發表！承翰在班群公開標記你：「如果沒遇到你逼我長大，我這學期大概又在摸魚了，真的服了！」",
+    "choices": [
+      {
+        "text": "「客氣了啦！下週發表會的加強版簡報我通宵幫大家全部重做！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫承翰扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「是你自己願意跳下來一起衝的！下週發表會我們一起帥氣上場！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「這就是神隊友的威力！慶功宴記得你請飲料喔！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「少來這套，下次同組別再讓我催就謝天謝地了。」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_yijun_01",
+    "exclusiveNpcId": "yijun",
+    "npcExtreme": false,
+    "slot": 1,
+    "day": "週一 19:30",
+    "tag": "⭐ 專屬劇情・完美主義排練",
+    "category": "club",
+    "sceneTag": "team_work",
+    "title": "怡君要求活動彩排到晚上十一點",
+    "desc": "才週一，怡君為了下週講座已經排了三小時彩排，晚上九點半大家累翻了，她還喊：「燈光節奏差兩秒不行！大家再重走五遍！」",
+    "choices": [
+      {
+        "text": "「大家累了先回去！我留下來陪你重走十遍調燈光到半夜！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫怡君扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「現在狀態已經有 90 分了！我們針對最卡的開場順最後一次，十點準時收工大家明天才有力氣！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我只能陪排到十點整，剩下兩秒誤差其實觀眾根本看不出來！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「一個小社課搞得像金馬獎，你神經病啊我不排了！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_yijun_02",
+    "exclusiveNpcId": "yijun",
+    "npcExtreme": false,
+    "slot": 2,
+    "day": "週二 12:15",
+    "tag": "⭐ 專屬劇情・臨時加碼",
+    "category": "club",
+    "sceneTag": "team_work",
+    "title": "怡君靈光一閃想多印 200 份精美手冊",
+    "desc": "活動前三天，怡君興奮跑來：「我突然想到如果多做一本 16 頁精美活動手冊一定超有質感！你排版最快，今晚能幫我生出來嗎？」",
+    "choices": [
+      {
+        "text": "「這點子超棒！我今晚不睡覺幫你生出 16 頁雜誌級手冊！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫怡君扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「手冊超有心，但三天會累死全體！我們改成一張高質感 QR Code 數位導覽卡，兩小時收工還環保！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「16 頁真的來不及，我可以幫你做 1 頁雙面流程單！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「三天前才在那邊亂加需求，要印你自己熬夜畫啦！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_yijun_03",
+    "exclusiveNpcId": "yijun",
+    "npcExtreme": false,
+    "slot": 3,
+    "day": "週三 18:00",
+    "tag": "⭐ 專屬劇情・幹部出走",
+    "category": "club",
+    "sceneTag": "team_work",
+    "title": "兩位大一幹部嫌太操想退社，怡君超自責",
+    "desc": "剛有兩位大一幹部私訊說課業太重想退出，怡君紅著眼眶問你：「是不是我要求太高把大家逼跑了？那他們的工作我全部自己接好了…」",
+    "choices": [
+      {
+        "text": "「別自責！他們的工作我全部幫你接起來做，你專心當副社長就好！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫怡君扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「他們只是時間爆掉不是討厭你！我們把工作量減半，約他們吃個飯聊聊有沒有輕鬆一點的參與方式？」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「不用全部自己吞！我們順勢把非必要環節砍掉，剛好減輕全員負擔！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「本來就是你把社團搞得像血汗工廠，人家當然跑啊！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_yijun_04",
+    "exclusiveNpcId": "yijun",
+    "npcExtreme": false,
+    "slot": 4,
+    "day": "週四 21:00",
+    "tag": "⭐ 專屬劇情・深夜核對清單",
+    "category": "club",
+    "sceneTag": "emotion",
+    "title": "怡君焦慮到失眠，半夜拉你對 50 項細節",
+    "desc": "晚上九點多怡君傳來一份 50 項細項清單，緊張說：「我總覺得明天會漏掉什麼，你可以開視訊陪我逐條核對兩個小時嗎？」",
+    "choices": [
+      {
+        "text": "「當然好！我們對到凌晨一點，連備用電池型號都一起檢查！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫怡君扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「我們挑出最關鍵的前 5 項『沒做到會開天窗』的核對 15 分鐘就好，剩下小事現場隨機應變！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我陪你對 20 分鐘核心項目，九點半一到你也要跟我一起關電腦睡覺！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「五十項清單你自己看就好，我有自己的生活沒空陪你焦慮！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_yijun_05",
+    "exclusiveNpcId": "yijun",
+    "npcExtreme": false,
+    "slot": 5,
+    "day": "週五 15:30",
+    "tag": "⭐ 專屬劇情・講師突襲改題",
+    "category": "club",
+    "sceneTag": "team_work",
+    "title": "校外講師臨時更換主題，宣傳文案全重寫",
+    "desc": "講師突然來信說想換個更貼近時事的主題，怡君慌張找你：「海報跟文案全要重改，可是美宣在考試，怎麼辦？」",
+    "choices": [
+      {
+        "text": "「別慌！新版海報、文案跟全部宣傳圖我今晚一手全重做！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫怡君扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「不用重畫整張海報！我幫你改主標題文字，你請文書改貼文文案，三十分鐘無痛更新！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我幫你改好文字版公告圖，其餘宣傳交給各幹部轉發！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「講師亂改就叫他照舊講啊，我才不幫他擦屁股！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_yijun_06",
+    "exclusiveNpcId": "yijun",
+    "npcExtreme": false,
+    "slot": 6,
+    "day": "週六 10:30",
+    "tag": "⭐ 專屬劇情・場佈人力不足",
+    "category": "club",
+    "sceneTag": "errand",
+    "title": "週六早上場佈，只有你跟怡君準時到",
+    "desc": "表定十點半場佈，十點四十現場只有你跟怡君兩個人，還有五十張椅子跟布條要掛。",
+    "choices": [
+      {
+        "text": "「你先去休息！五十張椅子跟布條我一個人全部搬完掛好！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫怡君扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「先在群組喊還沒到的人買飲料順便加快腳步，我們兩個先掛布條，最重的椅子等大家到一起搬！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我們先把不用出力的簽到桌弄好，搬椅子留給遲到組來扛！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「其他人都不來那我也回家睡覺了，掰掰！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_yijun_07",
+    "exclusiveNpcId": "yijun",
+    "npcExtreme": false,
+    "slot": 6,
+    "day": "週六 18:00",
+    "tag": "⭐ 專屬劇情・放慢腳步",
+    "category": "club",
+    "sceneTag": "payoff_chat",
+    "title": "怡君第一次沒加班，約你去喝豆花",
+    "desc": "活動順利收尾後，怡君笑著遞給你一碗豆花：「以前我都覺得沒做到 100 分就是失敗，這週跟你合作才發現 85 分加上大家開心，原來更棒！」",
+    "choices": [
+      {
+        "text": "「你辛苦了！以後下學期全部活動我都繼續幫你扛到底！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫怡君扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「對吧！留一點喘息空間，社團才能走得長長久久，乾杯！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「你超棒的！下週記得幫自己排一天完全不碰社團的放空日喔！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「早跟你說別那麼愛操心了吧，聽我的就對了。」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_yijun_08",
+    "exclusiveNpcId": "yijun",
+    "npcExtreme": true,
+    "slot": 5,
+    "day": "週五 18:30",
+    "tag": "💥 極端專屬・成發前夕全爆",
+    "category": "club",
+    "sceneTag": "crisis",
+    "title": "💥 大型成發前夜：音響、場地與經費同時出包！",
+    "desc": "社團年度大活動前夕，廠商送錯音響、總務算錯帳、怡君直接壓力破表蹲在社辦門口大哭：「完蛋了全部毀了…我真的撐不住了…」",
+    "choices": [
+      {
+        "text": "「你回家睡覺！廠商談判、重算帳目跟熬夜場佈我一個人全部扛下來！」（⚠️ 超載過勞提前結局）",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！（⚠️ 身心徹底超載，觸發提前結局！）",
+        "long": "過度犧牲的雪球正式滾到最高點。",
+        "earlyEnd": "burnout_firefighter"
+      },
+      {
+        "text": "心軟幫怡君扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「先喝口水！立刻召開 15 分鐘緊急幹部會議，分三組同步搶修：你聯絡廠商、我帶總務平帳、公關調備用音響！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「立刻啟動簡化 B 方案：不插電溫馨場，砍掉複雜設備，大家反而更放鬆！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「早就說這活動規模太大硬要辦，現在爛攤子你自己收，我退社了！」（⚠️ 極端退社提前結局）",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！（⚠️ 關係徹底核爆，觸發提前結局！）",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。",
+        "earlyEnd": "hands_off_boss"
+      }
+    ]
+  },
+  {
+    "id": "ex_yijun_09",
+    "exclusiveNpcId": "yijun",
+    "npcExtreme": true,
+    "slot": 6,
+    "day": "週六 20:00",
+    "tag": "💥 極端專屬・推選下屆社長",
+    "category": "club",
+    "sceneTag": "crisis",
+    "title": "💥 幹部會議突襲：全場一致拱你接下屆社長",
+    "desc": "慶功會上怡君跟所有幹部突然起立鼓掌，把社長印章推到你面前：「你這週實在太罩了！下屆社長非你莫屬，不要推辭喔！」",
+    "choices": [
+      {
+        "text": "「既然大家這麼信任我…好吧就算我實習課業爆滿我還是硬接下來！」（⚠️ 失去生活・聖人提前結局）",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！（⚠️ 身心徹底超載，觸發提前結局！）",
+        "long": "過度犧牲的雪球正式滾到最高點。",
+        "earlyEnd": "saint_mode"
+      },
+      {
+        "text": "心軟幫怡君扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「謝謝大家肯定！但我建議改成『雙社長／委員會輪值制』，我願意當其中一位一起分擔！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我下學期重心在課業無法當社長，但我可以當活動顧問陪新社長度過前三個月！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「少在那邊道德綁架找替死鬼！誰愛當誰當，別想套牢我！」（⚠️ 場面核爆提前結局）",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！（⚠️ 關係徹底核爆，觸發提前結局！）",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。",
+        "earlyEnd": "hands_off_boss"
+      }
+    ]
+  },
+  {
+    "id": "ex_yijun_10",
+    "exclusiveNpcId": "yijun",
+    "npcExtreme": true,
+    "slot": 7,
+    "day": "週日 14:00",
+    "tag": "💥 極端專屬・神隊友奇蹟成發",
+    "category": "club",
+    "sceneTag": "crisis",
+    "title": "💥 活動爆滿大成功！全體幹部把你拋向空中",
+    "desc": "你推動的分工減法策略大獲全勝，活動不但零失誤還成為全校口碑王，沒半個人過勞！怡君感動說：「這是我大學最棒的回憶！」",
+    "choices": [
+      {
+        "text": "「太棒了！那我現在順手幫大家把下學期十場活動企劃書全部寫好！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫怡君扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「是全體一起參與才這麼精彩！大家擊掌，今晚好好大吃慶祝！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「超讚的同事體驗！下次換大一幹部當總召發光發熱！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「好啦成功就好，記得別再一直找我開會喔。」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaohan_01",
+    "exclusiveNpcId": "xiaohan",
+    "npcExtreme": false,
+    "slot": 1,
+    "day": "週一 20:00",
+    "tag": "⭐ 專屬劇情・限動焦慮",
+    "category": "emotion",
+    "sceneTag": "emotion",
+    "title": "筱涵發了限動沒被曖昧對象看，超焦慮",
+    "desc": "筱涵連續傳五張截圖：「他剛剛明明在線上卻沒點我的限動！他是不是討厭我了？你可以幫我分析一下他到底在想什麼嗎？」",
+    "choices": [
+      {
+        "text": "「手機拿來！我幫你把過去三個月聊天紀錄從頭逐字分析到半夜！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 2,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫筱涵扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「演算法常把限動往後排啦！我們聊 15 分鐘轉移注意力，別盯著已讀名單折磨自己！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我陪你猜 10 分鐘就好，十點一到我們各自去追劇放過手機！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「沒看個限動就在那邊小劇場，你是沒別的事做喔？」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaohan_02",
+    "exclusiveNpcId": "xiaohan",
+    "npcExtreme": false,
+    "slot": 2,
+    "day": "週二 17:00",
+    "tag": "⭐ 專屬劇情・逛街陪挑",
+    "category": "emotion",
+    "sceneTag": "social_invite",
+    "title": "筱涵約你臨時去百貨陪挑約會衣服",
+    "desc": "下課突然下雨，筱涵拉住你：「明天要跟心儀對象吃飯，我挑衣服有選擇障礙，陪我搭車去市區逛三小時好不好？」但你今晚有小考要念。",
+    "choices": [
+      {
+        "text": "「走！小考明天早上再臨時抱佛腳，今晚陪你逛到百貨打烊！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 2,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫筱涵扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「我今晚要準備小考出不去，但你拍三套穿搭照傳我，我花十分鐘幫你做專業評比！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我陪你逛學校附近一小時幫你挑完，七點準時回房念書！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「明天要小考還叫我陪你逛三小時街，太自私了吧！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaohan_03",
+    "exclusiveNpcId": "xiaohan",
+    "npcExtreme": false,
+    "slot": 3,
+    "day": "週三 12:10",
+    "tag": "⭐ 專屬劇情・友誼吃醋",
+    "category": "emotion",
+    "sceneTag": "emotion",
+    "title": "筱涵看到你跟別人吃飯有點小失落",
+    "desc": "你今天跟報告組員一起吃午餐，筱涵傳訊語氣酸酸的：「你這週都跟新組員在一起，好像都不太找我吃飯了喔…」",
+    "choices": [
+      {
+        "text": "「對不起！我明天起取消所有組員聚餐，每天三餐都固定陪你吃！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 2,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫筱涵扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「哈哈這週趕報告啦！我當然還是最愛跟你吃飯，週五中午約一波我請飲料！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「這週在忙分組，等週五交完稿我們好好吃頓飯聊個夠！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「我跟誰吃飯還要跟你報備喔？控制欲太強了吧！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaohan_04",
+    "exclusiveNpcId": "xiaohan",
+    "npcExtreme": false,
+    "slot": 4,
+    "day": "週四 18:30",
+    "tag": "⭐ 專屬劇情・社團受委屈",
+    "category": "emotion",
+    "sceneTag": "emotion",
+    "title": "筱涵覺得自己付出很多卻沒被感謝",
+    "desc": "筱涵紅著眼睛找你：「我熬夜幫社團做道具，結果大家只誇上台的人完全沒提到我，我覺得自己好透明…」",
+    "choices": [
+      {
+        "text": "「太過分了！我現在直接衝去社團群組幫你罵爆他們！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 2,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫筱涵扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「你超用心我都有看到！先吃口甜點消消氣，下次我們一起提醒大家在結尾感謝幕後團隊！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「先抱一個！以後挑自己真的開心的份量幫忙就好，才不會這麼委屈！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「做道具本來就是幕後工作，愛計較就不要做啊！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaohan_05",
+    "exclusiveNpcId": "xiaohan",
+    "npcExtreme": false,
+    "slot": 5,
+    "day": "週五 11:00",
+    "tag": "⭐ 專屬劇情・報告意見不合",
+    "category": "emotion",
+    "sceneTag": "emotion",
+    "title": "筱涵跟組員意見不合怕起衝突",
+    "desc": "筱涵私訊求救：「組員想做的題目超爛但我不敢反對，怕說出來大家會尷尬，我是不是乾脆全部順著他們就好？」",
+    "choices": [
+      {
+        "text": "「別煩惱！我幫你寫一份完美提案直接幫你私訊給你們組員說服他們！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 2,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫筱涵扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「提出好點子不是吵架！我教你用『原本的想法很棒，如果加上這點會更強』去提！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我們花十分鐘幫你整理三個客觀優點，你帶著數據去跟組員討論最有說服力！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「連自己意見都不敢講，被當空氣也是剛好而已。」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaohan_06",
+    "exclusiveNpcId": "xiaohan",
+    "npcExtreme": false,
+    "slot": 6,
+    "day": "週六 14:30",
+    "tag": "⭐ 專屬劇情・咖啡廳療癒",
+    "category": "emotion",
+    "sceneTag": "payoff_chat",
+    "title": "筱涵買了你最愛的可麗露感謝你",
+    "desc": "週末午後筱涵笑著拿甜點找你：「謝謝你這週每次都會聽我講完，又會溫柔拉住我不讓我亂想！跟你當朋友真的超幸運！」",
+    "choices": [
+      {
+        "text": "「隨時歡迎！以後不管凌晨三點還是五點，只要你想聊我永遠秒接！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 2,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫筱涵扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「太貼心了吧！健康的友情就是要互相接住又彼此尊重，乾杯！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「謝謝！看到你越來越穩我也超開心，週末好好享受甜點！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「甜點我收下了，不過下次半夜真的別再打給我了喔。」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaohan_07",
+    "exclusiveNpcId": "xiaohan",
+    "npcExtreme": false,
+    "slot": 6,
+    "day": "週六 22:00",
+    "tag": "⭐ 專屬劇情・失眠互助",
+    "category": "emotion",
+    "sceneTag": "emotion",
+    "title": "筱涵週六晚上又開始為下週考試焦慮",
+    "desc": "晚上十點筱涵傳訊：「想到下週期中考就胃痛睡不著，你可以陪我語音念書到半夜兩點嗎？」",
+    "choices": [
+      {
+        "text": "「開麥！我陪你通宵念到早上五點絕不掛電話！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 2,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫筱涵扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「我們開 45 分鐘靜音讀書番茄鐘，十一點準時互道晚安睡覺，睡飽考更好！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我陪你開麥衝一小時到十一點，時間到準時下線喔！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「自己睡不著別拉別人一起熬夜好不好，關靜音了掰！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaohan_08",
+    "exclusiveNpcId": "xiaohan",
+    "npcExtreme": true,
+    "slot": 5,
+    "day": "週五 02:40",
+    "tag": "💥 極端專屬・凌晨三點大崩潰",
+    "category": "emotion",
+    "sceneTag": "crisis",
+    "title": "💥 凌晨 02:40：筱涵失戀崩潰喊著要衝去海邊吹風",
+    "desc": "凌晨兩點四十手機狂震，筱涵在電話那頭哭到喘不過氣：「我真的受不了了，我現在想自己騎車衝去海邊吹風…只有你懂我，你可以現在出來陪我嗎？」",
+    "choices": [
+      {
+        "text": "「別動我馬上衝出門！」徹夜陪她吹風到天亮，自己隔天重感冒加期末考缺考！（⚠️ 徹底透支・情緒海綿提前結局）",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 2,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！（⚠️ 身心徹底超載，觸發提前結局！）",
+        "long": "過度犧牲的雪球正式滾到最高點。",
+        "earlyEnd": "emotional_sponge"
+      },
+      {
+        "text": "心軟幫筱涵扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「半夜騎車太危險了先別出門！我先講電話穩住你 20 分鐘，同時聯絡她同寢室友一起照顧，明天一早陪你去諮商！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「你在宿舍樓下等我 15 分鐘，我拿熱飲陪你坐半小時確認你安全回房！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「凌晨三點發什麼瘋？要吹風自己去，我掛電話睡覺了！」（⚠️ 冷血斷聯提前結局）",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！（⚠️ 關係徹底核爆，觸發提前結局！）",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。",
+        "earlyEnd": "hands_off_boss"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaohan_09",
+    "exclusiveNpcId": "xiaohan",
+    "npcExtreme": true,
+    "slot": 6,
+    "day": "週六 17:00",
+    "tag": "💥 極端專屬・友情終極考驗",
+    "category": "emotion",
+    "sceneTag": "crisis",
+    "title": "💥 筱涵當面質問：「你是不是覺得我很煩？」",
+    "desc": "這週幾次互動後，筱涵紅著眼眶堵在教室門口問你：「你實話告訴我，你每次說忙、說只聊二十分鐘，是不是其實覺得我很煩、想跟我絕交？」",
+    "choices": [
+      {
+        "text": "「絕對沒有！對不起都是我不好，以後我絕不設時間上限，你說什麼我都全盤配合！」（⚠️ 界線徹底崩潰・聖人提前結局）",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 2,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！（⚠️ 身心徹底超載，觸發提前結局！）",
+        "long": "過度犧牲的雪球正式滾到最高點。",
+        "earlyEnd": "saint_mode"
+      },
+      {
+        "text": "心軟幫筱涵扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「我超重視你，設時間上限是因為我想把友情走得長久，不是討厭你！我希望我們都能輕鬆做自己。」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我很在乎你，但我也有自己的電量極限；講清楚界線，我才能每次都真心陪你！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「對，你真的超級煩，整天情緒勒索誰受得了？就這樣吧掰！」（⚠️ 友情徹底核爆提前結局）",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！（⚠️ 關係徹底核爆，觸發提前結局！）",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。",
+        "earlyEnd": "hands_off_boss"
+      }
+    ]
+  },
+  {
+    "id": "ex_xiaohan_10",
+    "exclusiveNpcId": "xiaohan",
+    "npcExtreme": true,
+    "slot": 7,
+    "day": "週日 16:00",
+    "tag": "💥 極端專屬・暖心雙向成長",
+    "category": "emotion",
+    "sceneTag": "crisis",
+    "title": "💥 筱涵學會自我安撫，反過來照顧疲憊的你！",
+    "desc": "週日下午你正累到趴桌，筱涵帶著熱湯與筆記靜靜坐在你旁邊笑說：「這週換我接住你！我學會先整理好自己情緒再找你聊了，現在換你休息！」",
+    "choices": [
+      {
+        "text": "「不用照顧我啦，你有什麼煩惱還是趕快全部倒給我沒關係！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 2,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫筱涵扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「太感動了吧！這才是雙向奔赴的神仙友情，謝謝你！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「喝完這碗湯直接滿血！我們真的都變成熟了！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「喔謝謝，不過我習慣一個人靜一靜，你先回吧。」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_jiahao_01",
+    "exclusiveNpcId": "jiahao",
+    "npcExtreme": false,
+    "slot": 1,
+    "day": "週一 17:30",
+    "tag": "⭐ 專屬劇情・系隊湊人數",
+    "category": "club",
+    "sceneTag": "errand",
+    "title": "家豪拉你臨時幫系隊友誼賽湊先發",
+    "desc": "學長家豪拍你肩大笑：「我們系隊今晚友誼賽差一個人就棄權了！你平常有在運動，下來幫學長湊個場，打完請你喝運動飲料！」你今晚原本要去自習室。",
+    "choices": [
+      {
+        "text": "「沒問題學長！不只今晚，這學期全部練球跟比賽我都免費支援！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫家豪扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「我幫你撐上半場 30 分鐘救急，中場換學弟上我就去念書，這樣兩邊都顧到！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「幫你打這場可以，但下週實習履歷你要幫我免費健檢半小時喔！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「我又不是系隊的，缺人就棄權啊拉路人湊數幹嘛！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_jiahao_02",
+    "exclusiveNpcId": "jiahao",
+    "npcExtreme": false,
+    "slot": 2,
+    "day": "週二 21:00",
+    "tag": "⭐ 專屬劇情・海派請客",
+    "category": "daily",
+    "sceneTag": "money",
+    "title": "家豪熱炒局點太多，最後叫大家平分",
+    "desc": "家豪豪爽揪了一桌熱炒，狂點一堆貴菜喊「大家盡量吃！」，結果結帳時一人要攤 650 元，遠超你這週的餐費預算。",
+    "choices": [
+      {
+        "text": "「學長太辛苦了！這桌零頭跟飲料錢全部算我多出五百！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫家豪扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「學長這桌超豐盛！不過我這月預算緊，下次揪團我們先訂每人 300 上限大家更常跟！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「這次我照平分付，但沒吃完的菜我要打包帶回宿舍當明天午餐！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「自己亂點一堆貴菜還敢叫大家平分？我只付我吃的那兩口！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_jiahao_03",
+    "exclusiveNpcId": "jiahao",
+    "npcExtreme": false,
+    "slot": 3,
+    "day": "週三 13:00",
+    "tag": "⭐ 專屬劇情・打工救火",
+    "category": "daily",
+    "sceneTag": "errand",
+    "title": "家豪介紹的打工臨時爆單叫你提早兩小時上工",
+    "desc": "家豪幫你介紹的餐廳突然接了 50 人大團，家豪急敲你：「店長快炸了，你下午那堂通識能請假提早兩小時來救火嗎？算挺學長一次！」",
+    "choices": [
+      {
+        "text": "「立刻翹課衝過去！今晚我一路幫店裡洗碗收尾到半夜！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫家豪扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「這堂通識點名超嚴不能翹，但我下課立刻衝過去幫你們收最硬的晚餐尖峰！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我可以提早一小時到，但要照勞基法算加班時薪喔學長！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「工作歸工作，叫我翹課去當廉價勞工門都沒有！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_jiahao_04",
+    "exclusiveNpcId": "jiahao",
+    "npcExtreme": false,
+    "slot": 4,
+    "day": "週四 16:40",
+    "tag": "⭐ 專屬劇情・人脈牽線",
+    "category": "teaching",
+    "sceneTag": "skill_help",
+    "title": "家豪想拉你免費幫他朋友的店拍宣傳短片",
+    "desc": "家豪勾你肩說：「我高中麻吉開了間咖啡廳，你剪片超強，幫他免費拍一支 Reels 宣傳好不好？順便幫你拓展人脈！」",
+    "choices": [
+      {
+        "text": "「自己人客氣什麼！我這週幫他免費拍三支加後製特效！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫家豪扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「我很樂意合作！既然是學長朋友，我給一個超甜友情報價＋咖啡抵用券，雙方都專業！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我可以免費給他 15 分鐘腳本企劃建議，實際拍攝剪輯就照接案價談！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「又是拿『人脈』當藉口白嫖專業？這種免費仔我不接！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_jiahao_05",
+    "exclusiveNpcId": "jiahao",
+    "npcExtreme": false,
+    "slot": 5,
+    "day": "週五 12:20",
+    "tag": "⭐ 專屬劇情・機車環島揪團",
+    "category": "daily",
+    "sceneTag": "social_invite",
+    "title": "家豪臨時揪週末衝合歡山看日出",
+    "desc": "週五中午家豪興奮喊：「天氣超好！今晚半夜出發騎車衝武嶺看日出，少你一個不夠熱血啦！」但你週末有兩份死線報告。",
+    "choices": [
+      {
+        "text": "「衝了啦人生才幾次青春！報告大不了遲交扣分，今晚奉陪到底！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫家豪扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「太熱血了吧！可惜我這週死線爆炸，等下週考完我主動當主辦揪大家衝一波！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「這次先 Pass 顧死線，你們出發前我幫你們查好保暖跟路況！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「半夜騎山路又冷又累，我又沒瘋才不去！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_jiahao_06",
+    "exclusiveNpcId": "jiahao",
+    "npcExtreme": false,
+    "slot": 6,
+    "day": "週六 15:00",
+    "tag": "⭐ 專屬劇情・社團借車",
+    "category": "club",
+    "sceneTag": "errand",
+    "title": "家豪請你幫忙騎車載大箱海報跨校區送件",
+    "desc": "家豪傳訊：「我現在卡在實習面試走不開，可以幫我把社辦那箱海報送到對面校區嗎？大概來回四十分鐘！」",
+    "choices": [
+      {
+        "text": "「沒問題！我幫你送完海報順便幫你把現場場佈也一起弄好！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫家豪扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「我現在剛好也要出門，幫你送到校門口警衛室請對方來領，兩邊都省半小時！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「幫你跑這趟沒問題，下週面試心得要請我喝咖啡分享喔！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「自己的事不會自己提早處理喔？我週末不是你的快遞員！」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_jiahao_07",
+    "exclusiveNpcId": "jiahao",
+    "npcExtreme": false,
+    "slot": 6,
+    "day": "週六 20:30",
+    "tag": "⭐ 專屬劇情・學長回饋",
+    "category": "daily",
+    "sceneTag": "payoff_chat",
+    "title": "家豪真的把超讚的實習內推名額留給你",
+    "desc": "家豪笑著丟來一封內推表單：「這週看你做事既有義氣又超有原則，公司主管請我推薦靠譜的學弟妹，我第一個就想到你！」",
+    "choices": [
+      {
+        "text": "「學長太神了！為了報答你，下學期系隊所有雜務我全包了！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 12,
+          "growth": -9,
+          "boundary": -10
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫家豪扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -11,
+          "trust": 7,
+          "growth": -5,
+          "boundary": -6
+        },
+        "dep": 1,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「太感謝學長！有來有往的合作真的最爽快，拿到面試我請你吃大餐！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 8,
+          "growth": 10,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 7,
+          "growth": 9,
+          "boundary": 7
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「超感動！我一定好好準備履歷，不辜負學長推薦！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 5,
+          "growth": 6,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -6,
+          "growth": 2,
+          "boundary": 8
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「謝謝啦，不過這是憑我實力拿的，以後別拿這個當人情債喔。」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 8,
+          "trust": -16,
+          "growth": -2,
+          "boundary": 11
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
+  },
+  {
+    "id": "ex_jiahao_08",
+    "exclusiveNpcId": "jiahao",
+    "npcExtreme": true,
+    "slot": 5,
+    "day": "週五 19:00",
+    "tag": "💥 極端專屬・雙重人情撞車",
+    "category": "daily",
+    "sceneTag": "crisis",
+    "title": "💥 餐廳爆單＋系隊決賽同時炸裂，家豪求你兩邊硬扛！",
+    "desc": "週五晚上，餐廳員工集體腸胃炎爆單，同時系隊決賽缺人，家豪急瘋了打來：「兄弟／姊妹救我！幫我先去系隊打完馬上衝來餐廳洗碗到打烊，今天沒你我會被兩邊電爆！」",
+    "choices": [
+      {
+        "text": "「學長挺到底！」先衝球場狂跑再衝餐廳洗碗到凌晨兩點，隔天直接累倒掛急診！（⚠️ 兩頭燒過勞提前結局）",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！（⚠️ 身心徹底超載，觸發提前結局！）",
+        "long": "過度犧牲的雪球正式滾到最高點。",
+        "earlyEnd": "burnout_firefighter"
+      },
+      {
+        "text": "心軟幫家豪扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「兩邊全扛我們兩個都會倒！你去餐廳顧正職，我幫你在系群急徵兩個系隊替補，各自守好一邊！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「我只幫你頂餐廳最硬的兩小時尖峰，系隊那邊直接誠實跟對手改期！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「兩邊出包都是你自己排程爛，憑什麼要我當超人？從此兩不相欠！」（⚠️ 義氣破滅提前結局）",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！（⚠️ 關係徹底核爆，觸發提前結局！）",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。",
+        "earlyEnd": "hands_off_boss"
+      }
+    ]
+  },
+  {
+    "id": "ex_jiahao_09",
+    "exclusiveNpcId": "jiahao",
+    "npcExtreme": true,
+    "slot": 6,
+    "day": "週六 18:30",
+    "tag": "💥 極端專屬・高價器材摔壞",
+    "category": "club",
+    "sceneTag": "money",
+    "title": "💥 家豪借你的相機拍活動摔裂鏡頭，卻說「兄弟別算太細」",
+    "desc": "家豪幫系上拍活動時不小心摔裂了你的鏡頭保護鏡跟遮光罩（維修約三千元），他拍你肩尷尬笑說：「哎呀為公事犧牲的，改天請你吃頓好的別計較啦！」",
+    "choices": [
+      {
+        "text": "「沒事啦學長，三千塊我自己出錢修就好，千萬別放在心上！」（⚠️ 委屈吞忍・聖人提前結局）",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！（⚠️ 身心徹底超載，觸發提前結局！）",
+        "long": "過度犧牲的雪球正式滾到最高點。",
+        "earlyEnd": "saint_mode"
+      },
+      {
+        "text": "心軟幫家豪扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「學長這筆三千對學生真的太痛了！既然是拍活動摔的，我們一起拿單據跟系學會申請器材補助，不足的我們再平分！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「兄弟歸兄弟，維修帳還是要算清楚喔！我先送修拿估價單，我們照合理比例分攤！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「拿『為公事』當藉口不賠錢？不賠我就直接貼校版公審你！」（⚠️ 徹底撕破臉提前結局）",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！（⚠️ 關係徹底核爆，觸發提前結局！）",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。",
+        "earlyEnd": "hands_off_boss"
+      }
+    ]
+  },
+  {
+    "id": "ex_jiahao_10",
+    "exclusiveNpcId": "jiahao",
+    "npcExtreme": true,
+    "slot": 7,
+    "day": "週日 18:00",
+    "tag": "💥 極端專屬・江湖義氣雙贏",
+    "category": "daily",
+    "sceneTag": "crisis",
+    "title": "💥 畢業前夕，家豪在慶功宴把最罩人脈全介紹給你",
+    "desc": "家豪舉杯對整桌學長姐大力稱讚你：「這學弟／妹最難得的是講義氣又有底線，不會盲目當工具人，出社會絕對是大將！」",
+    "choices": [
+      {
+        "text": "「謝謝學長！以後在座各位學長姐有免費雜務都可以直接找我！」",
+        "type": "extreme_overhelp",
+        "fx": {
+          "energy": -29,
+          "trust": 19,
+          "growth": -14,
+          "boundary": -16
+        },
+        "dep": 3,
+        "emoDrain": 0,
+        "short": "你把全部代價一口氣吞下來，現場瞬間炸出驚人反差！",
+        "long": "過度犧牲的雪球正式滾到最高點。"
+      },
+      {
+        "text": "心軟幫家豪扛下大半麻煩，自己咬牙加班消化",
+        "type": "overhelp",
+        "fx": {
+          "energy": -18,
+          "trust": 11,
+          "growth": -8,
+          "boundary": -9
+        },
+        "dep": 2,
+        "emoDrain": 0,
+        "short": "對方大鬆一口氣，你的電量條肉眼可見掉了一大格。",
+        "long": "短期看起來超夠義氣，長期隱隱埋下負擔。"
+      },
+      {
+        "text": "「謝謝學長提攜！跟大家學習超多，以後互相照應一起變強！」",
+        "type": "empower",
+        "fx": {
+          "energy": -7,
+          "trust": 13,
+          "growth": 16,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "雖然當下多花點力氣溝通，但對方竟然被你點醒、一起動起來了！",
+        "long": "這才是最考驗默契的成熟協作。"
+      },
+      {
+        "text": "「先停十秒深呼吸！把這件事切兩半，你扛你擅長的、我補我能撐的！」",
+        "type": "empower",
+        "fx": {
+          "energy": -6,
+          "trust": 11,
+          "growth": 14,
+          "boundary": 11
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "拆成兩半後壓力瞬間減半，兩人配合得超順手。",
+        "long": "把單向消耗扭轉成雙向共創。"
+      },
+      {
+        "text": "「乾杯！有界線的義氣才能走最遠！」",
+        "type": "conditional",
+        "fx": {
+          "energy": -3,
+          "trust": 8,
+          "growth": 9,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "把條件跟上限講清楚後，雙方反而都不必猜忌。",
+        "long": "清晰的界線讓善意走得更遠。"
+      },
+      {
+        "text": "「我現在手上也有急件，先丟個好用工具／管道給你自救一下！」",
+        "type": "deflect",
+        "fx": {
+          "energy": 2,
+          "trust": -1,
+          "growth": 3,
+          "boundary": 6
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "低耗電安全過關，對方摸索一下也找到解法。",
+        "long": "不硬扛也不起衝突。"
+      },
+      {
+        "text": "「這超出我的負荷了，這次我真的幫不了，你自己處理喔」",
+        "type": "refuse",
+        "fx": {
+          "energy": 4,
+          "trust": -9,
+          "growth": 2,
+          "boundary": 13
+        },
+        "dep": 0,
+        "emoDrain": 0,
+        "short": "你果斷保住自己的電量，但對方一時有點錯愕。",
+        "long": "界線守住了，關係微幅降溫。"
+      },
+      {
+        "text": "「謝啦，不過我不太習慣應酬，先吃飽閃人囉。」",
+        "type": "extreme_refuse",
+        "fx": {
+          "energy": 13,
+          "trust": -26,
+          "growth": -2,
+          "boundary": 18
+        },
+        "dep": -2,
+        "emoDrain": 0,
+        "short": "你火力全開直接翻臉切割，現場空氣直接降到絕對零度！",
+        "long": "極端反彈雖然痛快，但這段關係幾乎宣告終結。"
+      }
+    ]
   }
 ];
