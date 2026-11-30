@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>善意過量：你是不是團隊裡的濫好人？</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mini">
+        <span class="brand-dot"></span>
+        <span>善意過量・大學生存心理測驗</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-sound" class="icon-btn" type="button">🔊 音效</button>
+        <button id="btn-gallery" class="icon-btn" type="button">📖 圖鑑 <span id="gallery-count">0/12</span></button>
+      </div>
+    </header>
+
+    <div id="top-progress" class="top-progress hidden"></div>
+
+    <main id="main-view"></main>
+
+    <section id="hand-tray" class="hand-tray hidden"></section>
+    <footer id="bottom-hud" class="bottom-hud hidden"></footer>
+  </div>
+
+  <div id="modal-gallery" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>📖 12 種心理測驗結局圖鑑</h3>
+        <button id="btn-close-gallery" class="icon-btn" type="button">✕ 關閉</button>
+      </div>
+      <p style="font-size:0.82rem;color:var(--ink-muted);margin:0 0 12px;">
+        每局從 50 個校園事件中依時間軸與 6 選 3 立體夥伴 因果連鎖串聯 7 天，還有 10% 不可抗拒突發插曲。快來收集全部 12 種結局！
+      </p>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
