@@ -218,16 +218,6 @@ export function renderApp(state, handlers) {
           選擇一種模式展開 <strong>7 天大學生存實驗</strong>！每次皆從 6 位手繪塗鴉夥伴中隨機抽 3 位交手。
         </p>
 
-        <div class="npc-strip">
-          ${Object.values(NPCS).map(n => `
-            <div class="npc-chip" style="background:${n.bg};border-color:${n.color}55;">
-              <img src="${n.img}" alt="${n.name}" class="npc-chip-img" />
-              <span class="npc-chip-name">${n.name}</span>
-              <span class="npc-chip-tag">${n.role}</span>
-            </div>
-          `).join("")}
-        </div>
-
         <div class="mode-hub">
           <button id="btn-mode-base" type="button" class="mode-btn mode-base">
             <div class="mode-btn-head">
@@ -252,6 +242,17 @@ export function renderApp(state, handlers) {
             </div>
             <p>12 選 3 角色（專屬 Buff／反效果／封印）＋ 16 張情境差異化出卡策略，還能到局外工坊自由微調每張卡數值！</p>
           </button>
+        </div>
+
+        <div class="npc-section-lbl">👥 本遊戲 6 位手繪夥伴（每局隨機 6 選 3 登場）</div>
+        <div class="npc-strip">
+          ${Object.values(NPCS).map(n => `
+            <div class="npc-chip" style="background:${n.bg};border-color:${n.color}55;">
+              <img src="${n.img}" alt="${n.name}" class="npc-chip-img" />
+              <span class="npc-chip-name">${n.name}</span>
+              <span class="npc-chip-tag">${n.role}</span>
+            </div>
+          `).join("")}
         </div>
 
         <div class="plain-note" style="margin-top:14px;margin-bottom:0;">
