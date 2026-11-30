@@ -937,6 +937,11 @@ body {
 .fallback-head { font-size: 0.85rem; font-weight: 900; color: #7A2916; margin-bottom: 8px; }
 .fallback-btns { display: flex; flex-direction: column; gap: 8px; }
 
+
+.mod-sig { color: #7D5517; }
+.sig-pill { font-style: normal; font-size: 0.68rem; font-weight: 800; background: #F7EEDB; color: #7D5517; border: 1px solid #DFC597; padding: 1px 6px; border-radius: 999px; margin-left: 3px; }
+.star-pill { font-style: normal; font-size: 0.72rem; color: #B5873F; font-weight: 900; margin-left: 2px; }
+
 /* Meta Workshop Modal */
 .ws-header-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--ochre-soft); border-radius: 10px; padding: 9px 12px; margin-bottom: 12px; font-size: 0.84rem; font-weight: 800; }
 .ws-list { display: flex; flex-direction: column; gap: 9px; }

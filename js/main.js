@@ -4,7 +4,7 @@ import { DLC_DECK_CARDS } from "./data/dlc_deck.js";
 import { Sound } from "./core/audio.js";
 import { saveUnlockedEnding, getMetaProfile, saveMetaProfile, awardMetaPoints } from "./core/storage.js";
 import { TOTAL_TURNS, createInitialState, drawDraftOptions, prepareTurn, rerollChoices, resolveChoice, evaluateEnding } from "./core/engine.js";
-import { drawThreeRoles, computeRoleplaySync, buildStarterDeckForRole, prepareDlc2Turn, playDlc2Card, playDlc2Fallback, drawDlc2UpgradeChoices, finalizeDlc2Run } from "./core/dlc_engine.js";
+import { drawThreeRoles, computeRoleplaySync, buildStarterDeckForRole, prepareDlc2Turn, playDlc2Card, playDlc2Fallback, drawDlc2UpgradeChoices, getCardDisplayName, finalizeDlc2Run } from "./core/dlc_engine.js";
 import { renderApp, renderGalleryModal, renderWorkshopModal, updateTopBadges, showToast } from "./ui/renderer.js";
 
 let state = createInitialState();
@@ -206,7 +206,7 @@ const handlers = {
     Sound.play("card");
     const target = state.dlc2Deck.find(c => c.id === cardId);
     if (target) target.level = Math.min(3, (target.level || 1) + 1);
-    showToast(`⬆️ 【${target.name}】已升級至 Lv.${target.level}！`);
+    showToast(`⬆️ 進化成功！【${getCardDisplayName(target)}】！`);
     state.slot += 1;
     prepareDlc2Turn(state, state.slot);
     render();

@@ -3,7 +3,7 @@ import { ENDINGS } from "../data/endings.js";
 import { CARD_TYPES, DLC_DECK_CARDS } from "../data/dlc_deck.js";
 import { getUnlockedEndings, getMetaProfile } from "../core/storage.js";
 import { TOTAL_TURNS, formatNpcText } from "../core/engine.js";
-import { computeDlc2CardOutcome } from "../core/dlc_engine.js";
+import { computeDlc2CardOutcome, getCardDisplayName, getCardNextName, getCardStars } from "../core/dlc_engine.js";
 import { buildRadarSvg } from "./radar.js";
 import { renderSceneDoodle, getMoodBadge } from "./doodle.js";
 
@@ -66,7 +66,7 @@ export function renderWorkshopModal(handlers) {
     return `
       <div class="ws-card" style="border-left:4px solid ${ct.color};">
         <div class="ws-card-head">
-          <span><strong>${c.icon} ${c.name}</strong></span>
+          <span><strong>${c.icon} ${c.name}</strong>${c.roleOnly ? ` <em class="sig-pill">🌟專屬</em>` : ""}</span>
           <span class="ws-type-pill" style="background:${ct.bg};color:${ct.color};">${ct.icon} ${ct.label}</span>
         </div>
         <div class="ws-grid">
@@ -240,7 +240,7 @@ export function renderApp(state, handlers) {
               <span>🃏 DLC 2｜策略卡牌挑戰</span>
               <span class="mode-tag dlc2-tag">局內升級 × 局外工坊</span>
             </div>
-            <p>12 選 3 角色（專屬 Buff／反效果／封印）＋ 16 張情境差異化出卡策略，還能到局外工坊自由微調每張卡數值！</p>
+            <p>12 選 3 角色（專屬 Buff／反效果／封印）＋ 24 張基礎卡（含佛系水牌）＋ 12 張職業專屬卡，進化還會解鎖專屬名稱，還能到局外工坊自由微調每張卡數值！</p>
           </button>
         </div>
 
@@ -288,6 +288,10 @@ export function renderApp(state, handlers) {
               <p class="role-pick-traits">${r.traits}</p>
               ${isDlc2 ? `
                 <div class="role-dlc2-mods">
+                  ${(() => {
+                    const sig = DLC_DECK_CARDS.find(c => c.roleOnly === r.id);
+                    return sig ? `<div class="mod-line mod-sig">🌟 職業專屬卡：${sig.icon} ${sig.name}</div>` : "";
+                  })()}
                   <div class="mod-line mod-buff">🟢 強化：${r.dlc2.buffDesc}</div>
                   <div class="mod-line mod-debuff">🔴 反效果：${r.dlc2.debuffDesc}</div>
                   <div class="mod-line mod-seal">🔒 特性：${r.dlc2.sealedDesc}</div>
@@ -544,7 +548,7 @@ export function renderApp(state, handlers) {
               return `
                 <button type="button" class="dlc2-card-btn ${roleCls}" data-play-hand="${idx}" ${isValid ? "" : "disabled"}>
                   <div class="dlc2-card-top">
-                    <span class="dlc2-card-title">${card.icon} ${card.name} <em class="lvl-pill">Lv.${card.level}</em></span>
+                    <span class="dlc2-card-title">${card.icon} ${getCardDisplayName(card)}${getCardStars(card) ? ` <em class="star-pill">${getCardStars(card)}</em>` : ""}${card.roleOnly ? ` <em class="sig-pill">🌟專屬</em>` : ""}</span>
                     <span class="ws-type-pill" style="background:${ct.bg};color:${ct.color};">${ct.icon} ${ct.label}</span>
                   </div>
                   <div class="dlc2-card-desc">${card.desc}</div>
@@ -563,7 +567,7 @@ export function renderApp(state, handlers) {
           <div class="cd-chips">
             ${Object.entries(state.dlc2Cooldowns).map(([cid, left]) => {
               const cardObj = state.dlc2Deck.find(x => x.id === cid);
-              return cardObj ? `<span class="cd-chip">${cardObj.icon} ${cardObj.name}（剩 ${left} 輪）</span>` : "";
+              return cardObj ? `<span class="cd-chip">${cardObj.icon} ${getCardDisplayName(cardObj)}（剩 ${left} 輪）</span>` : "";
             }).join("")}
           </div>
         </div>
@@ -593,7 +597,7 @@ export function renderApp(state, handlers) {
       ${renderRoleBanner(state)}
       <section class="card doodle-frame">
         <div class="fb-header">
-          <span class="scene-tag">出牌結算：${fb.card.icon} ${fb.card.name} Lv.${fb.card.level}</span>
+          <span class="scene-tag">出牌結算：${fb.card.icon} ${getCardDisplayName(fb.card)}</span>
           <span class="time-pill">${state.currentScene.day}</span>
         </div>
         <div class="delta-chips">${chips.join("")}</div>
@@ -631,7 +635,7 @@ export function renderApp(state, handlers) {
               return `
                 <button type="button" class="draft-card" data-up-card="${c.id}">
                   <div class="draft-card-head">
-                    <span class="draft-card-name">⬆️ ${c.icon} ${c.name}（Lv.${c.level} → Lv.${c.level + 1}）</span>
+                    <span class="draft-card-name">⬆️ ${c.icon} ${getCardDisplayName(c)} ➔ ${getCardNextName(c)}</span>
                     <span class="ws-type-pill" style="background:${ct.bg};color:${ct.color};">${ct.label}</span>
                   </div>
                   <p class="draft-desc">升級效果：正向數值 +2，若消耗精力則減耗 2 點！</p>
@@ -708,7 +712,7 @@ export function renderApp(state, handlers) {
           <div class="sync-label">🃏 DLC 2 策略卡牌總分｜出戰角色：${r.emoji} ${r.title}</div>
           <div class="sync-pct">${f.avgScore} <span style="font-size:1.1rem;">分</span></div>
           <div class="sync-grade">${f.rank}</div>
-          <p class="sync-comment">最終牌庫（${state.dlc2Deck.length} 張）：${state.dlc2Deck.map(c => `${c.icon}${c.name}Lv.${c.level}`).join("、")}</p>
+          <p class="sync-comment">最終牌庫（${state.dlc2Deck.length} 張）：${state.dlc2Deck.map(c => `${c.icon}${getCardDisplayName(c)}`).join("、")}</p>
           <div class="meta-reward-pill">✨ 獲得 +${f.metaReward} 覺察點數！快去「🛠️ 卡牌工坊」強化牌組！</div>
         </div>
       `;

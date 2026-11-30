@@ -43,8 +43,25 @@ export function computeRoleplaySync(role, finalState, reachedEndingId, choiceTyp
 }
 
 // --- DLC 2: Roguelike Deckbuilder Engine ---
+export function getCardDisplayName(card) {
+  const lvl = Math.max(1, Math.min(3, card.level || 1));
+  if (card.names && card.names[lvl - 1]) return card.names[lvl - 1];
+  return card.name;
+}
+
+export function getCardNextName(card) {
+  const nextIdx = Math.min(2, card.level || 1);
+  if (card.names && card.names[nextIdx]) return card.names[nextIdx];
+  return card.name + "＋";
+}
+
+export function getCardStars(card) {
+  const lvl = card.level || 1;
+  return lvl === 3 ? "★★" : (lvl === 2 ? "★" : "");
+}
+
 export function buildStarterDeckForRole(role) {
-  let deck = DLC_DECK_CARDS.filter(c => c.starter).map(c => ({ ...c, level: 1 }));
+  let deck = DLC_DECK_CARDS.filter(c => c.starter && !c.roleOnly).map(c => ({ ...c, level: 1 }));
   const sealedType = role.dlc2.sealedType;
   let sealedCardName = null;
   if (sealedType) {
@@ -58,7 +75,9 @@ export function buildStarterDeckForRole(role) {
       return true;
     });
   }
-  return { deck, sealedCardName };
+  const sig = DLC_DECK_CARDS.find(c => c.roleOnly === role.id);
+  if (sig) deck.push({ ...sig, level: 1 });
+  return { deck, sealedCardName, signatureCardName: sig ? sig.name : null };
 }
 
 export function computeDlc2CardOutcome(card, sceneCategory, role) {
@@ -154,7 +173,7 @@ export function playDlc2Card(state, handIdx) {
     day: scene.day,
     npcName: npc.name,
     title: formatNpcText(scene.title, npc.name),
-    playedCard: `${card.icon} ${card.name} Lv.${card.level}`,
+    playedCard: `${card.icon} ${getCardDisplayName(card)}`,
     ctxNote
   });
 
@@ -232,7 +251,7 @@ export function drawDlc2UpgradeChoices(state) {
   const heldIds = new Set(state.dlc2Deck.map(c => c.id));
   const sealedType = state.selectedRole.dlc2.sealedType;
   const newCards = shuffle(
-    DLC_DECK_CARDS.filter(c => !heldIds.has(c.id) && c.type !== sealedType)
+    DLC_DECK_CARDS.filter(c => !c.roleOnly && !heldIds.has(c.id) && c.type !== sealedType)
   ).slice(0, 2);
   return { upgradable, newCards };
 }
