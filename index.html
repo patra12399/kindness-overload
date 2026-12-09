@@ -3,58 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>善意過量：本體＋雙 DLC 兒童塗鴉完整版</title>
+  <title>善意過量：你是不是團隊裡的濫好人？｜火柴人滑牌版 v8.1</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <div class="brand-mini">
+    <header class="top-bar">
+      <div class="brand-left">
         <span class="brand-dot"></span>
-        <span>善意過量・塗鴉版</span>
+        <span class="brand-name">善意過量・火柴人版</span>
       </div>
-      <div class="topbar-actions">
-        <button id="btn-sound" class="icon-btn" type="button">🔊</button>
-        <button id="btn-workshop" class="icon-btn" type="button">🛠️ 工坊 ✨<span id="meta-points-badge">12</span></button>
-        <button id="btn-gallery" class="icon-btn" type="button">📖 <span id="gallery-count">0/12</span></button>
+      <div class="top-actions">
+        <button id="btn-sound" class="icon-pill" type="button" title="開關音效">🔊</button>
+        <button id="btn-gallery" class="icon-pill" type="button" title="12 結局圖鑑">📖 <span id="gallery-count">0/12</span></button>
       </div>
     </header>
 
-    <div id="top-progress" class="top-progress hidden"></div>
-    <main id="main-view"></main>
-    <section id="hand-tray" class="hand-tray hidden"></section>
-    <footer id="bottom-hud" class="bottom-hud hidden"></footer>
+    <div id="top-progress" class="progress-bar hidden"></div>
+    <main id="main-view" class="main-view"></main>
+    <div id="bottom-hud" class="bottom-hud hidden"></div>
   </div>
 
-  <!-- 12 Endings Gallery Modal -->
-  <div id="modal-gallery" class="modal-backdrop hidden">
-    <div class="modal-card">
+  <!-- 12 結局圖鑑 Modal -->
+  <div id="gallery-modal" class="modal-backdrop hidden">
+    <div class="modal-card doodle-frame">
       <div class="modal-head">
-        <h3>📖 12 種心理測驗結局圖鑑</h3>
-        <button id="btn-close-gallery" class="icon-btn" type="button">✕ 關閉</button>
+        <h3>📖 12 種團隊人格結局圖鑑</h3>
+        <button id="btn-close-gallery" class="modal-close" type="button">✕</button>
       </div>
-      <p style="font-size:0.82rem;color:var(--ink-muted);margin:0 0 12px;">
-        不論玩本體版、DLC 1 角色扮演或 DLC 2 策略卡牌，解鎖的結局都會收錄在這裡！
-      </p>
-      <div id="gallery-grid" class="gallery-grid"></div>
-    </div>
-  </div>
-
-  <!-- DLC 2 Meta Card Workshop Modal -->
-  <div id="modal-workshop" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>🛠️ DLC 2 局外卡牌工坊</h3>
-        <button id="btn-close-workshop" class="icon-btn" type="button">✕ 關閉</button>
-      </div>
-      <p style="font-size:0.8rem;color:var(--ink-muted);margin:0 0 10px;">
-        消耗「✨ 覺察點數」自由調整每張策略卡牌的加減分（每項可微調 -4～+4，調低會退還點數！），完成任何一局即可賺取更多點數。
-      </p>
-      <div class="ws-header-bar">
-        <span>✨ 可用覺察點數：<strong id="workshop-pts">12</strong></span>
-        <button id="btn-reset-workshop" class="icon-btn" type="button">🔄 重置退點</button>
-      </div>
-      <div id="workshop-body" class="ws-list"></div>
+      <div id="gallery-body" class="gallery-grid"></div>
     </div>
   </div>
 

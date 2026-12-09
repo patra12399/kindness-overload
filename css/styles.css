@@ -1307,3 +1307,229 @@ body {
 }
 .opening-desc { margin: 0 0 8px; font-size: 13px; color: #36495B; line-height: 1.45; }
 .opening-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+
+
+/* ==================== v7.0 火柴人動態劇場＋滑牌互動樣式 ==================== */
+.swipe-arena {
+  background: #FFFDF8;
+  border-radius: 20px;
+  padding: 12px 13px 14px;
+  border: 2.5px solid #2F4154;
+  box-shadow: 0 6px 18px rgba(47,65,84,0.10);
+}
+.arena-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.arena-npc-pill {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #2F415433;
+}
+.arena-meta { display: flex; align-items: center; gap: 6px; }
+
+.stickman-canvas-wrap {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #2F4154;
+  background: #FCF8F0;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.6);
+}
+.stickman-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 420 / 152;
+}
+
+.swipe-card-zone {
+  position: relative;
+  margin: 10px 0 11px;
+  min-height: 112px;
+}
+.swipe-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 2.5px solid #2F4154;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 5px 0 #2F415422;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  text-align: center;
+}
+.swipe-card:active { cursor: grabbing; }
+.comic-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: #2F4154;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.comic-bubble {
+  background: #F4EFE6;
+  border: 1.5px solid #D8CEBE;
+  border-radius: 12px;
+  padding: 8px 11px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2F4154;
+  line-height: 1.45;
+}
+.swipe-hint-row {
+  margin-top: 7px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #6B7F90;
+}
+
+.swipe-stamp {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 900;
+  opacity: 0;
+  transform: scale(0.85) rotate(-8deg);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  pointer-events: none;
+  z-index: 5;
+  border: 2px solid currentColor;
+  background: rgba(255,255,255,0.95);
+}
+.swipe-stamp.show { opacity: 1; transform: scale(1) rotate(-6deg); }
+.stamp-left  { color: #B91C1C; left: 10px; right: auto; }
+.stamp-right { color: #047857; }
+.stamp-up    { color: #1D4ED8; }
+.stamp-down  { color: #7E22CE; }
+
+.swipe-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+@media (max-width: 480px) {
+  .swipe-dir-grid { grid-template-columns: 1fr; }
+}
+.swipe-dir-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 13px;
+  border: 2px solid #CBD5E1;
+  background: #FAF6EE;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+.swipe-dir-btn:hover, .swipe-dir-btn.dir-active {
+  transform: translateY(-2px);
+  border-color: #2F4154;
+  background: #EAF4EE;
+  box-shadow: 0 3px 8px rgba(47,65,84,0.14);
+}
+.swipe-dir-btn.dir-left.dir-active  { background: #FEF2F2; border-color: #DC2626; }
+.swipe-dir-btn.dir-right.dir-active { background: #ECFDF5; border-color: #059669; }
+.swipe-dir-btn.dir-up.dir-active    { background: #EFF6FF; border-color: #2563EB; }
+.swipe-dir-btn.dir-down.dir-active  { background: #FAF5FF; border-color: #9333EA; }
+
+.dir-head { font-size: 11.5px; font-weight: 900; color: #4A5D6E; }
+.dir-txt { font-size: 13px; font-weight: 700; color: #2F4154; line-height: 1.35; }
+.probe-inline { font-style: normal; color: #0F766E; font-weight: 800; margin-left: 4px; }
+
+.extra-choices-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.extra-choice-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 11px;
+  border-radius: 11px;
+  border: 1.5px dashed #94A3B8;
+  background: #FFF;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2F4154;
+  cursor: pointer;
+}
+.extra-choice-btn:hover { background: #F1F5F9; border-color: #2F4154; }
+
+.comic-result-bubble {
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #2F4154;
+  margin-bottom: 8px;
+  text-align: left;
+}
+.result-one-liner {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #2F4154;
+  text-align: left;
+}
+
+.lobby-tabs-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* v8.1 5-Tier S/A/B/C/D Roleplay Hero Flair */
+.sync-badge-pill {
+  display: inline-block; font-size: 0.75rem; font-weight: 900;
+  padding: 3px 11px; border-radius: 999px; margin: 4px 0 6px;
+  background: var(--ink); color: #FFF; letter-spacing: 0.02em;
+}
+.sync-breakdown-line {
+  font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 10px;
+  background: rgba(255,255,255,0.62); border-radius: 8px; padding: 5px 10px;
+  display: inline-block;
+}
+.sync-tier-s {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  border-color: #B45309; box-shadow: 0 6px 18px rgba(180, 83, 9, 0.16);
+}
+.sync-tier-s .sync-badge-pill { background: #B45309; color: #FFFBEB; }
+.sync-tier-s .sync-grade { color: #92400E; }
+
+.sync-tier-a {
+  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+  border-color: #047857;
+}
+.sync-tier-a .sync-badge-pill { background: #047857; }
+.sync-tier-a .sync-grade { color: #065F46; }
+
+.sync-tier-b {
+  background: var(--ochre-soft);
+  border-color: #2F4154;
+}
+
+.sync-tier-c {
+  background: #F1F5F9;
+  border-color: #64748B;
+}
+.sync-tier-c .sync-badge-pill { background: #475569; }
+.sync-tier-c .sync-grade { color: #334155; }
+
+.sync-tier-d {
+  background: linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 50%, #F3E8FF 100%);
+  border: 2.5px dashed #9D174D;
+  box-shadow: 0 6px 18px rgba(157, 23, 77, 0.14);
+}
+.sync-tier-d .sync-badge-pill { background: #9D174D; color: #FFF1F2; }
+.sync-tier-d .sync-pct { color: #831843; }
+.sync-tier-d .sync-grade { color: #9D174D; }

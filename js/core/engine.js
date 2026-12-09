@@ -2,7 +2,6 @@ import { OPENING_EVENTS } from "../data/openings.js";
 import { RANDOM_DEBUFFS, FUNNY_JOKES } from "../data/debuffs.js";
 import { NPCS } from "../data/npcs.js";
 import { SCENES } from "../data/scenes.js";
-import { CARDS } from "../data/cards.js";
 import { SPECIAL_EVENTS } from "../data/events.js";
 import { ENDINGS } from "../data/endings.js";
 
@@ -92,11 +91,6 @@ export function createInitialState() {
   };
 }
 
-export function drawDraftOptions(state) {
-  const heldIds = new Set(state.heldCards.map(c => c.id));
-  const pool = shuffle(CARDS.filter(c => !heldIds.has(c.id)));
-  return pool.slice(0, 3);
-}
 
 export function selectSceneAndNpc(state, slot) {
   const activeSet = new Set(state.castIds);
@@ -220,13 +214,6 @@ export function prepareTurn(state, slot) {
   state.phase = "scene";
 }
 
-export function rerollChoices(state) {
-  if (state.isForcedOnly || !state.currentScene) return false;
-  state.currentChoices = shuffle(state.currentScene.choices).slice(0, 4);
-  state.lockedChoiceIdx = null;
-  state.rolledCount = 4;
-  return true;
-}
 
 export function resolveChoice(state, choiceIdx) {
   const choice = state.currentChoices[choiceIdx];
@@ -365,6 +352,7 @@ export function resolveChoice(state, choiceIdx) {
 
   state.lastFeedback = {
     npc,
+    choiceType: choice.type,
     npcReaction: choice.type === "joke" ? `${npc.name}愣了三秒忍不住笑出來：「你認真的嗎？算了我自己想辦法啦哈哈哈！」` : formatNpcText(npc.reactions[choice.type] || "", npc.name),
     short: formatNpcText(choice.short, npc.name),
     long: formatNpcText(choice.long, npc.name),
