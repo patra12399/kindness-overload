@@ -1,10 +1,11 @@
 // v8.2 純淨火柴人互動劇場版渲染器（零滑牌防誤觸・15 個專屬結局火柴人動畫＋幽默金句）
 import { NPCS } from "../data/npcs.js";
 import { ENDINGS } from "../data/endings.js";
+import { ACHIEVEMENTS } from "../data/achievements.js";
 import { TOTAL_TURNS, formatNpcText } from "../core/engine.js";
-import { getUnlockedEndings } from "../core/storage.js";
+import { getUnlockedEndings, isAllEndingsUnlocked, getUnlockedAchievements } from "../core/storage.js";
 import { buildRadarSvg } from "./radar.js";
-import { mountStickmanStage, mountEndingStickman, stopActiveStickman } from "./stickman.js";
+import { mountStickmanStage, mountEndingStickman, stopActiveStickman, stopGalleryStickman } from "./stickman.js";
 
 function extractComicBubble(desc, fallback) {
   if (!desc) return fallback || "";
@@ -25,25 +26,212 @@ export function showToast(msg) {
   window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
 }
 
-export function updateTopBadges() {
-  const countEl = document.getElementById("gallery-count");
-  if (countEl) countEl.textContent = `${getUnlockedEndings().length}/${ENDINGS.length}`;
+function getMainUnlockedCount() {
+  const unlocked = new Set(getUnlockedEndings());
+  return ENDINGS.filter(e => unlocked.has(e.id)).length;
 }
 
-export function renderGalleryModal() {
-  const unlocked = new Set(getUnlockedEndings());
+export function updateTopBadges() {
+  const countEl = document.getElementById("gallery-count");
+  if (countEl) countEl.textContent = `${getMainUnlockedCount()}/${ENDINGS.length}`;
+  const achEl = document.getElementById("ach-count");
+  if (achEl) {
+    const unlockedAch = new Set(getUnlockedAchievements());
+    const cnt = ACHIEVEMENTS.filter(a => unlockedAch.has(a.id)).length;
+    achEl.textContent = `${cnt}/${ACHIEVEMENTS.length}`;
+  }
+}
+
+let selectedGalleryId = null;
+let selectedAchId = null;
+
+export function renderGalleryModal(opts = {}) {
+  const tab = (typeof opts === "string" ? opts : opts.tab) || "endings";
+  const onUnlockAll = typeof opts === "function" ? opts : opts.onUnlockAll;
+
+  const titleEl = document.getElementById("gallery-modal-title");
+  if (titleEl) {
+    titleEl.textContent = tab === "achievements" ? "🏅 專屬彩蛋成就欄" : "📖 12 種團隊人格結局圖鑑";
+  }
+  const tEnd = document.getElementById("tab-modal-endings");
+  const tAch = document.getElementById("tab-modal-achievements");
+  if (tEnd && tAch) {
+    tEnd.classList.toggle("active", tab === "endings");
+    tAch.classList.toggle("active", tab === "achievements");
+  }
+
   const body = document.getElementById("gallery-body");
   if (!body) return;
-  body.innerHTML = ENDINGS.map(e => {
+
+  // --- TAB B: 🏅 彩蛋成就欄 ---
+  if (tab === "achievements") {
+    const unlockedAch = new Set(getUnlockedAchievements());
+    const unlockedCnt = ACHIEVEMENTS.filter(a => unlockedAch.has(a.id)).length;
+
+    const headerBanner = `
+      <div class="ach-summary-banner" style="grid-column:1 / -1;">
+        🏅 已收集 <strong>${unlockedCnt} / ${ACHIEVEMENTS.length}</strong> 項彩蛋成就（點擊已解鎖徽章可重播專屬火柴人動畫！）
+      </div>
+    `;
+
+    let detailHtml = "";
+    if (selectedAchId && unlockedAch.has(selectedAchId)) {
+      const a = ACHIEVEMENTS.find(x => x.id === selectedAchId);
+      if (a) {
+        detailHtml = `
+          <div class="gal-detail-card ach-detail-${a.tone || "gold"}" style="grid-column:1 / -1;">
+            <div class="gal-detail-head">
+              <span>${a.emoji} <strong>${a.title}</strong></span>
+              <button type="button" id="btn-close-ach-detail" class="gal-detail-close">收合 ✕</button>
+            </div>
+            <div class="stickman-canvas-wrap gal-stickman-wrap">
+              <canvas id="stickman-gallery-stage" class="stickman-canvas ending-stickman-canvas"></canvas>
+            </div>
+            <div class="ach-tag-pill">${a.tag}</div>
+            <p class="gal-detail-body" style="margin-top:6px;">${a.desc}</p>
+          </div>
+        `;
+      }
+    }
+
+    body.innerHTML = headerBanner + detailHtml + ACHIEVEMENTS.map(a => {
+      const ok = unlockedAch.has(a.id);
+      const active = selectedAchId === a.id;
+      return `
+        <button type="button" class="ach-card ${ok ? `unlocked ach-tone-${a.tone}` : "locked"} ${active ? "gal-active" : ""}" data-ach-id="${a.id}" ${ok ? "" : "disabled"}>
+          <div class="ach-card-top">
+            <span class="ach-emoji">${ok ? a.emoji : "🔒"}</span>
+            <div class="ach-meta">
+              <div class="ach-title">${ok ? a.title : "未解鎖彩蛋成就"}</div>
+              <div class="ach-sub">${ok ? a.tag : a.hint}</div>
+            </div>
+          </div>
+          ${ok ? `<div class="ach-desc">${a.desc}</div>` : ""}
+        </button>
+      `;
+    }).join("");
+
+    const galCanvas = document.getElementById("stickman-gallery-stage");
+    if (galCanvas && selectedAchId && unlockedAch.has(selectedAchId)) {
+      const a = ACHIEVEMENTS.find(x => x.id === selectedAchId);
+      mountEndingStickman(galCanvas, (a && a.animKey) || "speedrun_tapper", { isGallery: true });
+    } else {
+      stopGalleryStickman();
+    }
+
+    body.querySelectorAll("button[data-ach-id]:not([disabled])").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedAchId = selectedAchId === btn.dataset.achId ? null : btn.dataset.achId;
+        renderGalleryModal({ tab: "achievements", onUnlockAll });
+      });
+    });
+
+    const closeBtn = document.getElementById("btn-close-ach-detail");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        selectedAchId = null;
+        renderGalleryModal({ tab: "achievements", onUnlockAll });
+      });
+    }
+    return;
+  }
+
+  // --- TAB A: 📖 12 結局圖鑑 ---
+  const unlocked = new Set(getUnlockedEndings());
+  const mainCount = getMainUnlockedCount();
+  const allOpen = isAllEndingsUnlocked();
+
+  let bannerHtml = "";
+  if (mainCount >= 3 && !allOpen) {
+    bannerHtml = `
+      <div class="gal-unlock-banner" style="grid-column:1 / -1;">
+        <div class="gal-unlock-text">🔓 你已解鎖 <strong>${mainCount}/${ENDINGS.length}</strong> 個結局，可直接永久開啟全部結局圖鑑（<strong>不可逆</strong>）</div>
+        <button type="button" id="btn-gal-unlock-step1" class="gal-unlock-btn">直接開啟全部結局（不可逆）</button>
+        <div id="gal-unlock-confirm" class="gal-unlock-confirm hidden">
+          <span>⚠️ 確定永久開啟全部 12 個結局？開啟後無法復原！</span>
+          <div class="gal-unlock-confirm-btns">
+            <button type="button" id="btn-gal-unlock-yes" class="gal-unlock-btn-danger">確認永久開啟</button>
+            <button type="button" id="btn-gal-unlock-no" class="gal-unlock-btn-cancel">取消</button>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (allOpen) {
+    bannerHtml = `
+      <div class="gal-unlock-banner gal-unlock-done" style="grid-column:1 / -1;">
+        ✨ 已永久開啟全部 12 種結局（點任一張卡片播放火柴人動畫並閱讀專屬評價）
+      </div>
+    `;
+  }
+
+  let detailHtml = "";
+  if (selectedGalleryId && unlocked.has(selectedGalleryId)) {
+    const item = ENDINGS.find(e => e.id === selectedGalleryId);
+    if (item) {
+      detailHtml = `
+        <div class="gal-detail-card" style="grid-column:1 / -1;">
+          <div class="gal-detail-head">
+            <span>${item.emoji} <strong>${item.title}</strong>（${item.badge}）</span>
+            <button type="button" id="btn-close-gal-detail" class="gal-detail-close">收合 ✕</button>
+          </div>
+          <div class="stickman-canvas-wrap gal-stickman-wrap">
+            <canvas id="stickman-gallery-stage" class="stickman-canvas ending-stickman-canvas"></canvas>
+          </div>
+          <p class="gal-detail-sub">${item.subtitle}</p>
+          ${item.humorQuote ? `<div class="gal-detail-quote">${item.quoteTone === "praise" ? "🌟" : "🔥"} <strong>專屬評價：</strong>「${item.humorQuote}」</div>` : ""}
+          <p class="gal-detail-body">${item.summary}</p>
+        </div>
+      `;
+    }
+  }
+
+  body.innerHTML = bannerHtml + detailHtml + ENDINGS.map(e => {
     const ok = unlocked.has(e.id);
+    const active = selectedGalleryId === e.id;
     return `
-      <div class="gallery-item ${ok ? "unlocked" : "locked"}">
+      <button type="button" class="gallery-item ${ok ? "unlocked" : "locked"} ${active ? "gal-active" : ""}" data-gal-id="${e.id}" ${ok ? "" : "disabled"}>
         <div class="gal-emoji">${ok ? e.emoji : "🔒"}</div>
         <div class="gal-title">${ok ? e.title : "尚未解鎖"}</div>
         <div class="gal-badge">${ok ? e.badge : "繼續探索"}</div>
-      </div>
+      </button>
     `;
   }).join("");
+
+  const galCanvas = document.getElementById("stickman-gallery-stage");
+  if (galCanvas && selectedGalleryId && unlocked.has(selectedGalleryId)) {
+    mountEndingStickman(galCanvas, selectedGalleryId, { isGallery: true });
+  } else {
+    stopGalleryStickman();
+  }
+
+  body.querySelectorAll("button[data-gal-id]:not([disabled])").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedGalleryId = selectedGalleryId === btn.dataset.galId ? null : btn.dataset.galId;
+      renderGalleryModal({ tab: "endings", onUnlockAll });
+    });
+  });
+
+  const closeDetail = document.getElementById("btn-close-gal-detail");
+  if (closeDetail) {
+    closeDetail.addEventListener("click", () => {
+      selectedGalleryId = null;
+      renderGalleryModal({ tab: "endings", onUnlockAll });
+    });
+  }
+
+  const s1 = document.getElementById("btn-gal-unlock-step1");
+  const cf = document.getElementById("gal-unlock-confirm");
+  const yes = document.getElementById("btn-gal-unlock-yes");
+  const no = document.getElementById("btn-gal-unlock-no");
+  if (s1 && cf) {
+    s1.addEventListener("click", () => { s1.classList.add("hidden"); cf.classList.remove("hidden"); });
+  }
+  if (no && s1 && cf) {
+    no.addEventListener("click", () => { cf.classList.add("hidden"); s1.classList.remove("hidden"); });
+  }
+  if (yes && onUnlockAll) {
+    yes.addEventListener("click", () => onUnlockAll());
+  }
 }
 
 function renderBottomHud(state, handlers) {
@@ -533,7 +721,8 @@ export function renderApp(state, handlers) {
       const n = NPCS[id];
       const nst = state.npcState[id];
       let q = n.endingQuotes.neutral;
-      if (nst.dep >= 2) q = n.endingQuotes.dep;
+      if (end.id === "speedrun_tapper" && n.endingQuotes.speedrun) q = n.endingQuotes.speedrun;
+      else if (nst.dep >= 2) q = n.endingQuotes.dep;
       else if (nst.growth >= 2) q = n.endingQuotes.growth;
       else if (nst.bond <= -6) q = n.endingQuotes.cold;
       return `
@@ -546,6 +735,15 @@ export function renderApp(state, handlers) {
 
     main.innerHTML = `
       <section class="card result-card doodle-frame">
+        ${(state.newlyUnlockedAchievements && state.newlyUnlockedAchievements.length > 0) ? `
+          <div class="new-ach-banner">
+            <div class="new-ach-head">🏅 解鎖新彩蛋成就！</div>
+            <div class="new-ach-list">
+              ${state.newlyUnlockedAchievements.map(a => `<span class="new-ach-pill">${a.emoji} ${a.title}</span>`).join("")}
+            </div>
+            <button type="button" id="btn-view-ach-now" class="new-ach-btn">點此查看彩蛋成就欄 →</button>
+          </div>
+        ` : ""}
         ${syncHero}
         ${state.earlyEndingId ? `<div class="tag-pill" style="background:#FEE2E2;color:#991B1B;border:1.5px solid #DC2626;font-weight:800;margin-bottom:8px;display:inline-block;">⚡ 第 ${state.earlyEndingDay} 天觸發極端提前結局</div>` : ""}
         <div class="stickman-canvas-wrap ending-stickman-wrap">
@@ -556,7 +754,7 @@ export function renderApp(state, handlers) {
         <p class="ending-sub">${end.subtitle}</p>
         ${end.humorQuote ? `
           <div class="ending-humor-quote ${end.quoteTone === "praise" ? "quote-praise" : "quote-roast"}">
-            <span class="quote-tag">${end.quoteTone === "praise" ? "🌟 專屬誇讚金句" : "🔥 專屬吐槽金句"}</span>
+            <span class="quote-tag">${end.quoteTone === "praise" ? "🌟 專屬評價" : "🔥 專屬評價"}</span>
             <p>「${end.humorQuote}」</p>
           </div>
         ` : ""}
@@ -571,6 +769,35 @@ export function renderApp(state, handlers) {
           <div class="npc-quotes-list">${npcQuotesHtml}</div>
         </div>
 
+        ${(() => {
+          const cnt = getMainUnlockedCount();
+          const allOpen = isAllEndingsUnlocked();
+          if (cnt >= 3 && !allOpen) {
+            return `
+              <div class="result-unlock-box">
+                <div class="result-unlock-head">🔓 已累積解鎖 <strong>${cnt}/${ENDINGS.length}</strong> 種結局！</div>
+                <p class="result-unlock-desc">懶得慢慢刷了嗎？你可以選擇直接開啟並查看所有 12 種結局（<strong>開啟後不可逆</strong>）。</p>
+                <button type="button" id="btn-res-unlock-step1" class="gal-unlock-btn">直接開啟全部結局（不可逆）</button>
+                <div id="res-unlock-confirm" class="gal-unlock-confirm hidden">
+                  <span>⚠️ 確認要永久開啟全部 12 個結局嗎？開啟後無法恢復上鎖狀態！</span>
+                  <div class="gal-unlock-confirm-btns">
+                    <button type="button" id="btn-res-unlock-yes" class="gal-unlock-btn-danger">確認永久開啟</button>
+                    <button type="button" id="btn-res-unlock-no" class="gal-unlock-btn-cancel">先不要</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          if (allOpen) {
+            return `
+              <div class="result-unlock-box result-unlock-done">
+                <button type="button" id="btn-res-open-gallery" class="secondary-btn" style="width:100%;">📖 已永久開啟全部 12 結局｜點此瀏覽完整圖鑑</button>
+              </div>
+            `;
+          }
+          return "";
+        })()}
+
         <div class="result-actions">
           <button id="btn-copy" class="secondary-btn" type="button">📋 複製測驗結果</button>
           <button id="btn-replay" class="primary-btn" type="button">🔄 再玩一局</button>
@@ -582,6 +809,17 @@ export function renderApp(state, handlers) {
     document.getElementById("btn-copy").addEventListener("click", handlers.onCopy);
     document.getElementById("btn-replay").addEventListener("click", () => handlers.onStartMode(state.gameMode));
     document.getElementById("btn-home").addEventListener("click", handlers.onBackCover);
+    const rs1 = document.getElementById("btn-res-unlock-step1");
+    const rcf = document.getElementById("res-unlock-confirm");
+    const ryes = document.getElementById("btn-res-unlock-yes");
+    const rno = document.getElementById("btn-res-unlock-no");
+    if (rs1 && rcf) rs1.addEventListener("click", () => { rs1.classList.add("hidden"); rcf.classList.remove("hidden"); });
+    if (rno && rs1 && rcf) rno.addEventListener("click", () => { rcf.classList.add("hidden"); rs1.classList.remove("hidden"); });
+    if (ryes && handlers.onUnlockAllEndings) ryes.addEventListener("click", handlers.onUnlockAllEndings);
+    const openGal = document.getElementById("btn-res-open-gallery");
+    if (openGal && handlers.onOpenGallery) openGal.addEventListener("click", handlers.onOpenGallery);
+    const viewAchBtn = document.getElementById("btn-view-ach-now");
+    if (viewAchBtn && handlers.onOpenAchievements) viewAchBtn.addEventListener("click", handlers.onOpenAchievements);
   }
 
   renderBottomHud(state, handlers);

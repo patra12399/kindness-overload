@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>善意過量：你是不是團隊裡的濫好人？｜火柴人互動劇場版 v8.2</title>
+  <title>善意過量：你是不是團隊裡的濫好人？｜火柴人互動劇場版 v8.5</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -16,6 +16,7 @@
       <div class="top-actions">
         <button id="btn-sound" class="icon-pill" type="button" title="開關音效">🔊</button>
         <button id="btn-gallery" class="icon-pill" type="button" title="12 結局圖鑑">📖 <span id="gallery-count">0/12</span></button>
+        <button id="btn-achievements" class="icon-pill" type="button" title="彩蛋成就欄">🏅 <span id="ach-count">0/6</span></button>
       </div>
     </header>
 
@@ -24,12 +25,16 @@
     <div id="bottom-hud" class="bottom-hud hidden"></div>
   </div>
 
-  <!-- 12 結局圖鑑 Modal -->
+  <!-- 12 結局圖鑑 & 彩蛋成就欄 Modal -->
   <div id="gallery-modal" class="modal-backdrop hidden">
     <div class="modal-card doodle-frame">
       <div class="modal-head">
-        <h3>📖 12 種團隊人格結局圖鑑</h3>
+        <h3 id="gallery-modal-title">📖 12 種團隊人格結局圖鑑</h3>
         <button id="btn-close-gallery" class="modal-close" type="button">✕</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" id="tab-modal-endings" class="modal-tab active" data-modal-tab="endings">📖 12 結局圖鑑</button>
+        <button type="button" id="tab-modal-achievements" class="modal-tab" data-modal-tab="achievements">🏅 彩蛋成就欄</button>
       </div>
       <div id="gallery-body" class="gallery-grid"></div>
     </div>

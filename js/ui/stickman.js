@@ -1,11 +1,19 @@
 // v8.0 HTML5 Canvas 60FPS 多元火柴人劇場引擎
 // 10 種校園背景 × 24 種情境動態道具 × 20 種問答後爆笑演出，確保 120 題皆有獨特視覺與笑果！
 let activeCleanup = null;
+let activeGalleryCleanup = null;
 
 export function stopActiveStickman() {
   if (activeCleanup) {
     try { activeCleanup(); } catch (e) {}
     activeCleanup = null;
+  }
+}
+
+export function stopGalleryStickman() {
+  if (activeGalleryCleanup) {
+    try { activeGalleryCleanup(); } catch (e) {}
+    activeGalleryCleanup = null;
   }
 }
 
@@ -754,8 +762,9 @@ export function mountStickmanStage(canvas, config = {}) {
 
 
 // ==================== v8.2 BESPOKE 60FPS ANIMATED ENDING THEATER (ALL 15 ENDINGS) ====================
-export function mountEndingStickman(canvas, endingKey = "kindness_wanderer") {
-  stopActiveStickman();
+export function mountEndingStickman(canvas, endingKey = "kindness_wanderer", { isGallery = false } = {}) {
+  if (isGallery) stopGalleryStickman();
+  else stopActiveStickman();
   if (!canvas) return { destroy() {} };
   const ctx = canvas.getContext("2d");
   const W = 420;
@@ -1124,6 +1133,43 @@ export function mountEndingStickman(canvas, endingKey = "kindness_wanderer") {
       ctx.fillText("???", 330, floorY - 76);
       drawBanner("🧯 累垮的獨角戲孤勇者", "#475569");
 
+    } else if (endingKey === "speedrun_tapper") {
+      // Dark neon speed-lines + Mach-10 vibrating stickman furiously mashing giant red button while NPC drops script
+      ctx.fillStyle = "#0F172A"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#1E293B"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "rgba(255,255,255,0.4)");
+
+      // High-speed horizontal neon streaks
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.35)"; ctx.lineWidth = 2;
+      for (let i = 0; i < 10; i++) {
+        const sx = W - ((t * 520 + i * 73) % (W + 120));
+        const sy = 32 + (i * 15) % 120;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + 54, sy); ctx.stroke();
+      }
+
+      // Giant red button pedestal
+      const press = Math.sin(t * 42) > 0 ? 5 : 0;
+      ctx.fillStyle = "#475569"; ctx.fillRect(178, floorY - 22, 54, 22);
+      ctx.fillStyle = "#EF4444"; ctx.beginPath(); ctx.roundRect(184, floorY - 34 + press, 42, 14 - press * 0.5, 6); ctx.fill();
+
+      // Hyper-vibrating player mashing the button
+      const jitterX = Math.sin(t * 60) * 3.5;
+      drawStickFigure(ctx, 128 + jitterX, floorY, { color: "#38BDF8", acc: "player", pose: "rush", t: t * 2.8, facing: 1, mood: "stars" });
+
+      // Flying speed tags & question marks
+      ctx.fillStyle = "#FACC15"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("0.4s!!", 206 + Math.sin(t * 20) * 8, floorY - 52 - (t * 40 % 28));
+      ctx.fillStyle = "#F8FAFC"; ctx.font = "bold 14px sans-serif";
+      ctx.fillText("CLICK!!", 160, 56 + Math.cos(t * 30) * 4);
+
+      // Stunned NPC dropping script on the right
+      drawMiniStick(332, floorY, { color: "#F472B6", pose: "panic", t, facing: -1, mood: "dizzy" });
+      ctx.font = "18px sans-serif";
+      ctx.fillText("📄", 282 + Math.sin(t * 6) * 8, floorY - 44 + Math.cos(t * 5) * 8);
+      ctx.fillStyle = "#FDE047"; ctx.font = "bold 11px sans-serif";
+      ctx.fillText("「我台詞還沒念完！」", 328, floorY - 82);
+      drawBanner("⚡ 光速盲點彩蛋・手速超標！", "#0284C7");
+
     } else {
       // crash_flatline: Lying completely flat + ECG flatline + 4 stats floating up like ghosts
       ctx.fillStyle = "#0F172A"; ctx.fillRect(0, 0, W, H);
@@ -1161,6 +1207,7 @@ export function mountEndingStickman(canvas, endingKey = "kindness_wanderer") {
 
   rafId = requestAnimationFrame(renderFrame);
   const destroy = () => { alive = false; if (rafId) cancelAnimationFrame(rafId); };
-  activeCleanup = destroy;
+  if (isGallery) activeGalleryCleanup = destroy;
+  else activeCleanup = destroy;
   return { destroy };
 }

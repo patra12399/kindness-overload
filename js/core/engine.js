@@ -76,6 +76,8 @@ export function createInitialState() {
     rolledCount: 4,
     lastFeedback: null,
     history: [],
+    fastClickCount: 0,
+    turnShownAt: 0,
     draftOptions: [],
     draftTitle: "",
     draftSub: "",
@@ -383,6 +385,22 @@ const BASE_ENDING_BIAS = [6.26,-0.93,2.29,-13.5,-8.33,13.5,-9.42,13.5,-5.5,13.5,
 const DLC2_ENDING_BIAS = [-20,-4.8,-0.56,-4.76,1.45,6.42,4.11,11.62,14.52,2.8,10.92,-0.88];
 
 export function evaluateEnding(st) {
+  if ((st.fastClickCount || 0) > 3) {
+    return {
+      id: "speedrun_tapper",
+      endingAnimId: "speedrun_tapper",
+      isEasterEgg: true,
+      emoji: "⚡",
+      badge: "隱藏彩蛋結局・人類手速極限",
+      title: "題目看都沒看・光速盲點俠",
+      quoteTone: "roast",
+      humorQuote: "恭喜打破校園滑手機極速世界紀錄！題目字都還沒載完你就按完了，你確定你在做測驗還是在打音遊？",
+      subtitle: `這局有 ${st.fastClickCount} 題在 2 秒內秒按！系統合理懷疑你根本沒看題目！`,
+      summary: `別裝了，系統都有在計時！這七天你居然有 ${st.fastClickCount} 題不到 2 秒就火速按下去，夥伴連台詞都還沒念完就被你一鍵跳過。這份手速去搶演唱會門票或選課絕對搶得到，拿來測人格只會測出你的「手指抽筋傾向」！`,
+      psych: "心理學上稱這叫『極速連點測試癖』（笑）。當我們太急著看結果，常常會把真正有趣的互動細節全都跳過去喔。",
+      takeaway: "既然都觸發隱藏彩蛋了，下次稍微放慢三秒鐘，認真看一眼火柴人跟夥伴的崩潰對話，保證笑點翻倍！（關聯佛教術語：覺察當下・不急不躁）"
+    };
+  }
   const { energy: e, trust: t, growth: g, boundary: b, depDebt: dep, emoDrain: emo, empowerCount: emp, refuseCount: ref, overhelpCount: oh, burnoutTriggered: burn } = st;
   const isTotalCrash = e <= 45 && t <= 45 && g <= 30 && b <= 35;
 
