@@ -741,6 +741,426 @@ export function mountStickmanStage(canvas, config = {}) {
 
   return {
     setPreview(dir) { previewDir = dir; },
+    setPreviewType(type) {
+      if (!type) { previewDir = null; return; }
+      if (type === "overhelp" || type === "carry") previewDir = "right";
+      else if (type === "empower") previewDir = "up";
+      else if (type === "refuse" || type === "boundary") previewDir = "left";
+      else previewDir = "down";
+    },
     destroy
   };
+}
+
+
+// ==================== v8.2 BESPOKE 60FPS ANIMATED ENDING THEATER (ALL 15 ENDINGS) ====================
+export function mountEndingStickman(canvas, endingKey = "kindness_wanderer") {
+  stopActiveStickman();
+  if (!canvas) return { destroy() {} };
+  const ctx = canvas.getContext("2d");
+  const W = 420;
+  const H = 196;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  let rafId = null;
+  let alive = true;
+  const startTime = performance.now();
+
+  function drawMiniStick(x, y, { color = "#64748B", pose = "idle", t = 0, facing = -1, mood = "normal", sunglasses = false, scale = 0.78 } = {}) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    drawStickFigure(ctx, 0, 0, { color, acc: "none", pose, t, facing, mood, sunglasses });
+    ctx.restore();
+  }
+
+  function drawBanner(text, bg = "rgba(30,41,59,0.88)", fg = "#FAF6EE") {
+    ctx.save();
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.roundRect(W / 2 - 92, 8, 184, 24, 12);
+    ctx.fill();
+    ctx.fillStyle = fg;
+    ctx.font = "bold 11.5px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(text, W / 2, 24);
+    ctx.restore();
+  }
+
+  function renderFrame(now) {
+    if (!alive) return;
+    const t = (now - startTime) / 1000;
+    ctx.clearRect(0, 0, W, H);
+
+    const floorY = H - 24;
+
+    if (endingKey === "burnout_firefighter") {
+      // Alarm red room + flickering flames + frantic sprinting player with smoke & 0% battery
+      ctx.fillStyle = "#FEF2F2"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#FECACA"; ctx.fillRect(0, floorY, W, H - floorY);
+      const alarmAlpha = 0.08 + Math.abs(Math.sin(t * 6)) * 0.14;
+      ctx.fillStyle = `rgba(239,68,68,${alarmAlpha})`; ctx.fillRect(0, 0, W, H);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#991B1B");
+
+      // Flickering flames
+      ctx.font = "26px sans-serif"; ctx.textAlign = "center";
+      for (const fx of [56, 130, 290, 364]) {
+        const fy = floorY - 6 + Math.sin(t * 14 + fx) * 3;
+        ctx.fillText("🔥", fx, fy);
+      }
+      // Player sprinting left & right putting out fires
+      const px = W / 2 + Math.sin(t * 3.4) * 78;
+      const facing = Math.cos(t * 3.4) >= 0 ? 1 : -1;
+      drawStickFigure(ctx, px, floorY, { color: "#B91C1C", acc: "player", pose: "rush", t, facing, mood: "dizzy" });
+      // Water spray + rising head smoke
+      ctx.font = "18px sans-serif";
+      ctx.fillText("💦", px + facing * 34, floorY - 46 + Math.sin(t * 18) * 4);
+      for (let i = 0; i < 3; i++) {
+        const sy = floorY - 92 - ((t * 34 + i * 16) % 42);
+        ctx.globalAlpha = 0.75 - ((floorY - 92 - sy) / 50);
+        ctx.fillText("💨", px + Math.sin(t * 5 + i) * 6, sy);
+      }
+      ctx.globalAlpha = 1;
+      // Flashing 0% battery
+      if (Math.floor(t * 4) % 2 === 0) {
+        ctx.fillStyle = "#DC2626"; ctx.font = "bold 12px sans-serif";
+        ctx.fillText("🪫 肝電量 0%", px, floorY - 102);
+      }
+      drawBanner("🚒 全場滅火・本人冒煙中", "#991B1B");
+
+    } else if (endingKey === "saint_mode") {
+      // Golden halo + cheering fans + crushing schedule stack over tiny bed
+      ctx.fillStyle = "#FFFBEB"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#FDE68A"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#B45309");
+
+      // Radiant rays
+      ctx.save(); ctx.translate(W / 2, 76); ctx.rotate(t * 0.45);
+      for (let i = 0; i < 8; i++) {
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = "rgba(245,158,11,0.12)";
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-10, -90); ctx.lineTo(10, -90); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+
+      // Player with floating glowing halo + heavy schedule box
+      drawStickFigure(ctx, W / 2, floorY, { color: "#92400E", acc: "player", pose: "sweat_stand", t, facing: 1, mood: "sweat" });
+      ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.ellipse(W / 2, floorY - 94 + Math.sin(t * 4) * 3, 18, 5.5, 0, 0, Math.PI * 2); ctx.stroke();
+
+      // Two worshipping teammates
+      drawMiniStick(92, floorY, { color: "#3B6B8C", pose: "thumbsup", t, facing: 1, mood: "stars" });
+      drawMiniStick(W - 92, floorY, { color: "#B85C7A", pose: "thumbsup", t: t + 0.6, facing: -1, mood: "stars" });
+      ctx.font = "16px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("💖", 116, floorY - 72 - Math.abs(Math.sin(t * 4)) * 12);
+      ctx.fillText("🙏", W - 116, floorY - 72 - Math.abs(Math.cos(t * 4)) * 12);
+      ctx.fillStyle = "#92400E"; ctx.font = "bold 11px sans-serif";
+      ctx.fillText("🛏️ 睡眠時間：0 小時", W / 2, floorY - 108);
+      drawBanner("😇 活菩薩光環・零個人生活", "#B45309");
+
+    } else if (endingKey === "omnipotent_tool") {
+      // Player juggling 4 orbiting work tools while teammates chill drinking boba
+      ctx.fillStyle = "#F8FAFC"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#E2E8F0"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#334155");
+
+      const px = 126;
+      drawStickFigure(ctx, px, floorY, { color: "#1E293B", acc: "player", pose: "rush", t: t * 1.4, facing: 1, mood: "sweat" });
+      const tools = ["💻", "📊", "🔧", "💸"];
+      ctx.font = "20px sans-serif"; ctx.textAlign = "center";
+      tools.forEach((ic, i) => {
+        const ang = t * 4.2 + (i * Math.PI) / 2;
+        ctx.fillText(ic, px + Math.cos(ang) * 44, floorY - 58 + Math.sin(ang) * 28);
+      });
+
+      // Chilling teammates on right
+      drawMiniStick(292, floorY, { color: "#4D8B68", pose: "sip", t, facing: -1, mood: "happy", sunglasses: true });
+      drawMiniStick(356, floorY, { color: "#9E6B30", pose: "dance", t: t + 0.5, facing: -1, mood: "happy", sunglasses: true });
+      ctx.font = "16px sans-serif";
+      ctx.fillText("🧋", 272, floorY - 56);
+      ctx.fillStyle = "#475569"; ctx.font = "bold 11px sans-serif";
+      ctx.fillText("「交給你就對了！」", 322, floorY - 82);
+      drawBanner("🧰 免費外包一條龍啟動", "#334155");
+
+    } else if (endingKey === "emotional_sponge") {
+      // 3AM starry night + pouring emotion raincloud + wobbling soaked player
+      ctx.fillStyle = "#1E293B"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#334155"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "rgba(255,255,255,0.35)");
+
+      // Moon & 3AM clock
+      ctx.font = "18px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("🌙", 48, 44);
+      ctx.fillStyle = "#CBD5E1"; ctx.font = "bold 11px sans-serif";
+      ctx.fillText("03:17 AM", 54, 64);
+
+      // Puddle expanding under player
+      const puddleR = 38 + Math.sin(t * 3) * 6;
+      ctx.fillStyle = "rgba(56,189,248,0.38)";
+      ctx.beginPath(); ctx.ellipse(W / 2, floorY + 2, puddleR, 7, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Falling tear/vent icons
+      const drops = ["💧", "😭", "💢", "💬"];
+      ctx.font = "16px sans-serif";
+      for (let i = 0; i < 6; i++) {
+        const dx = W / 2 - 50 + i * 20;
+        const dy = 44 + ((t * 70 + i * 28) % 108);
+        ctx.fillText(drops[i % drops.length], dx, dy);
+      }
+
+      // Soaked wobbling player
+      const sq = 0.88 + Math.sin(t * 5) * 0.08;
+      drawStickFigure(ctx, W / 2, floorY, { color: "#7DD3FC", acc: "player", pose: "sweat_stand", t, facing: 1, squash: sq, mood: "sweat" });
+      drawBanner("🧽 24H 免費情緒垃圾桶", "#0369A1");
+
+    } else if (endingKey === "anxious_babysitter") {
+      // Hovering anxious player pacing rapidly behind teammate's laptop
+      ctx.fillStyle = "#FFF7ED"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#FFEDD5"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#9A3412");
+
+      // Desk & laptop
+      ctx.fillStyle = "#D97706"; ctx.fillRect(246, floorY - 36, 74, 8);
+      ctx.fillRect(256, floorY - 28, 6, 28); ctx.fillRect(306, floorY - 28, 6, 28);
+      ctx.font = "22px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("💻", 282, floorY - 40);
+
+      // Teammate typing slowly
+      drawMiniStick(334, floorY, { color: "#5856A8", pose: "think", t, facing: -1, mood: "sweat" });
+
+      // Anxious player zipping back & forth behind them
+      const px = 165 + Math.sin(t * 7.5) * 34;
+      drawStickFigure(ctx, px, floorY, { color: "#C2410C", acc: "player", pose: "panic", t: t * 1.5, facing: 1, mood: "sweat" });
+      ctx.font = "16px sans-serif";
+      ctx.fillText("👀", px + 24, floorY - 82);
+      ctx.fillStyle = "#9A3412"; ctx.font = "bold 11.5px sans-serif";
+      ctx.fillText("「還是我來改比較快！」", px, floorY - 98);
+      drawBanner("🍼 嘴說放手・身體接管中", "#9A3412");
+
+    } else if (endingKey === "hands_off_boss") {
+      // Icy wall dividing sunglasses-chilling player from shivering teammates
+      ctx.fillStyle = "#F0F9FF"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#BAE6FD"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#0369A1");
+
+      // Player chilling with sunglasses & coffee on left
+      drawStickFigure(ctx, 106, floorY, { color: "#0F172A", acc: "player", pose: "sip", t, facing: 1, mood: "happy", sunglasses: true });
+      ctx.font = "18px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("☕", 136, floorY - 48 + Math.sin(t * 3) * 3);
+
+      // Thick ice/brick wall in center
+      ctx.fillStyle = "#7DD3FC"; ctx.strokeStyle = "#0284C7"; ctx.lineWidth = 2.5;
+      ctx.fillRect(198, floorY - 92, 24, 92); ctx.strokeRect(198, floorY - 92, 24, 92);
+      ctx.font = "18px sans-serif";
+      ctx.fillText("❄️", 210, floorY - 98 + Math.sin(t * 4) * 3);
+
+      // Shivering frozen teammates on right
+      const shiv = Math.sin(t * 24) * 2;
+      drawMiniStick(300 + shiv, floorY, { color: "#3B6B8C", pose: "shiver", t, facing: -1, mood: "sweat" });
+      drawMiniStick(358 - shiv, floorY, { color: "#C46243", pose: "shiver", t: t + 0.3, facing: -1, mood: "sweat" });
+      ctx.fillStyle = "#0369A1"; ctx.font = "bold 11px sans-serif";
+      ctx.fillText("抽號碼牌處 ❄️", 328, floorY - 78);
+      drawBanner("🕶️ 準時下班・關係急凍", "#075985");
+
+    } else if (endingKey === "invisible_drifter") {
+      // Semi-transparent ninja player peeking behind potted plant as classmates rush past
+      ctx.fillStyle = "#F1F5F9"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#CBD5E1"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#475569");
+
+      // Busy classmate running right-to-left loop completely missing player
+      const rx = W + 30 - ((t * 95) % (W + 70));
+      drawMiniStick(rx, floorY, { color: "#C46243", pose: "rush", t: t * 1.3, facing: -1, mood: "sweat" });
+      ctx.fillStyle = "#64748B"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("人呢？", rx, floorY - 72);
+
+      // Ghostly fading player behind potted plant
+      ctx.save();
+      ctx.globalAlpha = 0.25 + (Math.sin(t * 3.5) + 1) * 0.22;
+      drawStickFigure(ctx, 118, floorY, { color: "#475569", acc: "player", pose: "idle", t, facing: 1, mood: "happy" });
+      ctx.restore();
+      ctx.font = "34px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("🪴", 140, floorY - 4);
+      drawBanner("🌫️ 校園隱形斗篷已啟動", "#475569");
+
+    } else if (endingKey === "mature_collaborator") {
+      // Golden celebratory campus stage + synchronized team high-five jump + sparkles
+      ctx.fillStyle = "#ECFDF5"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#A7F3D0"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#047857");
+
+      const jump = Math.abs(Math.sin(t * 4.5)) * 16;
+      drawStickFigure(ctx, W / 2, floorY - jump, { color: "#065F46", acc: "player", pose: "highfive", t, facing: 1, mood: "stars" });
+      drawMiniStick(112, floorY - Math.abs(Math.sin(t * 4.5 + 0.4)) * 12, { color: "#3B6B8C", pose: "thumbsup", t, facing: 1, mood: "stars" });
+      drawMiniStick(W - 112, floorY - Math.abs(Math.sin(t * 4.5 + 0.8)) * 12, { color: "#B85C7A", pose: "thumbsup", t, facing: -1, mood: "stars" });
+
+      // Floating celebration stars
+      const icons = ["🌿", "✨", "🏆", "🤝"];
+      ctx.font = "18px sans-serif"; ctx.textAlign = "center";
+      icons.forEach((ic, i) => {
+        ctx.fillText(ic, 74 + i * 90, 56 + Math.sin(t * 4 + i * 1.4) * 8);
+      });
+      drawBanner("🌿 傳說級 SSR 神隊友！", "#047857");
+
+    } else if (endingKey === "gentle_architect") {
+      // Warm cream studio + golden neat boundary blocks + smiling thumbs-up teammate
+      ctx.fillStyle = "#FEFCE8"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#FEF08A"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#A16207");
+
+      drawStickFigure(ctx, 118, floorY, { color: "#854D0E", acc: "player", pose: "teach", t, facing: 1, mood: "happy" });
+
+      // Neat golden boundary pillars rising gently
+      const h1 = 44 + Math.sin(t * 2.5) * 4;
+      ctx.fillStyle = "#F59E0B"; ctx.strokeStyle = "#92400E"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(198, floorY - h1, 24, h1, 5); ctx.fill(); ctx.stroke();
+      ctx.font = "18px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("✨", 210, floorY - h1 - 10 + Math.sin(t * 5) * 3);
+
+      // Happy respectful teammate on right
+      drawMiniStick(304, floorY, { color: "#4D8B68", pose: "thumbsup", t, facing: -1, mood: "stars" });
+      ctx.fillStyle = "#854D0E"; ctx.font = "bold 11px sans-serif";
+      ctx.fillText("「講超清楚，謝啦！」", 306, floorY - 78);
+      drawBanner("🏛️ 清醒又溫暖的界線大師", "#A16207");
+
+    } else if (endingKey === "growth_catalyst") {
+      // Bright studio: player coaching at whiteboard while mini teammate visibly levels up & grows!
+      ctx.fillStyle = "#F0FDF4"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#BBF7D0"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#15803D");
+
+      // Mini whiteboard
+      ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#15803D"; ctx.lineWidth = 2;
+      ctx.fillRect(42, 46, 76, 48); ctx.strokeRect(42, 46, 76, 48);
+      ctx.fillStyle = "#15803D"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("STEP 1→2→3", 80, 74);
+
+      drawStickFigure(ctx, 142, floorY, { color: "#166534", acc: "player", pose: "teach", t, facing: 1, mood: "happy" });
+
+      // Teammate growing & bouncing with level-up aura
+      const cycle = (t * 0.55) % 1;
+      const growScale = 0.68 + cycle * 0.36;
+      const lv = Math.min(99, 1 + Math.floor(cycle * 99));
+      drawMiniStick(298, floorY, { color: "#3B6B8C", pose: cycle > 0.6 ? "highfive" : "idle", t, facing: -1, mood: "stars", scale: growScale });
+      ctx.fillStyle = "#15803D"; ctx.font = "bold 12px sans-serif";
+      ctx.fillText(`🌱 LV.${lv} UP!`, 298, floorY - 94 - cycle * 12);
+      ctx.font = "16px sans-serif";
+      ctx.fillText("💡", 214, 62 + Math.sin(t * 5) * 5);
+      drawBanner("🌱 雷隊友變神隊友推手", "#15803D");
+
+    } else if (endingKey === "social_energy_master") {
+      // Mint eco vibe + 100% battery + smooth paper airplane gliding to happy teammate
+      ctx.fillStyle = "#ECFEFF"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#A5F3FC"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#0E7490");
+
+      drawStickFigure(ctx, 102, floorY, { color: "#0E7490", acc: "player", pose: "sip", t, facing: 1, mood: "happy", sunglasses: true });
+      ctx.fillStyle = "#059669"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("🔋 100% 滿電", 102, floorY - 96);
+
+      // Paper airplane gliding smoothly in loop
+      const prog = (t * 0.65) % 1;
+      const ax = 136 + prog * 144;
+      const ay = 84 - Math.sin(prog * Math.PI) * 28;
+      ctx.font = "20px sans-serif";
+      ctx.fillText("✈️", ax, ay);
+
+      drawMiniStick(312, floorY, { color: "#5856A8", pose: "thumbsup", t, facing: -1, mood: "happy" });
+      drawBanner("⚡ 太陽能省電社交大師", "#0E7490");
+
+    } else if (endingKey === "kindness_wanderer") {
+      // Crossroads signpost + player hopping playfully left & right with spinning compass
+      ctx.fillStyle = "#FAF5FF"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#E9D5FF"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#6B21A8");
+
+      // Signpost in middle
+      ctx.fillStyle = "#7C3AED"; ctx.fillRect(W / 2 - 3, 52, 6, floorY - 52);
+      ctx.fillStyle = "#DDD6FE"; ctx.strokeStyle = "#6B21A8"; ctx.lineWidth = 1.8;
+      ctx.fillRect(W / 2 - 76, 56, 72, 20); ctx.strokeRect(W / 2 - 76, 56, 72, 20);
+      ctx.fillRect(W / 2 + 4, 72, 72, 20); ctx.strokeRect(W / 2 + 4, 72, 72, 20);
+      ctx.fillStyle = "#4C1D95"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("← 顧自己", W / 2 - 40, 70);
+      ctx.fillText("幫別人 →", W / 2 + 40, 86);
+
+      // Hopping player oscillating left & right
+      const hopX = W / 2 + Math.sin(t * 2.8) * 68;
+      const hopY = floorY - Math.abs(Math.sin(t * 5.6)) * 14;
+      const facing = Math.cos(t * 2.8) >= 0 ? 1 : -1;
+      drawStickFigure(ctx, hopX, hopY, { color: "#6B21A8", acc: "player", pose: "dance", t, facing, mood: "normal" });
+      ctx.font = "18px sans-serif";
+      ctx.fillText("🧭", hopX, hopY - 92);
+      drawBanner("🧭 反覆橫跳的覺醒旅人", "#6B21A8");
+
+    } else if (endingKey === "crash_explode") {
+      // Cartoon explosion + dizzy spinning player + fleeing teammates
+      ctx.fillStyle = "#FEF2F2"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#FCA5A5"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#991B1B");
+
+      const shake = Math.sin(t * 30) * 3;
+      ctx.font = "44px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("💥", W / 2 + shake, 92);
+      drawStickFigure(ctx, 134, floorY - 4, { color: "#991B1B", acc: "player", pose: "panic", t, facing: 1, mood: "dizzy", rotation: Math.sin(t * 6) * 0.25 });
+      drawMiniStick(316 + Math.sin(t * 8) * 14, floorY, { color: "#3B6B8C", pose: "retreat", t: t * 1.6, facing: 1, mood: "sweat" });
+      drawBanner("💥 兩頭落空・原地翻車", "#991B1B");
+
+    } else if (endingKey === "crash_lonely") {
+      // Dramatic spotlight on kneeling player waving white flag while teammates stand confused far away
+      ctx.fillStyle = "#1E293B"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#334155"; ctx.fillRect(0, floorY, W, H - floorY);
+      ctx.fillStyle = "rgba(254,240,138,0.16)";
+      ctx.beginPath(); ctx.moveTo(130, 0); ctx.lineTo(70, floorY); ctx.lineTo(190, floorY); ctx.closePath(); ctx.fill();
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "rgba(255,255,255,0.4)");
+
+      drawStickFigure(ctx, 130, floorY + 6, { color: "#F8FAFC", acc: "player", pose: "sweat_stand", t, facing: 1, squash: 0.72, mood: "dizzy" });
+      ctx.font = "20px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("🏳️", 162, floorY - 56 + Math.sin(t * 6) * 4);
+      drawMiniStick(330, floorY, { color: "#94A3B8", pose: "think", t, facing: -1, mood: "normal" });
+      ctx.fillStyle = "#E2E8F0"; ctx.font = "bold 13px sans-serif";
+      ctx.fillText("???", 330, floorY - 76);
+      drawBanner("🧯 累垮的獨角戲孤勇者", "#475569");
+
+    } else {
+      // crash_flatline: Lying completely flat + ECG flatline + 4 stats floating up like ghosts
+      ctx.fillStyle = "#0F172A"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#1E293B"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "rgba(255,255,255,0.35)");
+
+      // Flatline ECG wave
+      ctx.strokeStyle = "#EF4444"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = 24; x < W - 24; x += 4) {
+        const beat = ((x + t * 90) % 140);
+        const yOff = (beat > 62 && beat < 70) ? -12 : (beat >= 70 && beat < 76 ? 8 : 0);
+        if (x === 24) ctx.moveTo(x, 62 + yOff);
+        else ctx.lineTo(x, 62 + yOff);
+      }
+      ctx.stroke();
+
+      // Player lying completely flat
+      drawStickFigure(ctx, W / 2, floorY + 6, { color: "#FCA5A5", acc: "player", pose: "idle", t, facing: 1, mood: "dizzy", rotation: -Math.PI * 0.48 });
+
+      // 4 stats floating upward like tiny cartoon ghosts
+      const ghosts = ["⚡", "🤝", "🌱", "🛡️"];
+      ctx.font = "16px sans-serif"; ctx.textAlign = "center";
+      ghosts.forEach((g, i) => {
+        const gy = floorY - 30 - ((t * 28 + i * 22) % 92);
+        ctx.globalAlpha = 0.85 - ((floorY - 30 - gy) / 110);
+        ctx.fillText(g, 118 + i * 62, gy);
+      });
+      ctx.globalAlpha = 1;
+      drawBanner("💥 四維齊平・全面躺平現場", "#DC2626");
+    }
+
+    rafId = requestAnimationFrame(renderFrame);
+  }
+
+  rafId = requestAnimationFrame(renderFrame);
+  const destroy = () => { alive = false; if (rafId) cancelAnimationFrame(rafId); };
+  activeCleanup = destroy;
+  return { destroy };
 }

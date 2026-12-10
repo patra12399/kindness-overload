@@ -17,6 +17,7 @@ function copyResultText() {
   const text = [
     head,
     `最終結局：${end.emoji} ${end.title}「${end.subtitle}」`,
+    ...(end.humorQuote ? [`💬 專屬金句：${end.humorQuote}`] : []),
     `📊 四維｜精力 ${state.energy}・信任 ${state.trust}・成長 ${state.growth}・界線 ${state.boundary}`,
     `💡 ${end.takeaway}`
   ].join("\n");

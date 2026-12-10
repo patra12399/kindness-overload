@@ -1,11 +1,18 @@
-// v8.0 純淨火柴人滑牌互動版渲染器（3 大分頁・雙模式・零道具・每題專屬火柴人演出）
+// v8.2 純淨火柴人互動劇場版渲染器（零滑牌防誤觸・15 個專屬結局火柴人動畫＋幽默金句）
 import { NPCS } from "../data/npcs.js";
 import { ENDINGS } from "../data/endings.js";
 import { TOTAL_TURNS, formatNpcText } from "../core/engine.js";
 import { getUnlockedEndings } from "../core/storage.js";
 import { buildRadarSvg } from "./radar.js";
-import { mountStickmanStage, stopActiveStickman } from "./stickman.js";
-import { mapChoicesToDirections, extractComicBubble, bindSwipeCard, stopSwipeKeyboard } from "./swipe_deck.js";
+import { mountStickmanStage, mountEndingStickman, stopActiveStickman } from "./stickman.js";
+
+function extractComicBubble(desc, fallback) {
+  if (!desc) return fallback || "";
+  const m = desc.match(/[「『]([^」』]{4,64})[」』]/);
+  if (m) return `「${m[1]}」`;
+  const clean = desc.replace(/\s+/g, " ").trim();
+  return clean.length > 52 ? clean.slice(0, 51) + "…" : clean;
+}
 
 const COVER_IMG = "assets/cover.jpg";
 
@@ -116,7 +123,6 @@ function renderRoleBanner(state) {
 
 export function renderApp(state, handlers) {
   stopActiveStickman();
-  stopSwipeKeyboard();
 
   const progressBar = document.getElementById("top-progress");
   const inPlay = !["cover", "result"].includes(state.phase);
@@ -157,9 +163,9 @@ export function renderApp(state, handlers) {
               <img src="${COVER_IMG}" alt="善意過量主視覺" class="cover-hero-img" />
             </div>
             <div>
-              <div class="cover-pill">🏃 火柴人動態演出 × 滑牌互動</div>
+              <div class="cover-pill">🏃 火柴人動態演出 × 校園生存實測</div>
               <h1 class="cover-title">善意過量：你是不是濫好人？</h1>
-              <p class="cover-sub">免道具、零門檻，左右滑牌秒玩 7 天大學生存實測！</p>
+              <p class="cover-sub">免道具、零門檻，點選回應秒玩 7 天大學生存實測！</p>
             </div>
           </div>
 
@@ -169,7 +175,7 @@ export function renderApp(state, handlers) {
                 <span>🎮 自由心理測驗</span>
                 <span class="mode-tag">推薦起手</span>
               </div>
-              <p>左右滑牌照直覺回應，看 120 題火柴人搞笑演出，測出你的 12 種團隊人格！</p>
+              <p>直覺點擊回應，看 120 題火柴人搞笑演出，解鎖 12 種專屬動畫結局！</p>
               <div class="mode-pills-row">
                 <span class="mode-mini-pill">🎲 20 種隨機開局</span>
                 <span class="mode-mini-pill">🏃 120 題專屬笑果</span>
@@ -185,7 +191,7 @@ export function renderApp(state, handlers) {
               <p>開局從 12 種人格抽 3 選 1 入戲扮演，最後打 1–100% 同步率看你破沒破功！</p>
               <div class="mode-pills-row">
                 <span class="mode-mini-pill">🎲 12 選 3 劇本</span>
-                <span class="mode-mini-pill">🎯 達標滿分不倒扣</span>
+                <span class="mode-mini-pill">🏆 S～D 五級評分</span>
               </div>
             </button>
           </div>
@@ -200,8 +206,8 @@ export function renderApp(state, handlers) {
             <div class="intro-step-card">
               <div class="intro-step-ico">👆</div>
               <div>
-                <h3>① 左右上下滑牌秒決策</h3>
-                <p>按住情境卡片往左、右、上、下滑（或直接點按鈕），火柴人會即時變換動作與表情！</p>
+                <h3>① 直覺點擊回應・絕不滑錯</h3>
+                <p>看火柴人現場演出並直接點選下方回應卡片，2 到 6 個選項都一目了然、零誤觸！</p>
               </div>
             </div>
             <div class="intro-step-card">
@@ -282,7 +288,7 @@ export function renderApp(state, handlers) {
       <section class="card doodle-frame">
         <div class="step-flow-pill">🎭 步驟 1｜角色挑選（12 選 3）</div>
         <h2 class="draft-title">挑 1 位本局要扮演的角色</h2>
-        <p class="draft-sub">照角色特質滑牌決策，最後結算 1～100% 演技同步率！</p>
+        <p class="draft-sub">照角色特質點選回應，最後結算 1～100% 五級（S～D）演技同步率！</p>
         <div class="role-pick-list">
           ${state.roleOptions.map(r => `
             <button type="button" class="role-pick-card" data-pick-role="${r.id}">
@@ -329,7 +335,7 @@ export function renderApp(state, handlers) {
       <section class="card doodle-frame">
         <div class="step-flow-pill">👥 本週登場夥伴（6 選 3）</div>
         <h2 class="draft-title">這週會遇到這 3 位夥伴</h2>
-        <p class="draft-sub">看一眼他們的個性，準備好就出發滑牌！</p>
+        <p class="draft-sub">看一眼他們的個性，準備好就出發開演！</p>
         <div class="cast-list" style="margin:12px 0 16px;">
           ${state.castIds.map(id => {
             const n = NPCS[id];
@@ -350,7 +356,7 @@ export function renderApp(state, handlers) {
     document.getElementById("btn-confirm-cast").addEventListener("click", handlers.onConfirmCast);
   }
 
-  // ================= 4. STICKMAN + SWIPE CARD SCENE =================
+  // ================= 4. STICKMAN + CLEAN CLICK CHOICE SCENE (ZERO MIS-SWIPE) =================
   else if (state.phase === "scene") {
     const sc = state.currentScene;
     const npc = NPCS[state.currentNpcId];
@@ -380,19 +386,18 @@ export function renderApp(state, handlers) {
     const formattedTitle = formatNpcText(sc.title, npc.name);
     const formattedDesc = formatNpcText(sc.desc, npc.name);
     const comicQuote = extractComicBubble(formattedDesc, formattedTitle);
-    const { slots, extras } = mapChoicesToDirections(state.currentChoices, state.lockedChoiceIdx);
+    const letters = ["A", "B", "C", "D", "E", "F", "G"];
 
-    const renderDirBtn = (dir, arrow, label) => {
-      const item = slots[dir];
-      if (!item) return "";
-      const txt = formatNpcText(item.ch.text, npc.name);
+    const choicesHtml = state.currentChoices.map((ch, idx) => {
+      const locked = state.lockedChoiceIdx !== null && state.lockedChoiceIdx !== idx;
+      const txt = formatNpcText(ch.text, npc.name);
       return `
-        <button type="button" class="swipe-dir-btn dir-${dir} ${item.locked ? "choice-locked" : ""}" data-swipe-dir="${dir}" ${item.locked ? "disabled" : ""}>
-          <span class="dir-head">${arrow} ${label}</span>
-          <span class="dir-txt">${item.locked ? "🔒 本關鎖定" : txt}</span>
+        <button type="button" class="choice-card-btn ${locked ? "choice-locked" : ""}" data-choice-idx="${idx}" data-choice-type="${ch.type || "joke"}" ${locked ? "disabled" : ""}>
+          <span class="choice-letter">${letters[idx] || (idx + 1)}</span>
+          <span class="choice-body-txt">${locked ? "🔒 本關鎖定（請選另一個回應）" : txt}</span>
         </button>
       `;
-    };
+    }).join("");
 
     main.innerHTML = `
       ${renderRoleBanner(state)}
@@ -410,31 +415,14 @@ export function renderApp(state, handlers) {
           <canvas id="stickman-stage" class="stickman-canvas"></canvas>
         </div>
 
-        <div class="swipe-card-zone">
-          <div id="swipe-card" class="swipe-card">
-            <div id="swipe-stamp" class="swipe-stamp"></div>
-            <div class="comic-title">${formattedTitle}</div>
-            <div class="comic-bubble">${comicQuote}</div>
-            <div class="swipe-hint-row">👆 按住卡片「左／右／上／下滑」或直接點下方回應</div>
-          </div>
+        <div class="scene-prompt-card">
+          <div class="comic-title">${formattedTitle}</div>
+          <div class="comic-bubble">${comicQuote}</div>
         </div>
 
-        <div class="swipe-dir-grid">
-          ${renderDirBtn("left", "⬅️", "左滑")}
-          ${renderDirBtn("right", "➡️", "右滑")}
-          ${renderDirBtn("up", "⬆️", "上滑")}
-          ${renderDirBtn("down", "⬇️", "下滑")}
+        <div class="choice-list-clean" role="group" aria-label="請選擇你的回應">
+          ${choicesHtml}
         </div>
-
-        ${extras.length > 0 ? `
-          <div class="extra-choices-row">
-            ${extras.map(item => `
-              <button type="button" class="extra-choice-btn" data-extra-idx="${item.idx}" ${item.locked ? "disabled" : ""}>
-                ✨ ${formatNpcText(item.ch.text, npc.name)}
-              </button>
-            `).join("")}
-          </div>
-        ` : ""}
       </section>
     `;
 
@@ -447,17 +435,10 @@ export function renderApp(state, handlers) {
       isExtreme: Boolean(sc.npcExtreme || sc.requiresExtreme)
     });
 
-    bindSwipeCard({
-      cardEl: document.getElementById("swipe-card"),
-      stampEl: document.getElementById("swipe-stamp"),
-      dirButtons: Array.from(main.querySelectorAll("button[data-swipe-dir]")),
-      slots,
-      stickmanCtrl: stickCtrl,
-      onCommit: idx => handlers.onChoose(idx)
-    });
-
-    main.querySelectorAll("button[data-extra-idx]:not([disabled])").forEach(btn => {
-      btn.addEventListener("click", () => handlers.onChoose(Number(btn.dataset.extraIdx)));
+    main.querySelectorAll("button[data-choice-idx]:not([disabled])").forEach(btn => {
+      btn.addEventListener("mouseenter", () => stickCtrl.setPreviewType(btn.dataset.choiceType));
+      btn.addEventListener("mouseleave", () => stickCtrl.setPreviewType(null));
+      btn.addEventListener("click", () => handlers.onChoose(Number(btn.dataset.choiceIdx)));
     });
   }
 
@@ -567,10 +548,18 @@ export function renderApp(state, handlers) {
       <section class="card result-card doodle-frame">
         ${syncHero}
         ${state.earlyEndingId ? `<div class="tag-pill" style="background:#FEE2E2;color:#991B1B;border:1.5px solid #DC2626;font-weight:800;margin-bottom:8px;display:inline-block;">⚡ 第 ${state.earlyEndingDay} 天觸發極端提前結局</div>` : ""}
-        <div class="ending-emoji">${end.emoji}</div>
-        <div class="ending-badge">${end.badge}</div>
+        <div class="stickman-canvas-wrap ending-stickman-wrap">
+          <canvas id="stickman-ending-stage" class="stickman-canvas ending-stickman-canvas"></canvas>
+        </div>
+        <div class="ending-badge">${end.emoji} ${end.badge}</div>
         <h2 class="ending-title">${end.title}</h2>
         <p class="ending-sub">${end.subtitle}</p>
+        ${end.humorQuote ? `
+          <div class="ending-humor-quote ${end.quoteTone === "praise" ? "quote-praise" : "quote-roast"}">
+            <span class="quote-tag">${end.quoteTone === "praise" ? "🌟 專屬誇讚金句" : "🔥 專屬吐槽金句"}</span>
+            <p>「${end.humorQuote}」</p>
+          </div>
+        ` : ""}
 
         <div class="radar-wrap">${buildRadarSvg(state.energy, state.trust, state.growth, state.boundary)}</div>
 
@@ -589,6 +578,7 @@ export function renderApp(state, handlers) {
         </div>
       </section>
     `;
+    mountEndingStickman(document.getElementById("stickman-ending-stage"), end.endingAnimId || end.id);
     document.getElementById("btn-copy").addEventListener("click", handlers.onCopy);
     document.getElementById("btn-replay").addEventListener("click", () => handlers.onStartMode(state.gameMode));
     document.getElementById("btn-home").addEventListener("click", handlers.onBackCover);

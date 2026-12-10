@@ -1533,3 +1533,115 @@ body {
 .sync-tier-d .sync-badge-pill { background: #9D174D; color: #FFF1F2; }
 .sync-tier-d .sync-pct { color: #831843; }
 .sync-tier-d .sync-grade { color: #9D174D; }
+
+/* v8.2 Zero-Misclick Choice List + Ending Stickman Stage + Humor Quote */
+.scene-prompt-card {
+  background: #FFFFFF;
+  border: 2px solid #2F4154;
+  border-radius: 16px;
+  padding: 13px 15px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 0 rgba(47, 65, 84, 0.14);
+}
+.choice-list-clean {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.choice-card-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.48;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+  box-shadow: 0 2px 0 rgba(47, 65, 84, 0.08);
+}
+.choice-card-btn:hover:not(:disabled),
+.choice-card-btn:focus-visible:not(:disabled) {
+  border-color: #2F4154;
+  background: #FFFDF7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(47, 65, 84, 0.12);
+  outline: none;
+}
+.choice-card-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  background: #FEF3C7;
+}
+.choice-card-btn.choice-locked {
+  opacity: 0.48;
+  background: #F1F5F9;
+  cursor: not-allowed;
+}
+.choice-letter {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #2F4154;
+  color: #FAF6EE;
+  font-size: 0.78rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.choice-body-txt {
+  flex: 1;
+}
+
+.ending-stickman-wrap {
+  margin: 0 auto 12px;
+  border: 2.5px solid #2F4154;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 14px rgba(47, 65, 84, 0.12);
+}
+.ending-stickman-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 420 / 196;
+}
+.ending-humor-quote {
+  margin: 10px 0 14px;
+  padding: 12px 15px;
+  border-radius: 14px;
+  text-align: left;
+  border: 2px solid #2F4154;
+}
+.ending-humor-quote p {
+  margin: 5px 0 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.quote-tag {
+  display: inline-block;
+  font-size: 0.73rem;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: #FFF;
+}
+.quote-praise {
+  background: linear-gradient(135deg, #ECFDF5 0%, #FEFCE8 100%);
+  border-color: #059669;
+}
+.quote-praise .quote-tag { background: #059669; }
+.quote-roast {
+  background: linear-gradient(135deg, #FFF1F2 0%, #FFF7ED 100%);
+  border-color: #C2410C;
+}
+.quote-roast .quote-tag { background: #C2410C; }
