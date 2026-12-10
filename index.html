@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>善意過量：你是不是團隊裡的濫好人？｜火柴人互動劇場版 v8.5</title>
+  <title>善意過量：你是不是團隊裡的濫好人？｜火柴人互動劇場版 v8.6</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -37,6 +37,24 @@
         <button type="button" id="tab-modal-achievements" class="modal-tab" data-modal-tab="achievements">🏅 彩蛋成就欄</button>
       </div>
       <div id="gallery-body" class="gallery-grid"></div>
+    </div>
+  </div>
+
+  <!-- 結局截圖分享卡 Modal -->
+  <div id="share-modal" class="modal-backdrop hidden">
+    <div class="modal-card doodle-frame share-modal-card">
+      <div class="modal-head">
+        <h3>📸 結局分享截圖卡（含 QR Code）</h3>
+        <button id="btn-close-share" class="modal-close" type="button">✕</button>
+      </div>
+      <div class="share-preview-wrap">
+        <img id="share-preview-img" class="share-preview-img" alt="結局分享截圖卡" />
+      </div>
+      <p class="share-tip">📱 手機可直接按「分享給朋友」或長按圖片儲存相簿，掃描 QR Code 就能一起玩！</p>
+      <div class="share-modal-actions">
+        <button id="btn-share-native" class="primary-btn" type="button">📤 手機分享給朋友</button>
+        <button id="btn-download-share" class="secondary-btn" type="button">💾 下載截圖 PNG</button>
+      </div>
     </div>
   </div>
 

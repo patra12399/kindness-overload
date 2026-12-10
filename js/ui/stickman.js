@@ -1133,6 +1133,133 @@ export function mountEndingStickman(canvas, endingKey = "kindness_wanderer", { i
       ctx.fillText("???", 330, floorY - 76);
       drawBanner("🧯 累垮的獨角戲孤勇者", "#475569");
 
+    } else if (endingKey === "ach_roleplay_s") {
+      // Red-carpet Golden Horse awards stage + paparazzi flashes + superstar trophy wave
+      ctx.fillStyle = "#1E1B4B"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#991B1B"; ctx.fillRect(0, floorY, W, H - floorY);
+      const sway = Math.sin(t * 2.6) * 32;
+      ctx.fillStyle = "rgba(253,224,71,0.18)";
+      ctx.beginPath(); ctx.moveTo(70, 0); ctx.lineTo(150 + sway, floorY); ctx.lineTo(230 + sway, floorY); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(W - 70, 0); ctx.lineTo(W - 230 - sway, floorY); ctx.lineTo(W - 150 - sway, floorY); ctx.closePath(); ctx.fill();
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#FDE047");
+
+      // Paparazzi camera flashes
+      if (Math.sin(t * 16) > 0.75) {
+        ctx.fillStyle = "rgba(255,255,255,0.22)"; ctx.fillRect(0, 0, W, H);
+      }
+      ctx.font = "18px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("📸", 56, 74 + Math.sin(t * 6) * 4);
+      ctx.fillText("📸", W - 56, 74 + Math.cos(t * 6) * 4);
+      ctx.fillText("✨", 136, 54 + Math.sin(t * 5) * 6);
+      ctx.fillText("✨", W - 136, 54 + Math.cos(t * 5) * 6);
+
+      // Superstar player holding giant trophy
+      const hop = Math.abs(Math.sin(t * 4)) * 8;
+      drawStickFigure(ctx, W / 2, floorY - hop, { color: "#FDE047", acc: "player", pose: "highfive", t, facing: 1, mood: "stars", sunglasses: true });
+      ctx.font = "28px sans-serif";
+      ctx.fillText("🏆", W / 2 + 34, floorY - 64 - hop);
+      drawBanner("🏆 金馬影帝・S 級紅毯封神！", "#B45309");
+
+    } else if (endingKey === "ach_roleplay_d") {
+      // Magenta anti-hero podium + tilted crown + tearing/tossing script pages + cheeky dance
+      ctx.fillStyle = "#3B0764"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#581C87"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#F472B6");
+
+      // Flying tossed script pages
+      ctx.font = "18px sans-serif"; ctx.textAlign = "center";
+      for (let i = 0; i < 5; i++) {
+        const px = 70 + ((i * 74 + t * 55) % (W - 140));
+        const py = 46 + ((t * 42 + i * 27) % 100);
+        ctx.fillText("📄", px, py);
+      }
+      // Anti-hero moonwalking with crown
+      const dx = W / 2 + Math.sin(t * 3.2) * 56;
+      drawStickFigure(ctx, dx, floorY, { color: "#F9A8D4", acc: "player", pose: "dance", t: t * 1.4, facing: Math.cos(t * 3.2) >= 0 ? 1 : -1, mood: "happy", sunglasses: true });
+      ctx.font = "22px sans-serif";
+      ctx.fillText("👑", dx, floorY - 94 + Math.sin(t * 6) * 3);
+      ctx.fillStyle = "#FDE047"; ctx.font = "bold 12px sans-serif";
+      ctx.fillText("劇本服從度：0% 😎", W / 2, 48);
+      drawBanner("👑 史詩反骨影帝・反向奇蹟！", "#9D174D");
+
+    } else if (endingKey === "ach_crash_artist") {
+      // Comedic modern art gallery where stickman paints a fiery explosion while 4 stats topple
+      ctx.fillStyle = "#FFF7ED"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#FED7AA"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#9A3412");
+
+      // Art easel with giant 💥 masterpiece
+      ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#7C2D12"; ctx.lineWidth = 3;
+      ctx.fillRect(228, 48, 92, 74); ctx.strokeRect(228, 48, 92, 74);
+      ctx.beginPath(); ctx.moveTo(244, 122); ctx.lineTo(234, floorY); ctx.moveTo(304, 122); ctx.lineTo(314, floorY); ctx.stroke();
+      ctx.font = "34px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("💥", 274, 96 + Math.sin(t * 10) * 2);
+
+      // Artist stickman painting enthusiastically
+      drawStickFigure(ctx, 162, floorY, { color: "#9A3412", acc: "player", pose: "teach", t: t * 1.4, facing: 1, mood: "happy" });
+      ctx.font = "18px sans-serif";
+      ctx.fillText("🖌️", 204 + Math.sin(t * 10) * 6, floorY - 58);
+
+      // Domino falling stats on left
+      const icons = ["⚡", "🤝", "🌱", "🛡️"];
+      icons.forEach((ic, i) => {
+        const drop = ((t * 50 + i * 24) % 90);
+        ctx.fillText(ic, 44 + i * 22, 54 + drop);
+      });
+      drawBanner("💥 現代翻車藝術大師展", "#DC2626");
+
+    } else if (endingKey === "ach_disaster_win") {
+      // Left dark meteor storm -> right golden sunrise comeback leap!
+      const grad = ctx.createLinearGradient(0, 0, W, 0);
+      grad.addColorStop(0, "#1E293B");
+      grad.addColorStop(0.45, "#475569");
+      grad.addColorStop(1, "#FEF3C7");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#CBD5E1"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#475569");
+
+      // Meteors crashing on left
+      ctx.font = "22px sans-serif"; ctx.textAlign = "center";
+      for (let i = 0; i < 3; i++) {
+        const mx = 34 + i * 42;
+        const my = 40 + ((t * 95 + i * 38) % 108);
+        ctx.fillText("☄️", mx, my);
+      }
+      // Golden sun on right
+      ctx.fillStyle = "rgba(251,191,36,0.35)";
+      ctx.beginPath(); ctx.arc(W - 56, 56, 32 + Math.sin(t * 4) * 4, 0, Math.PI * 2); ctx.fill();
+      ctx.font = "26px sans-serif";
+      ctx.fillText("☀️", W - 56, 66);
+
+      // Heroic comeback leap from left to right
+      const prog = (t * 0.65) % 1;
+      const hx = 136 + prog * 176;
+      const hy = floorY - Math.sin(prog * Math.PI) * 54;
+      drawStickFigure(ctx, hx, hy, { color: "#D97706", acc: "player", pose: "highfive", t, facing: 1, mood: "stars" });
+      ctx.font = "18px sans-serif";
+      ctx.fillText("🔥", hx - 26, hy - 34);
+      drawBanner("🔥 天崩起手・逆風翻盤王！", "#B45309");
+
+    } else if (endingKey === "ach_all_endings") {
+      // Grand hall of fame: 12 personality emojis orbiting golden encyclopedia stickman
+      ctx.fillStyle = "#0F172A"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#1E293B"; ctx.fillRect(0, floorY, W, H - floorY);
+      drawSketchLine(ctx, 14, floorY, W - 14, floorY, 2.2, "#FBBF24");
+
+      const allIcons = ["🚒","😇","🧰","🧽","🍼","🕶️","🌫️","🌿","🏛️","🌱","⚡","🧭"];
+      ctx.font = "15px sans-serif"; ctx.textAlign = "center";
+      allIcons.forEach((ic, i) => {
+        const ang = t * 1.15 + (i * Math.PI * 2) / allIcons.length;
+        const ox = W / 2 + Math.cos(ang) * 124;
+        const oy = 104 + Math.sin(ang) * 52;
+        ctx.fillText(ic, ox, oy);
+      });
+
+      drawStickFigure(ctx, W / 2, floorY, { color: "#FDE047", acc: "player", pose: "highfive", t, facing: 1, mood: "stars" });
+      ctx.font = "22px sans-serif";
+      ctx.fillText("📖", W / 2, floorY - 94 + Math.sin(t * 4) * 3);
+      drawBanner("📖 12 人格全制霸大宗師！", "#059669");
+
     } else if (endingKey === "speedrun_tapper") {
       // Dark neon speed-lines + Mach-10 vibrating stickman furiously mashing giant red button while NPC drops script
       ctx.fillStyle = "#0F172A"; ctx.fillRect(0, 0, W, H);

@@ -799,13 +799,16 @@ export function renderApp(state, handlers) {
         })()}
 
         <div class="result-actions">
-          <button id="btn-copy" class="secondary-btn" type="button">📋 複製測驗結果</button>
-          <button id="btn-replay" class="primary-btn" type="button">🔄 再玩一局</button>
+          <button id="btn-share-card" class="primary-btn share-hero-btn" type="button">📸 產生結局分享圖（含 QR Code）</button>
+          <button id="btn-copy" class="secondary-btn" type="button">📋 複製文字結果與網址</button>
+          <button id="btn-replay" class="secondary-btn" type="button">🔄 再玩一局</button>
           <button id="btn-home" class="secondary-btn" type="button">🏠 返回模式選擇</button>
         </div>
       </section>
     `;
     mountEndingStickman(document.getElementById("stickman-ending-stage"), end.endingAnimId || end.id);
+    const shareBtn = document.getElementById("btn-share-card");
+    if (shareBtn && handlers.onOpenShareCard) shareBtn.addEventListener("click", handlers.onOpenShareCard);
     document.getElementById("btn-copy").addEventListener("click", handlers.onCopy);
     document.getElementById("btn-replay").addEventListener("click", () => handlers.onStartMode(state.gameMode));
     document.getElementById("btn-home").addEventListener("click", handlers.onBackCover);

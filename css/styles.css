@@ -1797,3 +1797,40 @@ body {
   background: #FFFFFF; color: #92400E; border: 1.5px solid #B45309;
   border-radius: 9px; padding: 5px 12px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
 }
+
+/* v8.6 Share Card Modal */
+.share-hero-btn {
+  background: linear-gradient(135deg, #0F766E 0%, #0369A1 100%) !important;
+  color: #FFFFFF !important;
+  border-color: #0F766E !important;
+}
+.share-modal-card { max-width: 440px; }
+.share-preview-wrap {
+  background: #F5EFE4;
+  border: 2px solid #CBD5E1;
+  border-radius: 14px;
+  padding: 8px;
+  margin-bottom: 10px;
+  max-height: 58vh;
+  overflow-y: auto;
+  text-align: center;
+}
+.share-preview-img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+}
+.share-tip {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-align: center;
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+.share-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

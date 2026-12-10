@@ -13,6 +13,7 @@ import { TOTAL_TURNS, createInitialState, prepareTurn, resolveChoice, evaluateEn
 import { drawThreeRoles, computeRoleplaySync } from "./core/dlc_engine.js";
 import { renderApp, renderGalleryModal, updateTopBadges, showToast } from "./ui/renderer.js";
 import { stopGalleryStickman } from "./ui/stickman.js";
+import { generateResultShareCardDataUrl, SHARE_URL } from "./ui/share_card.js";
 
 let state = createInitialState();
 state.gameMode = "base";
@@ -71,7 +72,8 @@ function copyResultText() {
     `最終結局：${end.emoji} ${end.title}「${end.subtitle}」`,
     ...(end.humorQuote ? [`💬 專屬評價：${end.humorQuote}`] : []),
     `📊 四維｜精力 ${state.energy}・信任 ${state.trust}・成長 ${state.growth}・界線 ${state.boundary}`,
-    `💡 ${end.takeaway}`
+    `💡 ${end.takeaway}`,
+    `🔗 一起來測：${SHARE_URL}`
   ].join("\n");
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -101,6 +103,60 @@ function openGalleryModal(tab = "endings") {
     onUnlockAll: handlers.onUnlockAllEndings
   });
   document.getElementById("gallery-modal").classList.remove("hidden");
+}
+
+let latestShareDataUrl = "";
+
+function dataUrlToBlob(dataUrl) {
+  const [head, body] = dataUrl.split(",");
+  const mime = (head.match(/:(.*?);/) || [])[1] || "image/png";
+  const bin = atob(body);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+
+function openShareCardModal() {
+  Sound.play("tap");
+  const stageCanvas = document.getElementById("stickman-ending-stage");
+  latestShareDataUrl = generateResultShareCardDataUrl(state, stageCanvas);
+  const img = document.getElementById("share-preview-img");
+  if (img) img.src = latestShareDataUrl;
+  document.getElementById("share-modal").classList.remove("hidden");
+}
+
+function downloadShareCard() {
+  if (!latestShareDataUrl) return;
+  const a = document.createElement("a");
+  a.href = latestShareDataUrl;
+  const safeTitle = (state.ending && state.ending.title) ? state.ending.title : "結局";
+  a.download = `善意過量_${safeTitle}_分享卡.png`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast("💾 已下載結局分享圖（含 QR Code）！");
+}
+
+async function nativeShareCard() {
+  if (!latestShareDataUrl) return;
+  const title = `《善意過量》我的結局：${state.ending ? state.ending.title : ""}`;
+  const text = `我測出了「${state.ending ? state.ending.title : ""}」！快點連結或掃 QR Code 一起測：${SHARE_URL}`;
+  try {
+    const blob = dataUrlToBlob(latestShareDataUrl);
+    const file = new File([blob], "kindness_overload_result.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title, text });
+      return;
+    }
+    if (navigator.share) {
+      await navigator.share({ title, text, url: SHARE_URL });
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+  }
+  downloadShareCard();
+  showToast("📱 此瀏覽器不支援直接呼叫系統分享，已為你下載圖片！");
 }
 
 const handlers = {
@@ -158,7 +214,7 @@ const handlers = {
   onChoose(idx) {
     Sound.play("tap");
     const elapsedMs = Date.now() - (state.turnShownAt || Date.now());
-    if (elapsedMs <= 2000) {
+    if (elapsedMs <= 1000) {
       state.fastClickCount = (state.fastClickCount || 0) + 1;
     }
     const ch = state.currentChoices[idx];
@@ -213,6 +269,7 @@ const handlers = {
   },
   onOpenGallery: () => openGalleryModal("endings"),
   onOpenAchievements: () => openGalleryModal("achievements"),
+  onOpenShareCard: openShareCardModal,
   onCopy: copyResultText
 };
 
@@ -255,3 +312,12 @@ document.getElementById("gallery-modal").addEventListener("click", e => {
 
 updateTopBadges();
 render();
+
+document.getElementById("btn-close-share").addEventListener("click", () => {
+  document.getElementById("share-modal").classList.add("hidden");
+});
+document.getElementById("share-modal").addEventListener("click", e => {
+  if (e.target.id === "share-modal") document.getElementById("share-modal").classList.add("hidden");
+});
+document.getElementById("btn-download-share").addEventListener("click", downloadShareCard);
+document.getElementById("btn-share-native").addEventListener("click", nativeShareCard);
